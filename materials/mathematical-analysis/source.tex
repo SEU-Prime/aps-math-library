@@ -1,5 +1,6 @@
 \documentclass[UTF8,11pt,a4paper]{ctexart}
-\usepackage{amsmath,amssymb,geometry,enumitem,hyperref,array,booktabs,longtable}
+\usepackage{amsmath,amssymb,geometry,enumitem,hyperref,array,booktabs,longtable,tikz}
+\usetikzlibrary{arrows.meta}
 \geometry{margin=2cm}\setlist{itemsep=2pt,topsep=4pt}
 \raggedbottom
 \setlength{\emergencystretch}{2em}
@@ -15,19 +16,31 @@
 \newcommand{\ASK}[4]{\begin{samepage}\par\noindent\textbf{可能问题。}\ #1\par\noindent\textbf{Possible question.}\ #2\par\noindent\textbf{回答要点。}\ #3\par\noindent\textbf{Key answer.}\ #4\medskip\end{samepage}}
 \newcommand{\REMARK}[2]{\par\noindent\textbf{注记（应用）。}\ #1\par\noindent\textbf{Remark (application).}\ #2\par}
 \newcommand{\APS}[2]{\par\noindent\textbf{中文。} #1\par\noindent\textbf{English.} #2\par\smallskip}
-\title{数学分析（合并·完整）APS 面试准备\\[4pt]\large 实数完备性、极限与连续、微积分、级数、含参积分与 Fourier 级数}
+\title{数学分析（三册合并详解版）APS 面试准备\\[4pt]\large 实数完备性、极限与连续、微积分、级数、函数项级数、含参积分与 Fourier 级数}
 \author{Mathematical Analysis (Consolidated): Bilingual Oral Review}
 \date{}
 \begin{document}\maketitle
 
 \section*{课程概述 | Course overview}
-\APS{本讲义把三个学期的数学分析合并为一条严谨主线：实数与完备性、极限与连续、一元微分（中值定理、Taylor）、一元积分（Riemann 可积、微积分基本定理、反常积分）、数项级数（判别法）、多元极限与连续（紧致性）、多元微分（全微分、链式法则、隐函数与反函数、极值与 Lagrange 乘子）、多元积分（Fubini、变量替换、两类线面积分、Green--Gauss--Stokes）、含参积分（连续性、可导性与一致收敛）、Fourier 级数。每个定理都给出完整假设与结论，并配证明思路；每章只保留一两个短例或反例，三册重复的数值例题已删除，应用压缩为注记。}{This text consolidates three semesters into one rigorous main line: the reals and completeness, limits and continuity, one-variable differentiation (mean value theorem, Taylor), one-variable integration (Riemann integrability, the fundamental theorem, improper integrals), numerical series (convergence tests), multivariable limits and continuity (compactness), multivariable differentiation (total differential, chain rule, implicit and inverse function theorems, extrema and Lagrange multipliers), multivariable integration (Fubini, change of variables, line and surface integrals, Green--Gauss--Stokes), integrals depending on a parameter (continuity, differentiation and uniform convergence), and Fourier series. Each theorem states its full hypotheses and conclusion with a proof idea; each chapter keeps only one or two short examples or counterexamples, duplicated numerical examples are removed, and applications are compressed into remarks.}
-\APS{整门课可概括为两个问题：局部能否线性化（微分），整体能否由边界控制（积分公式）。面试策略：对每个定理能说出“条件—结论—证明思路—一个反例”，对每个公式说出适用条件，术语用中英双语准确表述。}{The whole course answers two questions: when can a map be linearized locally (differentiation), and when is a global quantity controlled by the boundary (the integral theorems). Interview strategy: for each theorem state hypotheses--conclusion--proof idea--a counterexample, for each formula its conditions of validity, and express terminology accurately in both languages.}
+\APS{合并版保留了三册的知识主线，但不再把三门课压成公式摘要。每部分先读定义与定理，再看证明中哪一步用到假设，最后用计算或反例做核验。重复的极限、紧致性等内容集中在同一章；各章按李逸《基本分析讲义》的相应节号标注来源。}{This is a consolidated review of three courses, organized by definitions, hypotheses, proof ideas and worked checks. Overlapping topics are treated together, with textbook references at the relevant sections.}
+\medskip
+\noindent\textbf{按三册查阅（点击标题跳转）}
+\begin{enumerate}
+ \item \hyperref[ma:reals]{一元分析与数项级数}（第 \pageref*{ma:reals} 页起）：确界、极限、连续、中值定理、Taylor 余项、Riemann 积分与广义积分、数项级数。
+ \item \hyperref[ma:multi]{多元微积分}（第 \pageref*{ma:multi} 页起）：多元极限、紧集、全微分、隐函数、极值、重积分、线面积分与三大积分公式。
+ \item \hyperref[ma:functionseries]{函数项级数、含参积分与 Fourier 级数}（第 \pageref*{ma:functionseries} 页起）：逐点与一致收敛、幂级数、积分号下求导、周期延拓与逐点收敛。
+ \item \hyperref[ma:practice]{分册自测}（第 \pageref*{ma:practice} 页起）：11 道题附步骤和英语口试答法。
+\end{enumerate}
+\clearpage
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
 
 \section*{记号 | Notation}
 \BOTH{$\N,\Z,\Q,\R$ 分别是正整数、整数、有理数、实数；$C[a,b]$ 是 $[a,b]$ 上连续函数全体，$C^k$ 是直到 $k$ 阶偏导都连续的函数类。$\sup E$、$\inf E$ 是 $E$ 的上、下确界。$\R^n$ 中点记 $x=(x_1,\ldots,x_n)$，范数 $|x|=\sqrt{x_1^2+\cdots+x_n^2}$，开球 $B(a,r)=\{x:|x-a|<r\}$。区域是连通开集；$\nabla f$、$H_f$、$\nabla\cdot F$、$\nabla\times F$ 分别是梯度、Hessian、散度、旋度。}{$\N,\Z,\Q,\R$ denote the positive integers, integers, rationals and reals; $C[a,b]$ is the space of continuous functions on $[a,b]$, and $C^k$ the class with continuous partials up to order $k$. $\sup E$, $\inf E$ are the supremum and infimum of $E$. In $\R^n$ write $x=(x_1,\ldots,x_n)$ with norm $|x|$ and open ball $B(a,r)$. A region is a connected open set; $\nabla f$, $H_f$, $\nabla\cdot F$, $\nabla\times F$ denote gradient, Hessian, divergence and curl.}
 
 \section{实数与完备性 | The reals and completeness}
+\label{ma:reals}
 
 \subsection{实数公理与确界原理 | The axioms and the supremum principle}
 \BOTH{\textbf{定义（上界与上确界）。}设 $A\subset\R$ 非空。$M$ 是 $A$ 的上界，若对每个 $x\in A$ 有 $x\le M$；此时 $A$ 上有界。若 $A$ 非空且有上界，则其最小上界存在且唯一，称为上确界 $\sup A$。$L=\sup A$ 当且仅当 (1) $L$ 是 $A$ 的上界；(2) 对每个 $\varepsilon>0$ 存在 $x\in A$ 使 $x>L-\varepsilon$。第二条说 $L$ 不能再减小：任何比 $L$ 小的数都不是上界。下确界 $\inf A$（最大下界）对偶地定义。}{\textbf{Definition (upper bound and supremum).} Let $\emptyset\ne A\subset\R$. A number $M$ is an upper bound of $A$ if $x\le M$ for all $x\in A$; then $A$ is bounded above. If $A$ is nonempty and bounded above, its least upper bound exists and is unique, the supremum $\sup A$. $L=\sup A$ iff (1) $L$ is an upper bound of $A$, and (2) for every $\varepsilon>0$ some $x\in A$ exceeds $L-\varepsilon$. The second condition says $L$ cannot be lowered: no smaller number is an upper bound. The infimum $\inf A$ (greatest lower bound) is defined dually.}
@@ -59,10 +72,25 @@ A=\{q\in\Q:\ q\ge0,\ q^2<2\}
 \item \textbf{Cauchy 收敛准则 / Cauchy criterion.} 实数列收敛当且仅当它是 Cauchy 列。 A real sequence converges iff it is Cauchy.
 \item \textbf{Heine--Borel 定理.} 闭区间 $[a,b]$ 的每个开覆盖有有限子覆盖；等价地，$\R^n$ 中集合紧致当且仅当它闭且有界。 Every open cover of $[a,b]$ has a finite subcover; equivalently a set in $\R^n$ is compact iff it is closed and bounded.
 \end{enumerate}
-\BOTH{证明等价只需给出循环 $1\Rightarrow2\Rightarrow3\Rightarrow4\Rightarrow5\Rightarrow6\Rightarrow1$，每一步只用到前一步。}{(1)$\Rightarrow$(2) 令 $L=\sup\{a_n\}$，任给 $\varepsilon>0$ 有 $a_N>L-\varepsilon$，递增性使 $n\ge N$ 时 $L-\varepsilon<a_N\le a_n\le L$，故 $a_n\to L$；递减情形对 $-a_n$ 用同一论证。(2)$\Rightarrow$(3) 设 $I_n=[a_n,b_n]$，$a_n\uparrow a$、$b_n\downarrow b$，由 $a_n\le b_n$ 取极限得 $a\le b$，又 $b-a=\lim(b_n-a_n)=0$，公共点即 $a=b$，唯一性由 $|y-x|\le b_n-a_n\to0$。(3)$\Rightarrow$(4) 二分含无穷多项的一半得闭区间套 $I_k$，公共点 $x$ 即子列极限：依次从 $I_k$ 选 $x_{n_k}$ 使 $|x_{n_k}-x|\le|I_k|\to0$。(4)$\Rightarrow$(5) Cauchy 列有界，取收敛子列 $x_{n_k}\to x$，再用 Cauchy 条件把整列拉回：$|x_n-x|\le|x_n-x_{n_k}|+|x_{n_k}-x|<\varepsilon$。(5)$\Rightarrow$(6) 反设无有限子覆盖，二分保持“无有限子覆盖”得闭区间套，取 $x_k\in I_k$ 为 Cauchy 列，其极限落入某覆盖开集，矛盾。(6)$\Rightarrow$(1) 上界集 $\Sigma$ 无最小元时，每点有邻域整体在 $\Sigma$ 内或外，覆盖 $[x_0,M]$，有限子覆盖沿链推回得 $x_0\in\Sigma$，矛盾。}{The equivalence is proved by the cycle $1\Rightarrow2\Rightarrow\cdots\Rightarrow6\Rightarrow1$, each step using only the previous one: (1)$\Rightarrow$(2) put $L=\sup\{a_n\}$; (2)$\Rightarrow$(3) $a_n\uparrow a$, $b_n\downarrow b$ with $b-a=\lim(b_n-a_n)=0$; (3)$\Rightarrow$(4) bisect keeping a half with infinitely many terms; (4)$\Rightarrow$(5) a Cauchy sequence is bounded, extract a convergent subsequence and pull back; (5)$\Rightarrow$(6) bisect preserving “no finite subcover”, the Cauchy points converge into one cover set; (6)$\Rightarrow$(1) each point has a neighbourhood inside or outside the upper-bound set, and a finite subcover chained back gives a contradiction.}
+\BOTH{下面用 $1\Rightarrow2\Rightarrow3\Rightarrow4\Rightarrow5\Rightarrow6\Rightarrow1$ 的思路说明这些结论如何相连；细节见本章的证明链详解。}{The detailed proof chain below explains the implications in order.}
 \BOTH{条件不可削弱：闭区间套的“闭”不能去（$(0,1/n)$ 交为空）；BW 的“有界”不能去（$a_n=n$）；Heine--Borel 在无限维空间失效（平方可和空间的标准基两两距离 $\sqrt2$，无收敛子列）。}{The hypotheses cannot be dropped: “closed” in the nested interval theorem ($(0,1/n)$ has empty intersection), “bounded” in Bolzano--Weierstrass ($a_n=n$), and Heine--Borel fails in infinite dimensions (the standard basis vectors of the square-summable space are pairwise at distance $\sqrt2$).}
 \REMARK{Dedekind 分割与 Cauchy 完备化都从 $\Q$ 补齐“洞”得到 $\R$，二者给出同构的有序域，说明“无洞”“每个 Cauchy 列收敛”“每个非空有上界集合有上确界”是同一件事。}{Dedekind cuts and Cauchy completion both fill the gaps of $\Q$ to obtain $\R$, giving isomorphic ordered fields; “no gaps”, “every Cauchy sequence converges” and “every nonempty bounded-above set has a supremum” say the same thing.}
 \ASK{上确界和最大值有什么区别？}{What is the difference between a supremum and a maximum?}{最大值若存在必属于集合且等于上确界；上确界可能不被取到。$(0,1)$ 有上确界 $1$ 无最大值，$\{1-1/n\}$ 的上确界 $1$ 也不被取到。完备性只保证上确界存在；要取到最大值还需紧性加连续性。}{A maximum, if it exists, belongs to the set and equals the supremum; the supremum may lie outside. $(0,1)$ has supremum $1$ but no maximum, and the supremum $1$ of $\{1-1/n\}$ is not attained. Completeness guarantees a supremum; compactness plus continuity upgrades it to a maximum.}
+
+\subsection{证明链详解：确界、二分与紧致}
+\textit{李逸《基本分析讲义》§2.3--2.4；紧致性的多元版本见第十一章。下列编号承接前面的六个定理。}
+\paragraph{从确界到收敛。}
+设 $a_n$ 递增有上界，令 $s=\sup\{a_n:n\ge1\}$。任取 $\varepsilon>0$，由确界的定义选 $a_N>s-\varepsilon$。对 $n\ge N$，单调性保持这个下界，同时 $a_n\le s$，所以 $|a_n-s|<\varepsilon$。这一步不能把 $s$ 当作某一项来取。反过来，递增列若有有限极限 $s$，每一项都不超过 $s$，而比 $s$ 小的数都不可能是上界。
+
+\paragraph{二分法的两种用途。}
+闭区间套 $[a_n,b_n]$ 中，左端点递增、右端点递减。两列有界而收敛，长度趋零使两个极限相同。这个点属于每个闭区间；若有另一公共点，二者距离就被所有区间长度压到零。证明有界数列存在收敛子列时，每次二分选包含无穷多项的一半，再从第 $k$ 个区间选下标 $n_k>n_{k-1}$ 的一项；长度趋零给出 $a_{n_k}\to s$。Cauchy 列用这个结论先得到一个子列极限，再用 $|a_n-a_{n_k}|+|a_{n_k}-s|$ 控制整列。这里先固定 $\varepsilon$ 选尾部，再从尾部选足够远的子列项。
+
+\paragraph{从 Cauchy 准则到有限子覆盖。}
+设闭区间的一个开覆盖没有有限子覆盖。每次二分至少有一半不能被有限覆盖，保留这一半。取每个保留区间的左端点；区间嵌套且长度趋零，这些点是 Cauchy 列。其极限属于每个区间，又属于覆盖中的某个开集。该开集包含极限的一段邻域，最终会整个包含保留区间，矛盾。要证闭且有界的 $K\subset\R^n$ 紧致，可在包含 $K$ 的闭立方体内逐次等分，或先证明闭立方体紧致，再加上开集 $\R^n\setminus K$ 做覆盖论证。
+
+\paragraph{从有限子覆盖回到确界。}
+取非空有上界集合 $A\subset\R$。在区间 $[\ell,u]$ 中选 $\ell$ 不是上界，$u$ 是上界。若上界集没有最小元，则对每个上界 $z$ 可找更小的上界 $z'$，用 $(z',\infty)$ 覆盖 $z$。对每个非上界 $z$，可找 $a\in A$ 使 $a>z$，用 $(-\infty,a)$ 覆盖 $z$。有限子覆盖如果存在，其中最大的左侧区间右端点 $a_*$ 与最小的右侧区间左端点 $z_*$ 必满足 $a_*\le z_*$，因为每个上界都至少等于 $A$ 的任一元素。因此中间仍有未覆盖点，矛盾。于是上界集中存在最小元。
+\BOTH{选工具时先看目标：要刻画集合的最小上界用确界原理；要从有界列抽子列用 Bolzano--Weierstrass；要证明全列收敛而不知道极限，用 Cauchy 准则；要把局部估计变成有限个统一估计，用紧致性。}{Use the supremum principle for bounds, Bolzano--Weierstrass to extract a subsequence, the Cauchy criterion when the limit is unknown, and compactness when a finite selection of local estimates is needed.}
 
 \section{极限与连续（一元）| Limits and continuity (one variable)}
 
@@ -86,6 +114,30 @@ A=\{q\in\Q:\ q\ge0,\ q^2<2\}
 \BOTH{\textbf{一致连续 / uniform continuity.} 对每个 $\varepsilon>0$ 存在 $\delta>0$，使区间内任意 $|x-y|<\delta$ 都有 $|f(x)-f(y)|<\varepsilon$；$\delta$ 只依赖 $\varepsilon$，全区间统一。\textbf{Cantor 定理.} $f\in C[a,b]$ 则一致连续。证：反设存在 $\varepsilon_0>0$ 及 $x_n,y_n$ 使 $|x_n-y_n|<1/n$ 但 $|f(x_n)-f(y_n)|\ge\varepsilon_0$；由 BW 取 $x_n$ 的收敛子列，$y_n$ 同趋于该点，连续性矛盾。连续不推一致连续：$x^2$ 在 $\R$、$1/x$ 在 $(0,1)$、$\sin(1/x)$ 在 $(0,1)$。一致连续保证连续函数 Riemann 可积。}{\textbf{Uniform continuity.} For every $\varepsilon>0$ there is $\delta>0$ such that $|x-y|<\delta$ implies $|f(x)-f(y)|<\varepsilon$, with $\delta$ depending only on $\varepsilon$. \textbf{Cantor's theorem.} A continuous function on $[a,b]$ is uniformly continuous. Proof: otherwise there are $\varepsilon_0>0$ and $x_n,y_n$ with $|x_n-y_n|<1/n$ but $|f(x_n)-f(y_n)|\ge\varepsilon_0$; a convergent subsequence of $x_n$ (Bolzano--Weierstrass) has $y_n$ tending to the same point, contradicting continuity. Continuity need not be uniform: $x^2$ on $\R$, $1/x$ on $(0,1)$, $\sin(1/x)$ on $(0,1)$. Uniform continuity ensures Riemann integrability of continuous functions.}
 \EX{若 $f$ 连续、$f(1)=-2$、$f(3)=5$，则存在 $c\in(1,3)$ 使 $f(c)=0$（介值定理只保证存在，不给个数与位置）。$x^2$ 不一致连续：$x_n=\sqrt{n+1}$、$y_n=\sqrt n$ 有 $x_n-y_n\to0$ 但 $|x_n^2-y_n^2|=1$；$1/x$ 不一致连续：$x_n=1/n$、$y_n=1/(n+1)$ 距离趋于零而函数值之差为 $1$。$\sin x$ 一致连续（$|\sin x-\sin y|\le|x-y|$）。}{If $f$ is continuous with $f(1)=-2$, $f(3)=5$, some $c\in(1,3)$ has $f(c)=0$ (the theorem guarantees existence, not number or location). $x^2$ is not uniformly continuous: $x_n=\sqrt{n+1}$, $y_n=\sqrt n$ have $x_n-y_n\to0$ but $|x_n^2-y_n^2|=1$; $1/x$ is not uniformly continuous on $(0,1)$: with $x_n=1/n$, $y_n=1/(n+1)$ the distance tends to zero while the difference is $1$. By contrast $\sin x$ is uniformly continuous.}
 \ASK{数列极限和函数极限的区别是什么？}{What distinguishes a sequence limit from a function limit?}{数列沿离散指标，条件较弱；函数极限要求任意方式趋近，更强。Heine 定理连接两者：函数极限存在当且仅当所有趋近数列的像收敛到同一值，故一条数列即可否定函数极限。例：$\sin(\pi x)$ 在整数上恒为零故 $f(n)\to0$，但 $x\to+\infty$ 无极限。}{A sequence limit follows a discrete index and is weaker; a function limit requires approach in every way and is stronger. Heine's theorem links them: the function limit exists iff every approaching sequence has images converging to the same value, so one sequence can disprove it. Example: $\sin(\pi x)$ vanishes on the integers, so $f(n)\to0$, yet it has no limit as $x\to+\infty$.}
+
+\subsection{用定义做极限题：量词、递推与一致连续}
+\textit{教材 §2.1--2.3、§3.1--3.3。}
+\paragraph{从目标误差反推 $N$ 或 $\delta$。}
+证 $\lim_n(2n+1)/(n+3)=2$，先化差为 $5/(n+3)$。给定 $\varepsilon>0$，选整数 $N>5/\varepsilon$，则 $n\ge N$ 时误差小于 $\varepsilon$。证 $\lim_{x\to2}x^2=4$，先限制 $|x-2|<1$ 以得到 $|x+2|<5$，再取 $\delta=\min(1,\varepsilon/5)$。前一个限制控制误差中的附加因子，后一个才决定误差大小。Heine 判据的逆向也是同一逻辑：若极限不是 $L$，可用同一个 $\varepsilon_0$，在每个半径 $1/n$ 内选 $x_n\ne x_0$ 使误差至少 $\varepsilon_0$。
+
+\paragraph{递推数列不能从不动点直接得极限。}
+取 $x_1=1$，$x_{n+1}=\sqrt{2+x_n}$。先由归纳法证 $1\le x_n\le2$；又因 $2+x_n-x_n^2=(2-x_n)(1+x_n)\ge0$，所以 $x_{n+1}\ge x_n$。单调有界定理给出极限 $L$；此时才能用根式连续性得 $L=\sqrt{2+L}$，在 $[1,2]$ 内唯一解为 $2$。还能估计误差：
+\[
+ 2-x_{n+1}=\frac{2-x_n}{2+\sqrt{2+x_n}}\le\frac{2-x_n}{2+\sqrt3}.
+\]
+所以收敛后还有一个可计算的几何误差界。对比 $x_{n+1}=1-x_n$，当 $x_1\ne1/2$ 时不停交替；不动点存在并不证明迭代收敛。
+
+\paragraph{Stolz 定理是比值极限工具，不等同于求导。}
+若 $b_n$ 严格递增且趋于 $+\infty$，且差分比 $(a_{n+1}-a_n)/(b_{n+1}-b_n)\to L\in\R$，则 $a_n/b_n\to L$。证明关键是固定足够大的 $N$，把
+\[
+ (L-\varepsilon)(b_{k+1}-b_k)\le a_{k+1}-a_k
+ \le (L+\varepsilon)(b_{k+1}-b_k)
+\]
+从 $k=N$ 累加到 $n-1$，然后除以 $b_n$，有限前项的影响趋零。例如 $a_n=\sum_{k=1}^n k^2$、$b_n=n^3$，差分比趋于 $1/3$，所以 $n^{-1}\sum_{k=1}^n(k/n)^2\to1/3$，也可用 Riemann 和复核。
+
+\paragraph{连续与一致连续的区别是 $\delta$ 的依赖。}
+逐点连续允许 $\delta=\delta(x_0,\varepsilon)$；一致连续必须同一个 $\delta(\varepsilon)$ 管住定义域任意两点。在紧区间反证：若不一致连续，有 $|x_n-y_n|<1/n$ 而函数值差至少为固定的 $\varepsilon_0>0$；从 $x_n$ 抽收敛子列，$y_n$ 对应子列趋于同一点，连续性给出矛盾。在全实线上 $f(x)=x^2$ 连续但不一致连续：取 $x_n=n$、$y_n=n+1/n$，输入距离趋零，输出差趋于 $2$。在任意有界闭区间，利用 $x^2-y^2=(x-y)(x+y)$ 又能直接得到统一估计。
+\BOTH{口试不要把“处处连续”说成“距离足够近就一致地接近”。要说清楚是谁先选定、以及 $\delta$ 是否要随基点改变。}{In the definition of uniform continuity the same $\delta$ must work for all pairs of points. A compactness proof forces any hypothetical bad pair of sequences to share a limit along a subsequence.}
 
 \section{一元微分 | Differentiation of one variable}
 
@@ -112,6 +164,28 @@ A=\{q\in\Q:\ q\ge0,\ q^2<2\}
 \BOTH{Taylor 级数只在余项趋于零时等于函数。反例 $f(x)=e^{-1/x^2}$（$f(0)=0$）所有阶导数在 $0$ 为零，Maclaurin 级数是零级数，但 $x\ne0$ 时 $f>0$，故 $C^\infty$ 不必解析。用 Taylor 判断极值：若 $f'(c)=\cdots=f^{(m-1)}(c)=0$、$f^{(m)}(c)\ne0$，则 $m$ 偶且 $f^{(m)}(c)>0$ 为极小、$<0$ 为极大，$m$ 奇不是极值。}{A Taylor series equals the function only when its remainder tends to zero. For $f(x)=e^{-1/x^2}$ with $f(0)=0$ all derivatives vanish at $0$, so the Maclaurin series is the zero series while $f>0$ off zero; $C^\infty$ need not be analytic. For extrema, if the first $m-1$ derivatives vanish and $f^{(m)}(c)\ne0$, then even $m$ with $f^{(m)}(c)>0$ ($<0$) gives a minimum (maximum), odd $m$ no extremum.}
 \REMARK{Newton 迭代 $x_{n+1}=x_n-f(x_n)/f'(x_n)$ 在单根附近二次收敛（误差递推 $e_{n+1}\approx\frac{f''}{2f'}e_n^2$），但初值不合适会发散（$x^{1/3}=0$ 给出 $x_{n+1}=-2x_n$）。近似值必须配误差界，这是 Taylor 余项的核心用途。}{Newton's iteration $x_{n+1}=x_n-f(x_n)/f'(x_n)$ converges quadratically near a simple root (error recurrence $e_{n+1}\approx\frac{f''}{2f'}e_n^2$) but can diverge otherwise ($x^{1/3}=0$ gives $x_{n+1}=-2x_n$). An approximation must come with an error bound, the core use of the Taylor remainder.}
 \ASK{Taylor 公式主要用来做什么？}{What is Taylor's formula used for?}{近似计算并给误差界（如 $e^{0.1}$）；用 Peano 余项求极限；判断极值、凸性与拐点。关键是说明展开点、阶数和余项形式，只有余项趋于零才是函数值。}{Approximation with error bounds (e.g. $e^{0.1}$); limits via the Peano remainder; extrema, convexity and inflection points. State the expansion point, order and remainder form; the series equals the function only when the remainder tends to zero.}
+
+\subsection{中值定理与 Taylor 余项：条件如何进入计算}
+\textit{教材 §4.4--4.8。}
+\paragraph{选择中值定理。}
+求证两点间的差值界，优先比较 $f(b)-f(a)$ 与 $(b-a)f'(\xi)$。Rolle 定理额外要求 $f(a)=f(b)$；Lagrange 定理可用 $f(x)$ 减去连接端点的割线函数，把端点值改成一致，再用 Rolle。Cauchy 定理对
+\[
+ H(x)=(g(b)-g(a))(f(x)-f(a))-(f(b)-f(a))(g(x)-g(a))
+\]
+用 Rolle，得到交叉乘积等式；只有分母不为零时才改写成差值比等于导数比。普通中值定理的要求是闭区间上连续、开区间内可导，不要求端点可导，也不要求导数连续。如 $f(x)=|x|$ 在 $[-1,1]$ 两端相等，但在零点不可导，不能推出存在 $f'(\xi)=0$。
+
+\paragraph{定量近似与局部阶估计选不同的余项。}
+在 $x_0$ 附近 $C^{n+1}$ 的充分条件下，
+\[
+ f(x)=\sum_{j=0}^{n}\frac{f^{(j)}(x_0)}{j!}(x-x_0)^j+
+ \frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1},
+ \qquad \xi\text{ 介于 }x_0,x\text{ 之间}.
+\]
+若给出区间内 $|f^{(n+1)}|\le M$，余项就有统一界 $M|x-x_0|^{n+1}/(n+1)!$。若只需判断 $x\to x_0$ 时的首个非零阶，用带 $o((x-x_0)^n)$ 的 Taylor 公式。以 $\log(1+x)$ 为例，在 $0\le x\le1/5$，三阶导数为 $2/(1+x)^3\le2$。二次近似 $x-x^2/2$ 的误差不超过 $x^3/3$，且在该区间余项非负。算 $\lim_{x\to0}(\sin x-x)/x^3$ 则只需读出三阶项 $-x^3/6$ 与 $o(x^3)$。
+
+\paragraph{有导数、平稳点、极值是三回事。}
+Fermat 定理说内点局部极值且可导才有 $f'(x_0)=0$。$f(x)=x^3$ 在零点平稳却不是极值；$f(x)=|x|$ 在零点有极小却不可导；$f(x)=x$ 在 $[0,1]$ 的两端各取极值，但端点不要求导数为零。若 $f'(x_0)=0$ 且 $f''(x_0)>0$，由二阶项给严格局部极小；若 $f''(x_0)=0$，要看高阶项或直接看导数变号，不能宣布“不是极值”。函数导数即便不连续，也有 Darboux 中间值性质；不能把导数简单看成任意允许跳跃的函数。
+\BOTH{例：在 $[-1,2]$ 求 $x^3-3x$ 的最值。算 $f'=3(x^2-1)$，候选为端点 $-1,2$ 和内点 $1$。比较 $f(-1)=2$、$f(1)=-2$、$f(2)=2$。最大值同时在两个端点取得；最小值不必在端点。这个流程不同于只给局部驻点分类。}{To find absolute extrema on a closed interval, compare endpoint values and all interior candidates, including nondifferentiable points if present.}
 
 \section{一元积分 | Integration of one variable}
 
@@ -144,6 +218,31 @@ A=\{q\in\Q:\ q\ge0,\ q^2<2\}
 \REMARK{几何应用（累加原则）：面积 $\int_a^b|f-g|$、绕 $x$ 轴体积 $\pi\int f^2$、弧长 $\int\sqrt{1+(f')^2}$、曲率 $|f''|/(1+(f')^2)^{3/2}$。数值积分：复合梯形误差 $O(h^2)$（$f\in C^2$），复合 Simpson 误差 $O(h^4)$（$f\in C^4$，$n$ 偶），后者对三次多项式精确；误差界要求光滑性，有尖点或奇异性时不能直接套用。}{Geometric applications (accumulation): area $\int_a^b|f-g|$, volume of revolution $\pi\int f^2$, arc length $\int\sqrt{1+(f')^2}$, curvature $|f''|/(1+(f')^2)^{3/2}$. Quadrature: composite trapezoidal has error $O(h^2)$ for $f\in C^2$, composite Simpson $O(h^4)$ for $f\in C^4$ with even $n$ (exact for cubics); the bounds require smoothness and fail at cusps or singularities.}
 \ASK{微积分基本定理两个方向的条件是什么？}{What are the hypotheses of the two directions of the fundamental theorem?}{第一方向：$f$ 可积给 $F$ 连续，$f$ 在一点连续给 $F'=f$（对积分求导）。第二方向：$f$ 可积且有原函数 $F$ 时 $\int_a^bf=F(b)-F(a)$（用原函数求积分）。}{First direction: integrability gives continuity of $F$, and continuity of $f$ at a point gives $F'=f$ (differentiating an integral). Second: integrability plus an antiderivative gives $\int_a^bf=F(b)-F(a)$ (evaluating by an antiderivative).}
 
+\subsection{从可积性证明到广义积分判别}
+\textit{教材 §5.3--5.5。}
+\paragraph{Darboux 判据如何用。}
+对分割 $P$，设每段长度为 $\Delta x_i$、下确界 $m_i$、上确界 $M_i$，则 $U(f,P)-L(f,P)=\sum_i (M_i-m_i)\Delta x_i$。有界函数 Riemann 可积，当且仅当对任意 $\varepsilon>0$ 可选分割使差小于 $\varepsilon$。连续函数在闭区间一致连续，令各子区间上的振幅均小于 $\varepsilon/(b-a)$ 即可。递增函数用等距分割，差为 $h\sum_i[f(x_i)-f(x_{i-1})]=h(f(b)-f(a))$，同样趋零。两种证明分别控制每段振幅和全部振幅的和，不需要把不连续的单调函数误当连续函数。
+
+\paragraph{微积分基本定理的两步。}
+对 Riemann 可积的 $f$ 定义 $F(x)=\int_a^x f$。若 $f$ 在 $x_0$ 连续，则对小 $h\ne0$，
+\[
+ \left|\frac{F(x_0+h)-F(x_0)}{h}-f(x_0)\right|
+ \le \sup_{|t-x_0|\le |h|,\,t\in[a,b]}|f(t)-f(x_0)|\to0.
+\]
+只有在连续点这条论证才确保 $F'=f$。若 $f$ 连续且 $G$ 是它的任一原函数，则 $F-G$ 导数为零，由中值定理为常数，得到 Newton--Leibniz 公式。例 $f(t)=\mathbf{1}_{[0,1]}(t)$ 于 $[-1,1]$ 可积，但 $\int_{-1}^{x}f(t)dt$ 在零点左右导数不同。公式不能不检查条件就逐点套用。
+
+\paragraph{广义积分先找奇点，再决定判别法。}
+若有内部奇点 $c$，要分别研究 $\int_a^c$ 与 $\int_c^b$；两侧都收敛才相加。不能用同一个截断让两侧发散抵消。无穷远的标尺是 $\int_1^\infty x^{-p}dx$ 在 $p>1$ 收敛；无穷大瑕点的标尺是 $\int_0^1 x^{-p}dx$ 在 $p<1$ 收敛。比如 $\int_0^\infty x^{-1/2}/(1+x)\,dx$ 在 $0$ 与 $x^{-1/2}$ 比较，在 $\infty$ 与 $x^{-3/2}$ 比较，两个尾端都收敛。代 $x=t^2$ 并分别对截断积分换元，可算得 $2\int_0^\infty(1+t^2)^{-1}dt=\pi$。
+
+\paragraph{振荡积分要区分收敛与绝对收敛。}
+$\int_1^\infty \sin x/x\,dx$ 可分部积分。对 $S>R\ge1$，
+\[
+ \int_R^S\frac{\sin x}{x}dx
+ =\left[-\frac{\cos x}{x}\right]_R^S-\int_R^S\frac{\cos x}{x^2}dx ,
+\]
+绝对值不超过 $2/R$，由 Cauchy 准则收敛。但在区间 $[k\pi+\pi/6,k\pi+5\pi/6]$ 有 $|\sin x|\ge1/2$，每段对绝对值积分至少贡献 $1/(3(k+1))$，所以绝对值积分发散。这也是 Dirichlet 判别的机制：振荡的原函数有界，且相乘的权函数单调趋零。
+\BOTH{口试顺序：指出积分端点或奇点，写出截断，给比较函数或对尾积分估计，最后才写收敛性、数值或是否绝对收敛。}{Identify singular endpoints, truncate, prove a comparison or a tail bound, and only then conclude convergence or compute the value.}
+
 \section{数项级数 | Numerical series}
 
 \subsection{部分和、Cauchy 准则与必要条件 | Partial sums, Cauchy criterion, necessary condition}
@@ -165,7 +264,30 @@ A=\{q\in\Q:\ q\ge0,\ q^2<2\}
 \BOTH{运算与重排：收敛级数可逐项相加、数乘、改有限项、加括号（新部分和是原部分和的子列）；但“加括号后收敛”不推出原级数收敛（$1-1+1-1+\cdots$）。绝对收敛级数任意重排和不变；条件收敛级数正部与负部都发散，Riemann 重排定理说可重排成任意指定和（含 $\pm\infty$）。Cauchy 乘积：两个绝对收敛级数的 Cauchy 乘积绝对收敛且和等于和的乘积；仅条件收敛时乘积可能发散。}{Operations and rearrangement: convergent series can be added termwise, scaled, changed in finitely many terms, and bracketed (new partial sums form a subsequence); but “convergent after bracketing” does not imply convergence ($1-1+1-1+\cdots$). An absolutely convergent series has rearrangement-invariant sum; a conditionally convergent series has divergent positive and negative parts, and Riemann's theorem says it can be rearranged to any prescribed sum (including $\pm\infty$). The Cauchy product of two absolutely convergent series is absolutely convergent with sum equal to the product of the sums; for merely conditional series the product may diverge.}
 \ASK{为什么绝对收敛比条件收敛更稳定？}{Why is absolute convergence more robust than conditional convergence?}{绝对值级数收敛时尾项绝对值总和可任意小，重排、加括号、乘法的结论都不变；条件收敛依赖正负项相消，重排改变抵消顺序和结果。条件收敛级数的正部与负部都发散，所以“和”是两个无穷大之差。}{When the absolute series converges, the total tail magnitude is arbitrarily small, so rearrangement, bracketing and products behave predictably. Conditional convergence depends on cancellation, and rearrangement changes the order and result; both the positive and negative parts diverge, so the sum is a difference of two infinite quantities.}
 
+\subsection{数项级数：判别顺序、临界值与误差}
+\textit{教材 §6.1--6.3。}
+\paragraph{先看通项，再按符号分流。}
+若 $a_n$ 不趋零，级数发散。若趋零，正项级数的部分和递增，收敛等价于部分和有上界。常用工具各有条件：
+\begin{enumerate}
+\item \textbf{比较与极限比较。} 对尾部非负项，$0\le a_n\le b_n$ 且 $\sum b_n$ 收敛，则 $\sum a_n$ 收敛。若 $a_n/b_n\to L\in(0,\infty)$，两级数同敛散。$L=0$ 时只可用收敛的 $b_n$ 控住 $a_n$；不能从 $\sum b_n$ 发散推出 $\sum a_n$ 发散。
+\item \textbf{积分判别。} 对尾部单调递减的正函数 $f$ 且 $a_n=f(n)$，矩形面积比较给出同敛散。若收敛，余项满足 $\int_{N+1}^{\infty}f\le\sum_{n>N}a_n\le\int_N^{\infty}f$，也给出截断误差。
+\item \textbf{比值与根值。} 若 $\lim|a_{n+1}/a_n|=q<1$（尾部各项非零），或 $\limsup |a_n|^{1/n}<1$，则绝对收敛。若比值极限 $>1$ 或根值上极限 $>1$，则通项不趋零。等于 $1$ 时不能作结论；$1/n$ 与 $1/n^2$ 的两种极限均为 $1$，却一散一敛。
+\end{enumerate}
+
+\paragraph{两个从判别到误差的算例。}
+对 $\sum_{n\ge2}(n\log n)^{-1}$，比较 $p$ 级数不直接，因为 $\log n$ 变化慢。用积分判别，$\int_2^R dx/(x\log x)=\log\log R-\log\log2$ 无界，故发散。若把分母改成 $n(\log n)^2$，积分到无穷收敛，截断余项不超过 $1/\log N$（$N\ge2$）。另看 $\sum(-1)^{n-1}/n^2$，绝对收敛；若按交错级数估计，第 $N$ 项后的余项不超过 $1/(N+1)^2$。对交错调和级数则仅条件收敛，不能随意重排。
+
+\paragraph{Dirichlet 与 Abel 为什么不同？}
+对 $A_k=\sum_{j=1}^{k}a_j$，分部求和把乘积之和写为
+\[
+ \sum_{k=m}^{n}a_kb_k
+ =A_nb_n-A_{m-1}b_m+\sum_{k=m}^{n-1}A_k(b_k-b_{k+1}).
+\]
+若 $A_k$ 有界、$b_k$ 单调趋零，差分项可用首尾之差控制，边界项也小，这就是 Dirichlet 判别。若 $\sum a_k$ 收敛而 $b_k$ 仅单调有界，可写 $b_k=\ell+(b_k-\ell)$，前部分是收敛级数的常数倍，后部分再用 Dirichlet，这就是 Abel 判别。例 $\sum(-1)^n(1+1/n)/n$ 可看作收敛交错调和级数再乘单调有界的 $1+1/n$。
+\BOTH{见到正、负项时先尝试绝对值级数；绝对值判别不通过时，再问是否交错单调或振荡部分和有界。不能从绝对值级数发散直接推出原级数发散。}{Absolute convergence implies convergence but not conversely. Use alternating, Dirichlet or Abel tests only after checking their own hypotheses.}
+
 \section{多元极限与连续 | Limits and continuity in \texorpdfstring{$\R^n$}{R\^{}n}}
+\label{ma:multi}
 
 \subsection{范数、点列收敛与紧致性 | Norms, convergence and compactness}
 \BOTH{$\R^n$ 上定义内积 $\langle x,y\rangle=\sum x_iy_i$、范数 $\|x\|=\sqrt{\langle x,x\rangle}$ 与距离；Cauchy--Schwarz 不等式 $|\langle x,y\rangle|\le\|x\|\|y\|$ 给出三角不等式。所有范数等价（$\|x\|_\infty\le\|x\|_2\le\sqrt n\,\|x\|_\infty$），故开集、闭集、紧致、极限与连续不依赖范数选择，只在估计常数时需注意。点列收敛 $x_k\to x$ 当且仅当每个坐标收敛，这把 $\R^n$ 的问题化为 $n$ 个一维问题，并给出 $\R^n$ 的完备性（Cauchy 列逐坐标收敛）。}{On $\R^n$ define the inner product, norm and distance; Cauchy--Schwarz gives the triangle inequality. All norms are equivalent ($\|x\|_\infty\le\|x\|_2$ and $\|x\|_2\le\sqrt n\,\|x\|_\infty$), so open sets, closed sets, compactness, limits and continuity are independent of the norm, only constants in estimates depend on it. Convergence $x_k\to x$ iff each coordinate converges, reducing $\R^n$ to $n$ one-dimensional problems and giving completeness of $\R^n$.}
@@ -182,6 +304,34 @@ A=\{q\in\Q:\ q\ge0,\ q^2<2\}
 \BOTH{\textbf{Cantor 定理.} 紧集上的连续函数必一致连续。证：否则有 $\varepsilon_0>0$ 及 $x_k,y_k$ 使 $\|x_k-y_k\|\to0$ 但 $\|f(x_k)-f(y_k)\|\ge\varepsilon_0$；抽子列 $y_{k_j}\to y_0$，则 $x_{k_j}\to y_0$，连续性矛盾。非紧集不保证：$x^2$ 在 $\R$ 上不一致连续。}{\textbf{Cantor's theorem.} A continuous function on a compact set is uniformly continuous. Proof: otherwise $\varepsilon_0>0$ and $x_k,y_k$ satisfy $\|x_k-y_k\|\to0$ but $\|f(x_k)-f(y_k)\|\ge\varepsilon_0$; a subsequence $y_{k_j}\to y_0$ forces $x_{k_j}\to y_0$, contradicting continuity. Noncompact sets do not guarantee it: $x^2$ on $\R$.}
 \BOTH{多元没有 L'H\^opital 法则：它依赖全序、单调性和一元中值定理，而 $\R^n$ 无全序、中值定理只有沿线段的形式、趋近方向无穷多。替代工具是范数夹逼、极坐标、Taylor 展开与序列判据。}{There is no multivariable l'H\^opital rule: it relies on a total order, monotonicity and the one-variable mean value theorem, none of which transfers to $\R^n$ (no total order, the mean value theorem only along segments, infinitely many directions). Replacements are norm squeezing, polar coordinates, Taylor expansion and the sequential criterion.}
 \ASK{证明或反证多元极限分别怎么做？}{How do you prove or disprove a multivariable limit?}{反证：找两条路径（直线、抛物线、坐标轴）给不同极限。证明：给方向一致估计 $|f(x)-L|\le C\|x-a\|^\alpha$，或极坐标后只依赖 $r$；序列判据统一两者。累次极限相等只是重极限存在的弱证据，不能作证明。}{Disprove by two paths (lines, parabolas, axes) with different limits; prove by a direction-independent estimate $|f(x)-L|\le C\|x-a\|^\alpha$, or by polar coordinates depending only on $r$; the sequential criterion unifies both. Equality of iterated limits is only weak evidence for a joint limit, not a proof.}
+
+\subsection{多元极限与紧性：反例和统一估计怎么构造}
+\textit{教材 §11.1--11.4；原分册二、三的重复内容在这里合并。}
+\paragraph{重极限的定义控制整个穿孔球。}
+对 $f:D\subset\R^n\to\R$，若 $a$ 是 $D$ 的聚点，$\lim_{x\to a}f(x)=L$ 意味着：对任意 $\varepsilon>0$，存在 $\delta>0$，使所有 $x\in D$ 中满足 $0<|x-a|<\delta$ 的点同时满足 $|f(x)-L|<\varepsilon$。点列判据把“所有趋于 $a$ 的点”换成“每一列趋于 $a$ 的点”，但不是“任选一条轴或一条直线”。若找到两条路径的极限不同，足以否定重极限；即使沿每条直线结果相同，也不能证明它存在。
+
+\paragraph{找到能暴露不同量级的路径。}
+对 $f(x,y)=x^2y/(x^4+y^2)$，当 $y=kx$ 且 $k\ne0$ 时，
+\[
+ f(x,kx)=\frac{kx}{x^2+k^2}\longrightarrow0.
+\]
+两条坐标轴上也为零。分母中 $x^4$ 与 $y^2$ 的量级提示取 $y=tx^2$；代入得 $t/(1+t^2)$，例如 $t=1$ 时为 $1/2$。全体直线路径给出同一个值，仍不能推出重极限。若某一重极限存在且相应内层极限在邻域（不含中心亦可）都存在，则对应累次极限等于重极限：把统一的穿孔球估计对固定外变量先取内层极限即可。反向不成立，本例两个累次极限都为零。
+
+\paragraph{证明存在时，要给和路径无关的上界。}
+看 $g(x,y)=xy^2/(x^2+y^2)$。因为 $y^2/(x^2+y^2)\le1$，有
+$|g(x,y)|\le|x|\le\sqrt{x^2+y^2}$，故重极限为零。极坐标法也是统一估计：代入 $x=r\cos\theta,y=r\sin\theta$ 后若出现 $r^\alpha H(r,\theta)$，应检查 $\alpha>0$ 且 $H$ 对所有角度有共同界。只对每个固定 $\theta$ 分别放 $r\to0$，仍只算了直线路径。
+
+\paragraph{开、闭与紧致怎么判断。}
+开集要求任一点都有一个包含于集合的开球。闭集可用补集开或序列刻画：集合内一列若在 $\R^n$ 收敛，极限应留在集合。紧致是开覆盖存在有限子覆盖，在有限维欧氏空间等价于闭且有界，也等价于任意序列存在收敛到集合内点的子列。例如 $\{(x,y):xy=1\}$ 是连续函数 $xy$ 的闭水平集，却沿 $(n,1/n)$ 无界，故不紧。
+
+\paragraph{紧集上的三个结论不共用同一个证明。}
+设连续 $f:K\to\R$，$K$ 非空且紧。
+\begin{enumerate}
+\item 反证有界性：若无界，可选 $|f(x_n)|>n$，抽收敛子列后与连续性冲突。
+\item 证明最大值：从 $f(K)$ 中选 $f(x_n)>\sup f(K)-1/n$，抽子列收敛到 $K$ 中点，连续性把上确界变为函数值；最小值对 $-f$ 同理。
+\item 证明一致连续性：若有坏点对 $|x_n-y_n|<1/n$ 而函数值差保持正下界，抽一个收敛子列，两个点列都趋于同一点，矛盾。
+\end{enumerate}
+\BOTH{迁移到面试题：路径不同可证不存在；用一个共同的球内界证明存在。紧集上取到最值用的是上确界加子列回到集合内，不能只说“图像看起来封闭”。}{Different paths can disprove a joint limit. A uniform bound in a punctured ball can prove it. Compactness places a convergent subsequence back in the set, which is essential for attaining the supremum.}
 
 \section{多元微分 | Differentiation of several variables}
 
@@ -202,7 +352,40 @@ A=\{q\in\Q:\ q\ge0,\ q^2<2\}
 \BOTH{\textbf{无条件极值.} 必要条件（Fermat）：内点局部极值且可微则 $\nabla f=0$（驻点）。充分条件（Hessian 判别）：$f\in C^2$、$\nabla f(a)=0$ 时，$H(a)$ 正定给严格局部极小、负定给严格局部极大、不定给鞍点；二元情形 $f_{xx}f_{yy}-f_{xy}^2>0$ 且 $f_{xx}>0$（$<0$）为极小（极大），行列式 $<0$ 为鞍点，$=0$ 失效。}{\textbf{Unconstrained extrema.} Necessary (Fermat): an interior local extremum of a differentiable function is stationary, $\nabla f=0$. Sufficient (Hessian test): for $f\in C^2$ with $\nabla f(a)=0$, positive definiteness of $H(a)$ gives a strict local minimum, negative definiteness a strict local maximum, indefiniteness a saddle. In two variables $f_{xx}f_{yy}-f_{xy}^2>0$ with $f_{xx}>0$ ($<0$) gives a minimum (maximum); a negative determinant a saddle; a zero determinant is inconclusive.}
 \BOTH{\textbf{条件极值与 Lagrange 乘子.} 在约束 $g_k(x)=0$（$k=1,\ldots,m<n$）下极小化 $f$。若 $f,g_k\in C^1$、$x_0$ 是条件极值点、约束 Jacobian 满秩，则存在乘子 $\lambda_k$ 使 $\nabla f(x_0)=\sum_k\lambda_k\nabla g_k(x_0)$。几何：$\nabla f$ 落在约束法空间 $\mathrm{span}\{\nabla g_k\}$ 内，否则沿可行集还有改进方向。充分条件在切空间 $T=\{h:\nabla g_k\cdot h=0\}$ 上用 $H_xL$ 的定号，$L=f-\sum\lambda_kg_k$；二阶判别只在切子空间上做。$\lambda_k=\partial f^*/\partial c_k$ 是最优值对约束水平的敏感度。}{\textbf{Constrained extrema and Lagrange multipliers.} Minimize $f$ subject to $g_k(x)=0$. If $f,g_k\in C^1$, $x_0$ is a constrained extremum and the constraint Jacobian has full rank, then $\nabla f(x_0)=\sum_k\lambda_k\nabla g_k(x_0)$ for some multipliers; geometrically $\nabla f$ lies in the normal space spanned by the $\nabla g_k$, otherwise the objective could still improve along the feasible set. The sufficient condition uses the definiteness of $H_xL$ on the tangent space $T$, with $L=f-\sum\lambda_kg_k$. Also $\lambda_k=\partial f^*/\partial c_k$ is the sensitivity of the optimal value to the constraint level.}
 \EX{$f(x,y)=x^2+xy+y^2$：梯度 $(2x+y,x+2y)$ 只在原点为零，$H=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ 正定（配平方 $f=(x+y/2)^2+3y^2/4$），故原点为（全局）严格极小。求 $V=8xyz$ 在 $x^2+y^2+z^2=1$、$x,y,z>0$ 的最大：$L=8xyz-\lambda(x^2+y^2+z^2-1)$ 得 $x=y=z=1/\sqrt3$，$V=8\sqrt3/9$。}{For $f(x,y)=x^2+xy+y^2$, the gradient vanishes only at the origin and $H$ is positive definite (completing squares), so the origin is a strict (global) minimum. Maximizing $V=8xyz$ on $x^2+y^2+z^2=1$ with $x,y,z>0$: from $L=8xyz-\lambda(x^2+y^2+z^2-1)$ we get $x=y=z=1/\sqrt3$ and $V=8\sqrt3/9$.}
-\ASK{为什么约束需要 Jacobian 满秩？}{Why must the constraint Jacobian have full rank?}{满秩保证 $\nabla g_k$ 线性无关，可行集在极值点附近是光滑的 $(n-m)$ 维流形，切空间与法空间有意义；否则可行集退化，Lagrange 条件失效。例：在 $g=x^2=0$ 下最小化 $f=x$，解为 $(0,0)$，但 $\nabla g=(0,0)$，不存在满足 $\nabla f=\lambda\nabla g$ 的乘子。}{Full rank makes the normals independent, so the feasible set is a smooth $(n-m)$-manifold near the extremum and tangent/normal spaces are defined; otherwise the set degenerates and the Lagrange condition fails. Example: minimize $f=x$ subject to $g=x^2=0$; the solution is $(0,0)$, but $\nabla g=(0,0)$ and no multiplier satisfies $\nabla f=\lambda\nabla g$.}
+\ASK{为什么约束需要 Jacobian 满秩？}{Why must the constraint Jacobian have full rank?}{满秩保证 $\nabla g_k$ 线性无关，可行集在极值点附近是光滑的 $(n-m)$ 维流形，切空间与法空间有意义；秩不满时，不能保证乘子条件成立。例：在 $g=x^2=0$ 下最小化 $f=x$，每个 $(0,y)$ 都最优；取原点，却有 $\nabla g=(0,0)$，不存在满足 $\nabla f=\lambda\nabla g$ 的乘子。}{Full rank makes the normals independent, so the feasible set is a smooth $(n-m)$-manifold near the extremum and tangent/normal spaces are defined; without full rank, the multiplier condition need not hold. Example: minimizing $f=x$ subject to $g=x^2=0$ makes every $(0,y)$ optimal. At the origin, $\nabla g=(0,0)$ and no multiplier satisfies $\nabla f=\lambda\nabla g$.}
+
+\subsection{全微分、隐函数、极值：逐步验条件}
+\textit{教材 §12.1--12.7。}
+\paragraph{可微的定义不是“两个偏导都存在”。}
+$f$ 在 $a$ 可微是指存在线性映射 $L$，使
+\[
+ f(a+h)-f(a)=Lh+o(|h|).
+\]
+把 $h$ 分别取在各坐标轴上，得到 $Lh=\nabla f(a)^{\mathsf T}h$（把梯度当作列向量）。因此全微分由偏导决定，但有偏导不等于存在上述余项。若一阶偏导在 $a$ 的邻域存在并在 $a$ 连续，可把增量拆成逐个坐标的增量，每段用一元中值定理，得到误差不超过 $o(1)\sum|h_i|=o(|h|)$。这说明连续偏导是充分条件，不是可微的定义。
+
+\paragraph{各方向导数都有，也可能不连续。}
+令 $f(0,0)=0$，其余点令 $f(x,y)=x^3y/(x^6+y^2)$。沿方向 $(a,b)$ 固定走 $t(a,b)$。若 $b\ne0$，$f(ta,tb)=t^2a^3b/(t^4a^6+b^2)$，除以 $t$ 趋零；若 $b=0$，函数沿该线恒零。所以原点所有方向导数为零。沿 $y=x^3$，函数值却恒为 $1/2$，故不连续，更不可微。另一个对照是 $g(x,y)=x^2\sin(1/x)$（$x\ne0$，$x=0$ 取零）：$|g|\le x^2$ 证明原点可微，而 $g_x$ 在原点不连续。
+
+\paragraph{链式法则先写矩阵维数。}
+$g:\R^n\to\R^m$、$f:\R^m\to\R^k$ 在相应点可微，则
+\[
+ D(f\circ g)(a)=Df(g(a))Dg(a)\qquad (k\times m)(m\times n).
+\]
+例如 $f(u,v)=u^2+v$、$g(x,y)=(x+y,xy)$，在 $(1,2)$ 时 $Df=(6,1)$，$Dg=\begin{pmatrix}1&1\\2&1\end{pmatrix}$，乘得 $(8,7)$。直接展开 $(x+y)^2+xy$ 可复核两个偏导。若对调矩阵，通常维数不符，即使维数相同也不代表可交换。
+
+\paragraph{隐函数是局部结论，先确定能解哪个变量。}
+若 $F$ 在 $(a,b)$ 的邻域 $C^1$，$F(a,b)=0$，且 $F_y(a,b)\ne0$，则在相应邻域唯一地解为 $y=\varphi(x)$，并有
+\[
+ \varphi'(x)=-\frac{F_x(x,\varphi(x))}{F_y(x,\varphi(x))}.
+\]
+例 $F=x^2+y^2-1$。在 $(0,1)$ 有 $F_y=2$，解出上半支，$y'=-x/y$，此点导数为零。若在 $(1,0)$，不能按该定理解 $y$ 为 $x$ 的函数，但 $F_x=2$，可解成 $x=\psi(y)$。向量方程把非零偏导换成 $D_y F$ 可逆，求导得到 $D\varphi=-(D_yF)^{-1}D_xF$。反函数定理同样先检查局部 Jacobian 是否可逆，不能据此断言全局一一对应。
+
+\paragraph{用 Taylor 区分充分条件与必要条件。}
+在 $C^2$ 情形下，平稳点附近 $f(a+h)-f(a)=\tfrac12 h^{\mathsf T}H_f(a)h+o(|h|^2)$。若 Hessian 正定，单位球面上二次型有严格正下界，故有严格局部极小；负定同理给严格局部极大。不定时沿给出正值、负值的两方向得到鞍点。半正定不能作结论：$x^4+y^2$ 与 $-x^4+y^2$ 在原点 Hessian 相同，前者严格极小，后者为鞍点。
+
+\paragraph{条件极值要把奇异点和边界列入。}
+在等式约束 $g=0$ 的正则点（$\nabla g\ne0$），可行曲线的切向量 $v$ 满足 $\nabla g\cdot v=0$。若限制函数在该点取局部极值，沿切方向的一阶变化也为零，所以 $\nabla f=\lambda\nabla g$。在椭圆 $x^2+4y^2=4$ 上求 $f=xy$ 的最大最小值，方程是 $y=2\lambda x$、$x=8\lambda y$。非零点的坐标不能有一个为零，否则两式逼出另一个也为零。联立得 $16\lambda^2=1$，$x^2=4y^2$，结合椭圆得 $|x|=\sqrt2,|y|=1/\sqrt2$，所以最大值 $1$、最小值 $-1$。可行椭圆紧，且其上约束梯度不为零，候选比较才完整。一般还须另查约束梯度退化点、端点或其他边界。
+\BOTH{可微：验证统一余项。隐函数：先选 Jacobian 非退化的变量块。极值：先查候选，再区分局部与全局，最后说明边界有没有漏。}{Differentiability requires a uniform remainder. For an implicit function, identify the invertible derivative block. For extrema, check all candidates and distinguish local from global conclusions.}
 
 \section{多元积分 | Integration of several variables}
 
@@ -228,6 +411,141 @@ A=\{q\in\Q:\ q\ge0,\ q^2<2\}
 \EX{Green：$D$ 为三角形 $(0,0)\to(2,0)\to(2,1)$，$P=x^2-y$、$Q=x+y^2$，$Q_x-P_y=2$ 且面积 $1$，故环流 $2$；逐段计算同样得 $\frac83+\frac73-3=2$。Gauss：$F=(xy,yz,zx)$ 在 $[0,1]^3$ 上散度为 $y+z+x$，其积分为 $3/2$，直接算三个 $x=1,y=1,z=1$ 面各贡献 $1/2$ 一致。}{Green: for the triangle $(0,0)\to(2,0)\to(2,1)$ with $P=x^2-y$, $Q=x+y^2$, we have $Q_x-P_y=2$ and area $1$, so the circulation is $2$; direct edge-by-edge computation also gives $\frac83+\frac73-3=2$. Gauss: for $F=(xy,yz,zx)$ on $[0,1]^3$ the divergence is $y+z+x$ with integral $3/2$, matching the direct flux through the faces $x=1,y=1,z=1$ of $1/2$ each.}
 \REMARK{守恒律：对任意控制体 $\Omega$，质量变化率等于负的边界通量，由 Gauss 公式得连续性方程 $\rho_t+\nabla\cdot(\rho v)=0$；热传导 $\rho c\,T_t=\nabla\cdot(k\nabla T)$ 同理。三个公式统一为一般 Stokes 公式 $\int_{\partial\Omega}\omega=\int_\Omega d\omega$。}{Conservation laws: the rate of change of mass in a control volume equals minus the boundary flux, which by Gauss gives the continuity equation $\rho_t+\nabla\cdot(\rho v)=0$; heat conduction $\rho cT_t=\nabla\cdot(k\nabla T)$ is analogous. The three theorems unify as the general Stokes formula $\int_{\partial\Omega}\omega=\int_\Omega d\omega$.}
 \ASK{Gauss 公式为什么要求闭曲面与外法向？}{Why does Gauss require a closed surface and an outward normal?}{散度定理算净流出量：只有闭曲面区分内外，外法向使 $F\cdot n>0$ 表示流出。开曲面通量只是总通量的一部分；取内法向每项差负号。}{The divergence theorem computes net outflow: only a closed surface separates inside from outside, and the outward normal makes $F\cdot n>0$ mean outflow. An open surface gives only part of the total flux; an inward normal flips every sign.}
+
+\subsection{重积分先画区域：换序、换元与广义二重积分}
+\textit{教材 §13.1--13.4。}
+\paragraph{换序不是把两个积分符号交换。}
+设 $D=\{(x,y):0\le x\le1,\ x^2\le y\le x\}$，求 $\iint_D x\,dx\,dy$。竖切时，$x$ 固定，$y$ 从 $x^2$ 到 $x$：
+\[
+ \int_0^1\int_{x^2}^{x}x\,dy\,dx
+ =\int_0^1(x^2-x^3)\,dx=\frac1{12}.
+\]
+横切时，先将原两个约束改写为 $y\le x\le\sqrt y$，$0\le y\le1$，所以
+\[
+ \int_0^1\int_y^{\sqrt y}x\,dx\,dy
+ =\frac12\int_0^1(y-y^2)\,dy=\frac1{12}.
+\]
+方法：先投影确定外限，再沿切片确定内限；边界表达随外变量改变时分段。这里函数连续、区域边界由有限条光滑弧组成，Fubini 的这种定积分写法可用。若有奇点或区域无界，先说明绝对收敛或非负情形的适用论证，不能照抄定积分结论。
+
+\paragraph{换元先写逆关系和新边界，再乘 Jacobian。}
+设 $D=\{(x,y):0\le x+y\le2,\ 0\le x-y\le1\}$。令 $u=x+y,v=x-y$，则 $x=(u+v)/2,y=(u-v)/2$，矩形新区域为 $[0,2]\times[0,1]$，且 $|\det D(x,y)/D(u,v)|=1/2$。由此面积为 $1$，并有
+\[
+ \iint_D (x+y)\,dx\,dy
+ =\frac12\int_0^2\int_0^1u\,dv\,du=1.
+\]
+写成原坐标到新坐标的 Jacobian 时，行列式绝对值是 $2$，必须取倒数才能乘到 $du\,dv$ 上。普通面积元乘的是绝对值，不因换元反向而出现负面积。一般的 $C^1$ 换元需在相应内域一一、Jacobian 非零；极坐标可避开原点和割线，再处理这些零面积边界。
+
+\paragraph{广义积分先判局部奇性的阶。}
+单位圆盘上 $\iint (x^2+y^2)^{-p/2}\,dx\,dy$，在原点有潜在奇点。截去半径 $\varepsilon$ 的小圆，换成极坐标得
+\[
+ 2\pi\int_\varepsilon^1 r^{1-p}\,dr.
+\]
+当 $p<2$ 时极限为 $2\pi/(2-p)$；$p=2$ 对数发散，$p>2$ 幂次发散。二维面积元的一个 $r$ 把临界指数从一维的 $1$ 变成 $2$。若研究整个平面外侧 $r\ge1$，同一幂函数则在 $p>2$ 时可积；原点和无穷远的条件方向相反。
+
+\subsection{读图核对：为什么一张区域图能决定积分上下限}
+\noindent 图中的区域仍是 $0\le x\le1,\ x^2\le y\le x$。两根彩色切片说明同一区域可以由两套不等式描述。
+\begin{center}
+\begin{tikzpicture}[x=6cm,y=5cm,>=Latex]
+ \fill[blue!12] (0,0)--(1,1)--plot[domain=1:0,samples=80] (\x,{\x*\x})--cycle;
+ \draw[->] (-.055,0)--(1.14,0) node[right]{$x$};
+ \draw[->] (0,-.06)--(0,1.13) node[above]{$y$};
+ \draw[thick,blue!70!black] (0,0)--(1,1) node[above right]{$y=x$};
+ \draw[thick,blue!70!black] plot[domain=0:1,samples=80] (\x,{\x*\x});
+ \node[anchor=west,blue!65!black] at (.88,.60){$y=x^2$};
+ \draw[orange!81!black,line width=1.5pt] (.45,.2025)--(.45,.45);
+ \draw[green!45!black,line width=1.5pt] (.6,.6)--({sqrt(.6)},.6);
+ \node[orange!81!black,anchor=east] at (.425,.27){\small 固定 $x$};
+ \node[green!45!black] at (.645,.82){\small 固定 $y$};
+ \draw[dotted] (.45,0)--(.45,.2025);
+ \draw[dotted] (0,.6)--(.6,.6);
+\end{tikzpicture}
+\end{center}
+\BOTH{竖切先给 $x$ 的投影 $[0,1]$，再从下面的抛物线走到上面的直线。横切先给 $y$ 的投影 $[0,1]$，再从左边的 $x=y$ 走到右边的 $x=\sqrt y$。这也解释了为什么平方根要取正支：整个积分域都在第一象限。}{For vertical slices, the parabola is the lower boundary. For horizontal slices, its positive square-root branch is the right boundary. The projection of the region determines the outer limits.}
+
+\subsection{线积分、面积分及三条公式：把方向写进答案}
+\textit{教材 §13.7--13.9。}
+\paragraph{两个“型”不是同一公式换符号。}
+曲线 $\gamma:[a,b]\to\R^3$，第一型 $\int_\gamma f\,ds=\int_a^b f(\gamma)|\gamma'|dt$，反向不变；第二型 $\int_\gamma F\cdot d\mathbf r=\int_a^b F(\gamma)\cdot\gamma'\,dt$，反向变号。曲面参数化 $\mathbf r(u,v)$ 下，第一型用 $|\mathbf r_u\times\mathbf r_v|$，第二型通量用与指定法向同向的叉积向量。写完参数域后，还要检查它诱导的曲线方向或法向是否与题目一致。
+
+\paragraph{Green：用同一题验算取向。}
+取单位圆盘 $D$，$P=-y/2,Q=x/2$，正向边界取逆时针。因为 $Q_x-P_y=1$，Green 公式给
+$\oint_{\partial D}P\,dx+Q\,dy=\iint_D1\,dx\,dy=\pi$。
+直接参数化 $(\cos t,\sin t)$，$0\le t\le2\pi$，被积式为 $(\sin^2t+\cos^2t)/2=1/2$，同得 $\pi$。若是带洞区域，外圈逆时针、内圈顺时针，使沿边界走时区域始终在左边。$(-y,x)/(x^2+y^2)$ 在原点外的旋度为零，但绕原点的单位圆环流为 $2\pi$；不能用包含奇点的整圆盘套公式。
+
+\paragraph{Gauss：只对闭曲面用。}
+$F=(x,y,z)$，球面半径 $R$，取外法向。散度是 $3$，由 Gauss 公式通量为 $3(4\pi R^3/3)=4\pi R^3$；直接算 $F\cdot n=R$、球面积 $4\pi R^2$ 得相同值。若只给上半球面，先用底面闭合再减去底面通量；底面的外法向朝下。是否补面、补面方向是什么，都属于解题条件。
+
+\paragraph{Stokes：边界与法向成右手关系。}
+取 $F=(-y/2,x/2,0)$，则 $\nabla\times F=(0,0,1)$。以上半单位球面 $S$ 为曲面，选外法向。从上方看，赤道边界方向是逆时针。Stokes 公式给
+\[
+ \iint_S(\nabla\times F)\cdot n\,dS=\oint_{\partial S}F\cdot d\mathbf r=\pi .
+\]
+把 $S$ 换成同一赤道边界、法向朝上的单位圆盘也能核对。可以换曲面的理由是两块曲面上都能用 Stokes，且两条诱导边界方向相同；若途中跨过场的奇点，便不能直接照用。
+\BOTH{选公式：平面闭曲线环流对应 Green；空间闭曲面通量对应 Gauss；空间曲面上旋度的通量与边界环流对应 Stokes。先查定义域中的奇点，再说取向。}{Green relates planar circulation to an area integral, Gauss relates outward flux through a closed surface to divergence, and Stokes relates circulation to curl flux. Check singularities and orientation before applying any of them.}
+
+\section{函数列、函数项级数与幂级数 | Function sequences, series and power series}
+\label{ma:functionseries}
+\textit{教材 §14.1--14.3；这是数项级数到含参变量积分和 Fourier 级数之间的桥梁。}
+
+\subsection{逐点收敛与一致收敛}
+\BOTH{设 $f_n:E\to\R$。逐点收敛是对每个固定 $x\in E$，$f_n(x)\to f(x)$；在 $\varepsilon$--$N$ 语言里，$N$ 可以依赖 $x$。一致收敛则要求对任给 $\varepsilon>0$，存在一个 $N(\varepsilon)$，使所有 $n\ge N$ 和所有 $x\in E$ 同时满足 $|f_n(x)-f(x)|<\varepsilon$。等价地，$\sup_E|f_n-f|\to0$。否定一致收敛时可随 $n$ 选最不利的 $x_n$，只要误差始终有固定正下界。}{Pointwise convergence allows the threshold to depend on the point. Uniform convergence uses one threshold for the entire set, equivalently the supremum error tends to zero. To disprove uniform convergence, the bad point may vary with the index.}
+
+\paragraph{同一个函数列，集合变了，结论会变。}
+$f_n(x)=x^n$ 在 $[0,1]$ 上逐点趋于 $f(x)=0$（$x<1$）、$f(1)=1$，这个极限在 $1$ 不连续。直接算，在 $[0,1)$ 上虽去掉了不连续点，$\sup_{0\le x<1}x^n=1$ 仍不一致收敛；取 $x_n=1-1/n$，值趋于 $e^{-1}$，也能否定一致收敛。在每个 $[0,r]$、$r<1$ 上，$|x^n|\le r^n$ 才给统一误差界。口试时一定说清楚在哪个集合上判别。
+
+\paragraph{一致 Cauchy 判据不需要先知道极限。}
+函数项级数 $\sum u_n(x)$ 一致收敛，是指部分和 $S_N$ 一致收敛。等价地，对每个 $\varepsilon>0$ 存在 $N$，使任意 $m>n\ge N$ 都有
+\[
+ \sup_{x\in E}\left|\sum_{k=n+1}^{m}u_k(x)\right|<\varepsilon .
+\]
+必要性由三角不等式；充分性先对每个 $x$ 用实数 Cauchy 准则得到极限，再在上述\emph{同一个} $N$ 下令 $m\to\infty$，得到一致误差界（先用 $\varepsilon/2$ 可保严格不等号）。必要条件是 $\sup_E|u_n|\to0$，但还需要控制整段尾和。
+
+\subsection{一致收敛的判别法和运算}
+\paragraph{Weierstrass 判别法的上界能不能依赖 $x$？}
+若 $|u_n(x)|\le M_n$ 对所有 $x\in E$ 成立，且 $\sum M_n$ 收敛，尾和的上界就是 $\sum_{k>n}M_k$，与 $x$ 无关。例 $\sum \sin(nx)/n^2$ 在整条实线上一致收敛；$N$ 项余项不超过 $\sum_{n>N}n^{-2}\le1/N$。只找到逐点收敛的 $\sum M_n(x)$ 不能套这个判别；也不能因找不到可和的上界就宣布不一致收敛。
+
+\paragraph{振荡项为什么能用 Dirichlet 判别？}
+若 $A_N(x)=\sum_{n=1}^N a_n(x)$ 在 $N,x$ 上一致有界，而 $b_n(x)$ 对每个 $x$ 非负、递减且一致趋零，分部求和给
+\[
+ \left|\sum_{k=n+1}^{m}a_k(x)b_k(x)\right|
+ \le 2M b_{n+1}(x),\qquad M=\sup_{N,x}|A_N(x)|.
+\]
+尾项一致趋零。对 $\sum \sin(nx)/n$，由复等比和，$|\sum_{k=1}^N\sin(kx)|\le 1/|\sin(x/2)|$。因此在 $[\delta,2\pi-\delta]$（$0<\delta<\pi$）可用该判别。这个界在靠近 $0$ 或 $2\pi$ 时变坏，所以不能拿同一论证覆盖整个周期。与上一例对照：分母是 $n^2$ 时无需借助振荡，分母是 $n$ 时要看参数区间。
+
+\paragraph{逐项取极限、积分、求导分别查什么？}
+\begin{enumerate}
+\item 若连续的 $f_n$ 在 $E$ 上一致收敛到 $f$，则 $f$ 连续。固定 $x_0$，把差 $|f(x)-f(x_0)|$ 拆为两端的逼近误差和中间 $|f_N(x)-f_N(x_0)|$；先固定足够大的 $N$，再由 $f_N$ 连续选邻域。
+\item 在有限闭区间，若每个 $f_n$ 可积且一致趋于 $f$，则 $f$ 也可积，并且 $|\int(f_n-f)|\le(b-a)\sup|f_n-f|$。所以可交换极限与积分。函数项级数对部分和应用同一结论即可。
+\item 若 $f_n\in C^1[a,b]$、$f_n(x_0)$ 在至少一个固定点收敛，且 $f_n'$ 一致收敛到 $g$，则
+\[
+ f_n(x)=f_n(x_0)+\int_{x_0}^{x} f_n'(t)\,dt
+ \quad\Longrightarrow\quad
+ f(x)=\lim_n f_n(x_0)+\int_{x_0}^{x} g(t)\,dt.
+\]
+于是 $f_n\to f$ 一致，且 $f'=g$。检查的重点是\emph{导数列}一致收敛与一个锚点，而不是只看原列。
+\end{enumerate}
+例如 $f_n(x)=\sin(nx)/n$ 在 $[-1,1]$ 一致趋零，但 $f_n'(0)=1$ 不趋于极限函数在 $0$ 的导数 $0$。这直接说明原列一致收敛不够。
+\BOTH{统一的关键：估计必须先对变量取上确界；对微分运算，要把导数列的控制写出来。}{Uniform convergence is a supremum-error statement. Differentiation requires control of the derivatives, not just uniform approximation of function values.}
+
+\subsection{幂级数：收敛半径、端点和逐项运算}
+\textit{教材 §14.3，尤其是 Abel 第一定理、第二定理和幂级数的逐项运算。}
+\paragraph{先求半径，端点单独算。}
+对 $\sum_{n\ge0} a_n(x-x_0)^n$，以
+\[
+ R=\frac{1}{\limsup_{n\to\infty}|a_n|^{1/n}}
+\]
+求收敛半径（分母为 $0$ 或 $+\infty$ 时分别取 $R=+\infty$ 或 $0$）。若 $|x-x_0|<R$，根值判别给绝对收敛；若 $|x-x_0|>R$，通项不趋零；等于 $R$ 不给结论。若系数比的极限存在并有意义，也可用比值判别求半径。例 $\sum_{n\ge1} (x-2)^n/n$ 的半径为 $1$，左端 $x=1$ 是交错调和级数，右端 $x=3$ 是调和级数，故收敛区间为 $[1,3)$，不是闭区间 $[1,3]$。
+
+\paragraph{为什么只说在收敛区间内部的闭区间一致？}
+取 $0<r<R$，在 $|x-x_0|\le r$ 上，$|a_n(x-x_0)^n|\le |a_n|r^n$，右边可和，所以在每个这样的闭区间一致收敛。逐项求导和积分后的级数具有同样半径（例如 $n^{1/n}\to1$，求导不改变系数增长的根值量级）。对落在半径内的每个闭子区间，用一致收敛定理得到逐项运算。不能因此断言端点也能逐项求导：上例在 $x=1$ 原级数收敛，导数级数在该点的通项却是 $(-1)^{n-1}$，不趋零。
+
+\paragraph{从几何级数推出对数，不靠背公式。}
+对 $|t|<1$，$(1-t)^{-1}=\sum_{n\ge0}t^n$。固定 $|x|<1$，级数在连接 $0$ 与 $x$ 的闭区间上一致收敛，可以逐项积分，得到
+\[
+ -\log(1-x)=\sum_{n\ge1}\frac{x^n}{n},\qquad |x|<1 .
+\]
+若 $|x|\le r<1$，$N$ 项后的余项有绝对上界 $r^{N+1}/((N+1)(1-r))$。想移到端点，必须独立判级数是否收敛，并在需要等同于函数的端点值时另用 Abel 端点定理或其它论证。
+\BOTH{Taylor 公式给有限阶近似；等于自己的无穷 Taylor 级数还要证明余项趋零。反例是 $e^{-1/x^2}$ 在 $x\ne0$ 的值，延拓到 $0$ 取零后所有阶导数在 $0$ 都为零，但邻近点函数并不为零。}{A Taylor polynomial and a convergent Taylor representation are different claims. To identify the infinite series with the function, show that its remainder vanishes.}
 
 \section{含参变量积分 | Integrals depending on a parameter}
 \noindent\textit{依据李逸《基本分析讲义》第十五章 §15.1--15.2。按书中用语区分含参变量定积分和含参变量广义积分。}
@@ -261,7 +579,34 @@ A=\{q\in\Q:\ q\ge0,\ q^2<2\}
 
 \ASK{拿到一道含参变量积分题，先检查什么？}{What should you check first in a parametric-integral problem?}{先辨认积分变量、参数范围以及积分是定积分还是广义积分。广义积分先截断，再决定需要控制原尾项还是偏导尾项。口试说明上界为什么对所选参数区间一致。}{Identify the parameter set and whether the integral is proper or improper. For an improper integral, truncate first and state whether the original tails or the derivative tails must be controlled uniformly.}
 
+\subsection{含参变量广义积分：用尾项做一个完整计算}
+\textit{教材 §15.2，尤其是定理 15.2.5--15.2.7、15.2.11。}
+\paragraph{先判断正则化参数的范围。}
+考虑
+\[
+ I(s)=\int_0^\infty e^{-sx}\frac{\sin x}{x}\,dx,\qquad s>0,
+\]
+在 $x=0$ 把 $\sin x/x$ 延拓为 $1$。在任何 $[c,d]\subset(0,\infty)$，$|e^{-sx}\sin x/x|\le e^{-cx}$，参数偏导的绝对值也不超过 $e^{-cx}$。因此原、偏导两个广义积分均一致收敛，可以按定理 15.2.11 求导：
+\[
+ I'(s)=-\int_0^\infty e^{-sx}\sin x\,dx=-\frac1{1+s^2}.
+\]
+最后一式可对 $\int_0^R e^{(-s+i)x}dx$ 取虚部，再令 $R\to\infty$，或对实积分分部积分两次。又因 $|I(s)|\le1/s$，$I(s)\to0$（$s\to\infty$），积分常数由此确定：
+\[
+ I(s)=\int_s^\infty\frac{du}{1+u^2}=\frac\pi2-\arctan s.
+\]
+
+\paragraph{让 $s\downarrow0$，换一种与 $s$ 无关的估计。}
+$e^{-cx}$ 的界在 $c\downarrow0$ 时不再给可积公共控制。对每个 $s\ge0$，$q_s(x)=e^{-sx}/x$ 在 $x>0$ 单调下降。有界振荡原函数提供新的公共尾界：对 $S>R>0$，
+\[
+ \left|\int_R^S \sin x\,q_s(x)\,dx\right|
+ \le q_s(R)+q_s(S)+\int_R^S[-q_s'(x)]dx
+ =2q_s(R)\le\frac2R .
+\]
+所以对 $s\ge0$ 原积分的尾部一致趋小。对有限截断 $[0,R]$，可直接令 $s\downarrow0$；统一尾界再允许 $R\to\infty$，从而 $\int_0^\infty\sin x/x\,dx=\pi/2$。注意这里为了让参数到端点只控制\emph{原积分尾}，没有宣称在 $s=0$ 可把导数移进积分。
+\BOTH{完整范式：先在远离边界的参数区间控制偏导，做积分号下求导；还要到参数端点时，另为原积分找一致尾界。两步用的估计可以不同。}{First justify differentiating on compact positive parameter intervals. Then establish a separate uniform bound on the original tails to reach the parameter endpoint.}
+
 \section{Fourier 级数 | Fourier series}
+\label{ma:fourier}
 
 \subsection{正交系、系数、Bessel 与收敛定理 | Orthogonality, coefficients, Bessel and convergence}
 \FORMULA{Fourier 系数与级数}{Fourier coefficients and series}
@@ -272,7 +617,7 @@ b_n=\frac1\pi\int_{-\pi}^{\pi}f\sin(nx)\,dx,\quad
 a_0=\frac1\pi\int_{-\pi}^{\pi}f\,dx .
 \]
 周期 $2L$ 时频率 $n\pi/L$、区间 $[-L,L]$、前因子 $1/L$。}{On $[-\pi,\pi]$ with inner product $\langle f,g\rangle=\int_{-\pi}^{\pi}fg$, sines and cosines of distinct frequencies are orthogonal. Orthogonal projection gives the displayed coefficients. For period $2L$ use frequency $n\pi/L$, interval $[-L,L]$ and prefactor $1/L$.}
-\BOTH{\textbf{Bessel 不等式.} 对任意 $N$，$\frac{a_0^2}{2}+\sum_{n=1}^{N}(a_n^2+b_n^2)\le\frac1\pi\int_{-\pi}^{\pi}f^2$。$S_N$ 在所有 $N$ 次三角多项式中使均方误差最小（正交投影/最佳逼近）。\textbf{Dirichlet--Jordan 收敛定理.} $f$ 以 $2\pi$ 为周期、可积；若 $f$ 在 $x$ 邻域分段单调或满足 Hölder 条件，则 Fourier 级数在 $x$ 收敛到 $\frac{f(x+)+f(x-)}{2}$（连续点为 $f(x)$，跳跃点为左右极限平均）。仅连续不足以保证逐点收敛（du Bois-Reymond 反例）。}{Bessel's inequality: for every $N$, $\frac{a_0^2}{2}+\sum_{n=1}^{N}(a_n^2+b_n^2)\le\frac1\pi\int_{-\pi}^{\pi}f^2$. The partial sum $S_N$ minimizes the mean-square error among trigonometric polynomials of degree $N$ (orthogonal projection). Dirichlet--Jordan theorem: for $2\pi$-periodic integrable $f$ that is piecewise monotone near $x$ or Hölder there, the Fourier series converges at $x$ to $\frac{f(x+)+f(x-)}{2}$ (to $f(x)$ at continuity points, the average of one-sided limits at jumps). Continuity alone does not ensure pointwise convergence (du Bois-Reymond).}
+\BOTH{\textbf{Bessel 不等式。} 对平方可积的 $f$，$S_N$ 在所有次数不超过 $N$ 的三角多项式中使均方误差最小，且 $a_0^2/2+\sum_{n=1}^{N}(a_n^2+b_n^2)\le\pi^{-1}\int_{-\pi}^{\pi} f^2$。\textbf{逐点收敛。} 按教材定理 16.2.27，设 $f$ 为 $2\pi$ 周期可积函数。在考察点 $x$ 的邻域若分段单调（Dirichlet--Jordan 判别），或在两侧分别满足 $|f(x\pm t)-f(x\pm)|\le C t^\alpha$、$0<\alpha\le1$（Dini--Lipschitz 判别），则级数在该点收敛到 $[f(x+)+f(x-)]/2$。连续点得到 $f(x)$；第一类间断点得到两侧平均。}{For square-integrable $f$, finite orthogonal projection gives Bessel's inequality and minimizes mean-square error. For a periodic integrable function that is piecewise monotone near the point (Dirichlet--Jordan), or satisfies the stated one-sided Hölder estimate (Dini--Lipschitz), the Fourier series converges there to the average of the one-sided limits.}
 \BOTH{半区间 $[0,L]$ 上偶延拓给余弦级数（有常数项），奇延拓给正弦级数（无常数项）。函数越光滑，系数衰减越快（分段 $C^1$ 时 $b_n=O(1/n)$）。}{On $[0,L]$ an even extension gives a cosine series (with constant term), an odd extension a sine series (without). Smoother functions have faster coefficient decay (piecewise $C^1$ gives $b_n=O(1/n)$).}
 
 \subsection{Parseval 等式与 Gibbs 现象 | Parseval's identity and the Gibbs phenomenon}
@@ -280,11 +625,135 @@ a_0=\frac1\pi\int_{-\pi}^{\pi}f\,dx .
 \[
 \frac{a_0^2}{2}+\sum_{n=1}^{\infty}(a_n^2+b_n^2)=\frac1\pi\int_{-\pi}^{\pi}f(x)^2\,dx .
 \]
-\BOTH{Parseval 等式说均方“能量”等于各频率分量能量之和，是 Bessel 不等式的极限情形，也是函数空间中的勾股定理。}{\textbf{Parseval's identity} says the mean-square energy equals the sum of the energies of the frequency components; it is the limiting case of Bessel and Pythagoras' theorem in function space.}
+\BOTH{Parseval 等式说均方“能量”等于各频率分量能量之和，由有限投影的勾股关系和三角多项式在平方可积函数空间中的稠密性可得。}{\textbf{Parseval's identity} says the mean-square energy equals the sum of the energies of the frequency components; it follows from orthogonal projection and density of trigonometric polynomials in the square-integrable space.}
 \EX{方波 $f=-1$（$-\pi<x<0$）、$f=1$（$0<x<\pi$），奇函数故 $a_n=0$，$b_n=4/(n\pi)$（$n$ 奇），得 $f\sim\frac4\pi\sum_{k\ge0}\frac{\sin((2k+1)x)}{2k+1}$；在 $x=\pi/2$ 得 Leibniz 公式 $\pi/4=1-1/3+1/5-\cdots$。Parseval 给出 $\sum_{k\ge0}1/(2k+1)^2=\pi^2/8$，进而 $\sum1/n^2=\pi^2/6$。}{For the square wave $f=-1$ on $(-\pi,0)$, $f=1$ on $(0,\pi)$, oddness gives $a_n=0$ and $b_n=4/(n\pi)$ for odd $n$, so $f\sim\frac4\pi\sum_{k\ge0}\frac{\sin((2k+1)x)}{2k+1}$; at $x=\pi/2$ this is Leibniz's formula. Parseval gives $\sum_{k\ge0}1/(2k+1)^2=\pi^2/8$, hence $\sum1/n^2=\pi^2/6$.}
-\BOTH{\textbf{Gibbs 现象.} 部分和在跳跃点附近超调约 $8.95\%$（最大 $1.17898$），超调不随 $N$ 消失、只向跳跃点靠近，故部分和逐点收敛但在跳跃点附近不一致收敛。}{\textbf{Gibbs phenomenon.} Near a jump the partial sums overshoot by about $8.95\%$ of the jump, and the overshoot does not vanish as $N$ grows, only moving closer to the jump; the partial sums converge pointwise but not uniformly near the jump.}
+\BOTH{\textbf{Gibbs 现象.} 部分和在跳跃点附近超调量趋于跳跃高度的约 $8.95\%$（本方波的峰值趋近 $1.17898$），超调不随 $N$ 消失、只向跳跃点靠近，故部分和逐点收敛但在跳跃点附近不一致收敛。}{\textbf{Gibbs phenomenon.} Near a jump the partial sums overshoot by about $8.95\%$ of the jump, and the overshoot does not vanish as $N$ grows, only moving closer to the jump; the partial sums converge pointwise but not uniformly near the jump.}
 \REMARK{应用：Fourier 系数给频谱、滤波即按频率修改系数；热传导 $u_t=a^2u_{xx}$ 分离变量得 $u=\sum b_n\sin(n\pi x/L)e^{-a^2(n\pi/L)^2t}$，高频指数衰减解释热平滑；FFT 在 $O(N\log N)$ 内近似计算系数。}{Applications: Fourier coefficients give the spectrum and filtering modifies them frequency by frequency; for heat conduction $u_t=a^2u_{xx}$ separation gives $u=\sum b_n\sin(n\pi x/L)e^{-a^2(n\pi/L)^2t}$, whose exponential decay explains smoothing; the FFT approximates coefficients in $O(N\log N)$.}
 \ASK{Taylor 近似与 Fourier 近似有何不同？}{How do Taylor and Fourier approximations differ?}{Taylor 用一点的高阶导数描述局部行为，误差由高阶导数控制；Fourier 用整个周期上的正交积分系数描述全局周期结构，误差由系数衰减控制。前者局部，后者全局。}{Taylor uses higher derivatives at one point to describe local behaviour, with error controlled by higher derivatives; Fourier uses orthogonal integral coefficients over a whole period to describe global periodic structure, with error controlled by coefficient decay. The former is local, the latter global.}
+
+\subsection{Fourier 系数怎样算，部分和到底收敛到什么}
+\textit{教材 §16.1--16.2；采用周期 $2\pi$ 的归一化。}
+\paragraph{为什么常数项是 $a_0/2$？}
+区间 $[-\pi,\pi]$ 上，$\int 1^2=2\pi$，非零频率的 $\sin nx$ 和 $\cos nx$ 的平方积分都是 $\pi$，互相正交。有限投影要求 $f-S_N$ 与空间中每个基函数正交。因此常数系数是 $\int f/(2\pi)=a_0/2$，非零频率系数是对应内积除以 $\pi$。勾股关系是
+\[
+ \|f-S_N\|_2^2=\|f\|_2^2-
+ \pi\left(\frac{a_0^2}{2}+\sum_{n=1}^N(a_n^2+b_n^2)\right).
+\]
+非负性给 Bessel 不等式；若还用三角多项式在 $L^2$ 中的稠密性，得左边趋零，进而有 Parseval 等式。不能只对 Bessel 不等式取极限便得到等号，也不能把均方收敛等同于每一点的收敛。
+
+\paragraph{完整算例：锯齿波以及端点。}
+$f(x)=x$，$-\pi<x<\pi$，按 $2\pi$ 周期延拓。奇性给出 $a_0=a_n=0$，对 $n\ge1$，
+\[
+ b_n=\frac2\pi\int_0^\pi x\sin(nx)\,dx
+ =\frac2\pi\left[-\frac{x\cos(nx)}n+
+                 \frac{\sin(nx)}{n^2}\right]_0^\pi
+ =\frac{2(-1)^{n+1}}n .
+\]
+所以 Fourier 级数为 $2\sum_{n\ge1}(-1)^{n+1}\sin(nx)/n$。在连续内点由逐点收敛判别得到 $x$；在 $\pi$ 的左右极限分别是 $\pi,-\pi$，级数收敛到 $0$。即使人为规定 $f(\pi)=\pi$，改一个点不影响积分系数，级数仍在该点收敛到零。对本例，代 Parseval：
+\[
+ 4\sum_{n=1}^\infty\frac1{n^2}
+ =\frac1\pi\int_{-\pi}^{\pi} x^2\,dx
+ =\frac{2\pi^2}{3},
+\]
+可交叉验算 $\sum n^{-2}=\pi^2/6$。
+
+\paragraph{半区间展开要先说明选择了哪种延拓。}
+设 $g(x)=x$ 于 $[0,L]$。偶延拓给余弦级数，系数
+\[
+ \frac{a_0}{2}=\frac L2,\quad
+ a_n=\frac2L\int_0^L x\cos\frac{n\pi x}L\,dx
+ =\frac{2L[(-1)^n-1]}{n^2\pi^2}.
+\]
+奇延拓给正弦级数，$b_n=2L(-1)^{n+1}/(n\pi)$。连续内点两种级数都给原函数；在 $L$，偶延拓连续所以收敛到 $L$，奇延拓左右极限相反所以收敛到零。余弦系数绝对可和，余弦级数在整个闭区间一致收敛；正弦部分和在 $L$ 必等于零，不可能在含端点邻域上连续地一致逼近那个有跳跃的周期延拓。这一点常决定边值问题用正弦还是余弦展开。
+
+\paragraph{三种结论分开检查。}
+逐点收敛要看考察点的局部左右行为；一致收敛要在指定集合统一控制尾项；均方收敛只控制 $\int |f-S_N|^2$。若周期延拓有跳跃，连续部分和不可能在包含跳跃两侧的邻域上一致收敛到间断极限。Gibbs 现象进一步说明跳跃附近的超调不会随截断阶数消失，只是越来越集中。它不是说每个固定的连续点都不能收敛。
+\BOTH{口试顺序：给周期和归一化，按奇偶性简化系数，计算，再用定理说明在哪些点收敛到哪个值。若题目问一致收敛或均方收敛，要另给理由。}{State the period and normalization, use parity, compute coefficients, and explain the pointwise limit. Uniform and mean-square convergence are separate questions.}
+
+\subsection{为什么逐点极限取左右平均：Dirichlet 核的推导}
+\textit{参照教材 §16.2 的逐点收敛证明。这里给一个可在口试中讲清的充分条件与证明骨架。}
+\paragraph{先把有限部分和写成一个积分。}
+由 Fourier 系数公式和 $\cos n(x-t)=\cos nx\cos nt+\sin nx\sin nt$，
+\[
+ S_Nf(x)=\frac1{2\pi}\int_{-\pi}^{\pi} f(x-t)D_N(t)\,dt,
+ \qquad D_N(t)=1+2\sum_{n=1}^N\cos nt .
+\]
+先从有限和出发，没有在积分号下交换无穷级数。把有限几何和 $\sum_{n=-N}^N e^{int}$ 化简，得到
+$D_N(t)=\sin((N+1/2)t)/\sin(t/2)$，分母为零处用原有限和定义。它是偶函数，$\int_{-\pi}^\pi D_N=2\pi$，因而 $\int_0^\pi D_N=\pi$。
+
+\paragraph{把左右极限先减掉，就能看到需要什么条件。}
+若 $f(x\pm)$ 都存在，设 $m=(f(x+)+f(x-))/2$，则
+\[
+ S_Nf(x)-m
+ =\frac1{2\pi}\int_0^\pi
+ \frac{f(x+t)+f(x-t)-f(x+)-f(x-)}{\sin(t/2)}
+             \sin((N+1/2)t)\,dt .
+\]
+如果分式在 $(0,\pi)$ 上绝对可积，Riemann--Lebesgue 引理给右边趋零。分段 $C^1$ 且两侧导数分别有界时，分子在零附近是 $O(t)$，所以这个判据可用。若两侧有 $O(t^\alpha)$ 估计，$\alpha>0$，则分式为 $O(t^{\alpha-1})$，同样可积。这条论证说明：在跳跃点不能直接用原来规定的 $f(x)$ 抵消奇性，而应先把左右极限分别减掉。
+\BOTH{注意 $D_N$ 会变号，所以不能把它当作非负的概率权重。逐点收敛的证明依靠去掉左右极限后的可积性与振荡抵消。}{The Dirichlet kernel changes sign. Pointwise convergence here follows by subtracting the one-sided limits and then applying oscillatory cancellation to the integrable remainder.}
+
+\clearpage
+\section{分册自测：先写条件，再写解法}
+\label{ma:practice}
+本节题目为复习时编写的检验题，所用判据见括注的教材章、节。建议先独立写出关键不等式或积分上下限，再对照答案。英语答题可复用每题末尾的短句。
+
+\subsection{一元微积分与数项级数}
+\paragraph{题 1：确界和最大值（§2.4）。}
+求 $A=\{(2n-1)/(n+1):n\ge1\}$ 的上确界及最大值。\par
+\textbf{解。}$a_n=2-3/(n+1)<2$，故 $2$ 是上界。任给 $\varepsilon>0$，取 $n+1>3/\varepsilon$，便有 $2-\varepsilon<a_n<2$，所以 $\sup A=2$。因为所有项都严格小于 $2$，它不是最大值。\par
+\textbf{English cue.} The bound is sharp by the epsilon-characterization, but it is not attained.
+
+\paragraph{题 2：同一开区间，两种一致连续性结论（§3.3）。}
+在 $(0,1)$ 证明 $\sqrt{x}$ 一致连续，但 $1/x$ 不一致连续。\par
+\textbf{解。}若 $x\ge y$，则 $(\sqrt x-\sqrt y)^2\le x-y$，由对称性得到 $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$，统一取 $\delta=\varepsilon^2$ 即可。对 $1/x$ 取 $x_n=1/n,\ y_n=1/(n+1)$（$n\ge2$）；输入差趋零，输出差等于 $1$。例子也说明“不在紧集上”只表示不能直接套定理，不能据此断言一定不一致连续。\par
+\textbf{English cue.} A common modulus proves uniform continuity; a sequence of bad pairs disproves it.
+
+\paragraph{题 3：带余项估计的指数近似（§4.7）。}
+用二次 Taylor 多项式近似 $e^{-0.1}$，写出一个有依据的绝对误差界。\par
+\textbf{解。}在 $0$ 展开得 $1-0.1+0.1^2/2=0.905$。三阶导数为 $e^x$，在 $[-0.1,0]$ 上不超过 $1$，故绝对误差不超过 $0.1^3/3!=1/6000$。也可由 Lagrange 余项的符号判断真值小于 $0.905$。
+\par\textbf{English cue.} Bound the third derivative on the entire interval between the expansion point and the evaluation point.
+
+\paragraph{题 4：调和型边界不能用比值判别解决（§6.2）。}
+判断 $\sum_{n=2}^\infty[n(\log n)^p]^{-1}$ 的敛散性。\par
+\textbf{解。}对任意固定 $p\in\R$，$1/(x(\log x)^p)$ 最终递减；其对数导数为 $-(1+p/\log x)/x$，最终为负。作代换 $t=\log x$，广义积分化为 $\int_{\log2}^{\infty}t^{-p}dt$，所以 $p>1$ 收敛，$p\le1$ 发散。若 $p>1$，从充分大的 $N$ 切断，余项不超过 $(\log N)^{1-p}/(p-1)$。
+\par\textbf{English cue.} The integral test works after eventual monotonicity is checked; the threshold is $p=1$.
+
+\subsection{多元微分与多元积分}
+\paragraph{题 5：偏导为零，能不能推出可微（§12.1）？}
+设 $f(x,y)=xy/\sqrt{x^2+y^2}$（非原点），$f(0,0)=0$。检验连续、两个偏导和可微性。\par
+\textbf{解。}令 $r=\sqrt{x^2+y^2}$，由 $2|xy|\le r^2$ 有 $|f|\le r/2$，所以连续。沿两条轴恒零，偏导均为零。如果可微，线性部分只能为零，应有 $f/r\to0$。然而沿 $y=x\ne0$，$f/r=1/2$，矛盾。
+\par\textbf{English cue.} A zero candidate differential still requires an $o(r)$ error, and the diagonal disproves it.
+
+\paragraph{题 6：隐函数两次求导（§12.4）。}
+曲线 $x^2+y^2=1$ 在 $(0,1)$ 附近，求 $y'(0),y''(0)$。\par
+\textbf{解。}$F_y(0,1)=2\ne0$，所以上半支能局部写为 $C^2$ 函数。一次求导得 $x+yy'=0$，故 $y'(0)=0$。再求导得 $1+(y')^2+yy''=0$，代回得 $y''(0)=-1$。直接对 $y=\sqrt{1-x^2}$ 的二阶展开验算，系数为 $-1/2$。
+\par\textbf{English cue.} Verify the implicit-function hypothesis before differentiating the identity.
+
+\paragraph{题 7：把积分域投影两次（§13.2）。}
+把 $\int_0^1\int_x^1 e^{y^2}\,dy\,dx$ 换序并计算。\par
+\textbf{解。}区域为 $0\le x\le y\le1$。新外限 $0\le y\le1$，内限 $0\le x\le y$。因此积分变成 $\int_0^1 ye^{y^2}dy=(e-1)/2$。这里只要重写约束，不必先找到 $e^{y^2}$ 的原函数。
+\par\textbf{English cue.} Project the region onto the new outer variable first, then find its inner slices.
+
+\paragraph{题 8：外法向为什么能改变通量符号（§13.8--13.9）？}
+$F=(0,0,z)$，求单位上半球面的外向通量。\par
+\textbf{解。}以赤道圆盘闭合，所围区域体积为 $2\pi/3$。由于 $\operatorname{div}F=1$，闭面通量为 $2\pi/3$。底盘外法向朝下，但 $F=0$ 于底盘，其通量零，故曲面外向通量仍为 $2\pi/3$。若题目指定相反法向，结果应为 $-2\pi/3$。不能对不闭合的半球面直接用 Gauss。
+\par\textbf{English cue.} Close the surface, choose outward normals consistently, and subtract the added flux.
+
+\subsection{函数项级数、含参积分与 Fourier 级数}
+\paragraph{题 9：内闭一致不等于整个收敛区间一致（§14.3）。}
+考察 $\sum_{n=0}^\infty x^n$ 在 $[0,1/2]$ 和 $[0,1)$ 上的一致收敛性。\par
+\textbf{解。}在前一区间尾和 $x^{N+1}/(1-x)\le 2^{-N}$，所以一致收敛。在后一区间，$\sup_{[0,1)}x^n=1$，连一致收敛的通项必要条件都不满足。$x=1$ 本身不在后一集合中，不影响这个上确界。
+\par\textbf{English cue.} The bound must hold over the stated set, including points arbitrarily close to the endpoint.
+
+\paragraph{题 10：参数端点在不在允许范围内（§15.2）。}
+说明 $F(s)=\int_0^\infty e^{-sx}dx$ 可在任意 $s=s_0>0$ 处求导，但不能把同一论证延到 $0$。\par
+\textbf{解。}取包含 $s_0$ 的小闭区间 $[s_0/2,3s_0/2]$，原函数、偏导分别由 $e^{-(s_0/2)x}$、$xe^{-(s_0/2)x}$ 控住。两者可积，故 $F'(s_0)=-\int_0^\infty xe^{-s_0x}dx=-1/s_0^2$。在 $s=0$ 原积分已经发散，连参数函数的有限值都不存在，不能直接代入结果。
+\par\textbf{English cue.} Use a fixed parameter neighborhood that stays away from the singular endpoint.
+
+\paragraph{题 11：Fourier 级数在周期拼接点取什么值（§16.2）？}
+令 $f(x)=1$ 于 $0<x<\pi$，$f(x)=0$ 于 $-\pi<x<0$，再作 $2\pi$ 周期延拓。求 $a_0/2$、$b_1$ 和 $x=0$ 的 Fourier 级数和。\par
+\textbf{解。}$a_0/2=(2\pi)^{-1}\int_0^\pi1\,dx=1/2$。$b_1=\pi^{-1}\int_0^\pi\sin x\,dx=2/\pi$。在 $x=0$，左右极限为 $0,1$，由逐点收敛判别，级数和为 $1/2$，与人为定义的点值无关。还可直接验算：所有正频率余弦系数为零，在零点各正弦项也为零。
+\par\textbf{English cue.} At a jump, the theorem gives the average of the one-sided limits, not an arbitrarily assigned value.
 
 \section*{中英术语表 | Glossary}
 \begingroup\small
@@ -315,17 +784,23 @@ Green 公式 & Green's theorem & Stokes 公式 & Stokes' theorem\\
 保守场 & conservative field & Fourier 系数 & Fourier coefficients\\
 Parseval 等式 & Parseval's identity & Gibbs 现象 & Gibbs phenomenon\\
 含参积分 & integral with a parameter & 一致收敛 & uniform convergence\\
+逐点收敛 & pointwise convergence & 收敛半径 & radius of convergence\\
+函数项级数 & series of functions & 幂级数 & power series\\
+内闭一致收敛 & locally uniform convergence & Dirichlet 核 & Dirichlet kernel\\
+正交投影 & orthogonal projection & 均方收敛 & mean-square convergence\\
+
 \hline
 \end{tabular}
 \endgroup
 
+\clearpage
 \section*{参考文献 | References}
 \begin{enumerate}[label={[\arabic*]},leftmargin=2.4em]
-\item 李逸. 《基本分析讲义》（东南大学理班讲义）. 第二章“极限理论 I: 数列极限”、第三章“极限理论 II: 函数极限”、第四章“导数理论”、第五章“积分理论”、第六章“级数理论”、第十一章“多变量极限理论”、第十二章“多变量导数理论”、第十三章“多变量积分理论”、第十六章“Fourier 级数”. 本讲义的定义、定理条件与例子主要依据这些章节核对. [Li Yi, \emph{Basic Analysis Lecture Notes} (Southeast University science-class notes), Chapters 2, 3, 4, 5, 6, 11, 12, 13 and 16.]
+\item 李逸. 《基本分析讲义》（东南大学理班讲义）. 第二章“极限理论 I: 数列极限”、第三章“极限理论 II: 函数极限”、第四章“导数理论”、第五章“积分理论”、第六章“级数理论”、第十一章“多变量极限理论”、第十二章“多变量导数理论”、第十三章“多变量积分理论”、第十四章“多变量级数理论”、第十五章“含参变量积分”、第十六章“Fourier 级数”. 本讲义的定义、定理条件与例子主要依据这些章节核对. [Li Yi, \emph{Basic Analysis Lecture Notes} (Southeast University science-class notes), Chapters 2--6 and 11--16.]
 \item 华东师范大学数学系. 《数学分析》（第四版）. 北京: 高等教育出版社. 上册第七、十二、十三、十四、十五、十六章（实数完备性、极限、连续、导数、积分、级数、反常积分、Fourier 级数）与下册第十六、十七、十八、二十、二十一、二十二章（多元极限与连续、多元微分、隐函数、曲线积分、重积分、曲面积分）. [Department of Mathematics, East China Normal University, \emph{Mathematical Analysis}, 4th ed., Higher Education Press; chapters on completeness, limits, continuity, differentiation, integration, series and Fourier series (vol. 1), and on multivariable limits, differentiation, implicit functions, line and surface integrals, multiple integrals (vol. 2).]
 \item W. Rudin. \emph{Principles of Mathematical Analysis}, 3rd ed. New York: McGraw--Hill, 1976. 实数构造、极限、连续性、微分、Riemann--Stieltjes 积分、函数序列与级数、多变量微分与积分的标准英文参考. [Standard English reference for the construction of the reals, limits, continuity, differentiation, integration, sequences and series of functions, and multivariable calculus.]
 \end{enumerate}
 
 \section*{范围与复习说明 | Scope note}
-\BOTH{依据李逸《基本分析讲义》第二章至第六章、第十一章至第十三章与第十六章的指定内容；带星号的小节（微分形式、Fourier 级数一致收敛的详细理论、Lebesgue 可积判别等）不纳入；含参变量积分一节依据教材第十五章 §15.1--15.2 补充。复习优先：每个定理的条件、结论、证明思路与一个反例；每个公式的适用条件；中英术语的准确说法。三册重复的数值例题已合并删除，只保留每章一两个短例或反例。}{Based on the designated content of Chapters 2--6, 11--13 and 16 of Li Yi's notes; starred subsections (differential forms, the detailed theory of uniform convergence of Fourier series, the Lebesgue criterion) are excluded. The section on integrals depending on a parameter supplements the third-semester syllabus. Review priorities: the hypotheses, conclusion, proof idea and one counterexample of each theorem; the conditions of each formula; and accurate bilingual terminology. Duplicated numerical examples across the three volumes have been removed, keeping only one or two short examples or counterexamples per chapter.}
+\BOTH{依据李逸《基本分析讲义》第二至第六章、第十一至第十六章的相关节。重点是定理的适用条件、结论与可复述的证明，配合手算与反例。不把带星号的微分形式、Tauber 理论等扩展内容作为 APS 必背范围。}{This review follows the relevant sections of Li Yi's lecture notes, Chapters 2--6 and 11--16. It emphasizes hypotheses, proof ideas, worked calculations and counterexamples, rather than starred extensions.}
 \end{document}
