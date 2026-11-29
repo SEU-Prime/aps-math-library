@@ -62,7 +62,7 @@
     "group": "analysis",
     "groupLabel": "分析",
     "scope": "《数学分析》三册指定章节（按主题重排合并）",
-    "pages": 28,
+    "pages": 27,
     "summary": "把数学分析（一）（二）（三）合并为一本，按主题重排：实数完备性（六等价命题）、极限与连续、一元微分（中值定理、Taylor、L'Hôpital）、一元积分与反常积分、数项级数（四判别法与 Dirichlet/Abel）、多元极限与连续、多元微分（全微分、隐函数、极值、Lagrange 乘子）、重积分与曲线曲面积分（Green/Gauss/Stokes）、含参积分（积分号下求导与一致收敛）、Fourier 级数（Bessel、Parseval、Gibbs）；附完整定理链、典型算例与中英术语表。",
     "pdf": "materials/mathematical-analysis/mathematical-analysis-aps.pdf",
     "tex": "materials/mathematical-analysis/source.tex",

@@ -99,12 +99,8 @@ A\,(\dd y)^2-2B\,\dd x\,\dd y+C\,(\dd x)^2=0 .
 \APS{单有方程不足以确定解：$u_{xx}=0$ 的通解是 $u=ax+b$，还需要两个条件。条件的类型由方程类型决定，强行错配会导致不适定甚至无解。椭圆方程给边界条件（Dirichlet、Neumann 或 Robin），抛物方程给一个初始条件加边界条件，双曲方程给两个初始条件（位移与速度）加边界条件。边界条件又分三类：$u|_{\partial\Omega}=g$（第一类 / Dirichlet）、$\pdn u|_{\partial\Omega}=g$（第二类 / Neumann）、$\pdn u+\alpha u|_{\partial\Omega}=g$（第三类 / Robin）。}{An equation alone does not determine the solution: $u_{xx}=0$ has the general solution $u=ax+b$ and still needs two conditions. The type of conditions is dictated by the type of equation, and mismatching them produces ill-posed or even unsolvable problems. Elliptic equations take boundary data (Dirichlet, Neumann or Robin), parabolic equations take one initial condition plus boundary data, hyperbolic equations take two initial conditions (displacement and velocity) plus boundary data. Boundary conditions come in three kinds: $u|_{\partial\Omega}=g$ (first kind / Dirichlet), $\pdn u|_{\partial\Omega}=g$ (second kind / Neumann), and $\pdn u+\alpha u|_{\partial\Omega}=g$ (third kind / Robin).}
 
 \begin{definition}[适定性 / well-posedness]\label{def:wp}
-一个定解问题称为在 Hadamard 意义下\textbf{适定 / well-posed}，若 (i) 解\textbf{存在 / existence}；(ii) 解\textbf{唯一 / uniqueness}；(iii) 解\textbf{连续依赖数据 / continuous dependence on the data}，即存在常数 $C$ 使解的先验估计
-\[
-\|u\|\le C\,\|(\text{data})\|
-\]
-成立：数据在小范数意义下的扰动只引起解的小扰动。
-\EN{A problem is well-posed in the sense of Hadamard if (i) a solution exists, (ii) it is unique, and (iii) it depends continuously on the data: there is a constant $C$ with the displayed a priori estimate, so that small perturbations of the data produce small perturbations of the solution.}
+指定数据空间与解空间后，若定解问题的解存在、唯一，而且数据到解的映射连续，则称问题在 Hadamard 意义下\textbf{适定}。对线性问题，若解之差满足 $\|u_1-u_2\|_X\le C\|d_1-d_2\|_Y$，其中 $d_i$ 是相应的数据，这便给出连续依赖。这样的线性估计是常用的充分条件，连续依赖本身的定义不要求线性估计。
+\EN{Hadamard well-posedness means existence, uniqueness and continuity of the data-to-solution map in specified spaces. For a linear problem a norm estimate on solution differences is a standard way to establish continuous dependence.}
 \end{definition}
 
 \begin{theorem}[Laplace 方程 Cauchy 问题的不适定性 / ill-posedness of the Cauchy problem]\label{thm:illposed}
@@ -112,17 +108,20 @@ A\,(\dd y)^2-2B\,\dd x\,\dd y+C\,(\dd x)^2=0 .
 \[
 u_{xx}+u_{yy}=0,\qquad u(x,0)=0,\qquad u_y(x,0)=\frac1n\sin(nx).
 \]
-其解为 $u_n(x,y)=\frac{1}{n^2}\sinh(ny)\sin(nx)$。当 $n\to\infty$ 时数据连同任意阶导数一致趋于零，但在任意固定 $y>0$ 处 $u_n$ 按 $n^{-2}e^{ny}$ 指数增长，故解不连续依赖数据。
-\EN{On the upper half-plane $\{y>0\}$ consider the displayed problem, whose solution is $u_n(x,y)=n^{-2}\sinh(ny)\sin(nx)$. As $n\to\infty$ the data and all their derivatives tend to zero uniformly, yet at any fixed $y>0$ the solution grows exponentially like $n^{-2}e^{ny}$, so it does not depend continuously on the data.}
+一组解为 $u_n(x,y)=n^{-2}\sinh(ny)\sin(nx)$。对任意固定 $h>0$，初始数据在一致范数下趋于零，但
+\[
+ \sup_{x\in\mathbb R}|u_n(x,h)|=\frac{\sinh(nh)}{n^2}\longrightarrow\infty.
+\]
+因此这个 Cauchy 问题不能在上述范数中连续依赖数据。
+\EN{The data converge uniformly to zero, but at any fixed positive height $h$ the supremum norm in $x$ grows without bound. Thus continuous dependence fails in these norms.}
 \end{theorem}
 
 \begin{proof}[证明 / Proof]
-直接验证：$\partial_y^2\sinh(ny)=n^2\sinh(ny)$ 与 $\partial_x^2\sin(nx)=-n^2\sin(nx)$ 相互抵消，故 $u_n$ 调和；$u_n(x,0)=0$，$u_{n,y}(x,0)=\frac1n\sin(nx)$。数据在 $C^k$ 范数下按 $n^{k-2}$ 量级趋于零，而解在固定 $y>0$ 处按 $\frac1{n^2}\sinh(ny)\sim\frac{1}{2n^2}e^{ny}$ 发散。因此对任何 $C>0$ 都无法保证 $\|u\|\le C\|(\text{data})\|$，Hadamard 第三条件失效。\EN{Direct differentiation shows that $\partial_y^2\sinh(ny)$ and $\partial_x^2\sin(nx)$ cancel, so $u_n$ is harmonic with the stated data. The data tend to zero in every $C^k$ norm like $n^{k-2}$, while the solution diverges like $n^{-2}e^{ny}$ at fixed $y>0$. Hence no constant $C$ can give $\|u\|\le C\|(\text{data})\|$, and the third Hadamard condition fails.}
+对 $x$、$y$ 分别求二阶导，两项相消；在 $y=0$ 处，$u_n=0$，$u_{n,y}=n^{-1}\sin(nx)$，其一致范数是 $1/n$。注意后一个数据的 $k$ 阶导数的最大值是 $n^{k-1}$，原序列的导数并不都趋于零。若希望同一序列在每个固定的 $C^k$ 范数中趋于零，可把正弦数据前的 $1/n$ 换成 $e^{-\sqrt n}$，同时把解中的 $1/n^2$ 换成 $e^{-\sqrt n}/n$；此时数据范数随 $n^k e^{-\sqrt n}\to0$，任意固定高度上的解范数仍趋于无穷。
+\EN{Differentiate directly to verify the equation and the Cauchy data. The original normal derivative data have $k$th derivative of supremum norm $n^{k-1}$. The rescaled data tend to zero in every fixed $C^k$ norm while the solution norm still diverges at positive height.}
 \end{proof}
 
-\APS{这个反例说明椭圆方程必须配边界条件，而不能像双曲方程那样给初始条件。反过来，对双曲方程给整个边界上的 Dirichlet 数据则会约束过多。定解条件的数目要正好等于``沿传播方向''的自由度，这正是特征理论的作用。}{This counterexample shows that elliptic equations must be given boundary rather than initial data. Conversely, imposing Dirichlet data on the whole boundary of a hyperbolic equation overdetermines the problem. The number of side conditions must match the number of degrees of freedom ``along the direction of propagation'', which is exactly the role of characteristic theory.}
-
-\ASK{为什么不同方程需要不同类型的定解条件？}{Why do different equations need different kinds of data?}{双曲方程有实特征线，信息以有限速度传播，给一个时刻的位移和速度即可决定未来；抛物方程只有一个时间方向且时间不可逆，只需初始温度；椭圆方程没有实特征方向，解由整个边界决定，给初值会破坏稳定性（定理 \ref{thm:illposed}）。}{Hyperbolic equations have real characteristics and carry information at finite speed, so displacement and velocity at one time determine the future; parabolic equations have a single, irreversible time direction, so the initial temperature suffices; elliptic equations have no real characteristic direction and are determined by the whole boundary, so initial data destroy stability (Theorem \ref{thm:illposed}).}
+\APS{这说明该 Laplace 方程的 Cauchy 定解方式不适定。不能据此否定所有椭圆 Cauchy 问题的局部存在性，也不能脱离区域和定解条件笼统断言双曲方程的边值问题均无解。}{The example shows ill-posedness of this Laplace Cauchy problem. It does not rule out local existence with special data, or exclude every boundary-value formulation for a hyperbolic equation.}
 
 \subsection{三类方程的标准型对照 | The three model types side by side}
 \begin{center}\small
@@ -130,7 +129,7 @@ u_{xx}+u_{yy}=0,\qquad u(x,0)=0,\qquad u_y(x,0)=\frac1n\sin(nx).
 \toprule
 类型 Type & 标准型 Model & 典型定解问题 Data & 定性特征 Qualitative behaviour \\
 \midrule
-椭圆 elliptic & $-\Delta u=f$ & Dirichlet / Neumann / Robin 边值问题 & 无实特征；解由整个边界决定；极值原理；内部实解析 \\
+椭圆 elliptic & $-\Delta u=f$ & Dirichlet / Neumann / Robin 边值问题 & 无实特征；极值原理；调和函数内部实解析 \\
 抛物 parabolic & $u_t-\kappa\Delta u=f$ & 初值 $u(\cdot,0)=g$ 加边界条件 & 时间单向；无限传播速度；$t>0$ 立即光滑；极值原理 \\
 双曲 hyperbolic & $u_{tt}-c^2\Delta u=f$ & 两初值 $u(\cdot,0),u_t(\cdot,0)$ 加边界条件 & 实特征线；有限传播速度；能量守恒；激波（非线性） \\
 \bottomrule
@@ -658,7 +657,7 @@ D_pF(p,z,x)\cdot\nabla\Phi(x)\ne0,
 \[
 \dot x=z,\qquad \dot t=1,\qquad \dot z=0,
 \]
-即特征线是直线 $x=x_0+z_0t$，$u=z_0$ 沿特征线为常数，隐式解为 $u=g(x-ut)$。沿特征线求导 $u_x=g'(x_0)/(1+g'(x_0)t)$：若某处 $g'<0$，则在有限时刻 $t^*=1/\max(-g')$ 处 $u_x$ 爆破，经典解终止，必须引入激波。}{For $u_t+uu_x=0$ take $x=(x,t)$ and $F(p,z,x)=p_2+zp_1$; then $D_pF=(z,1)$ and the characteristic system is displayed: characteristics are the straight lines $x=x_0+z_0t$, $u=z_0$ is constant along them, and the implicit solution is $u=g(x-ut)$. Differentiating along characteristics gives $u_x=g'(x_0)/(1+g'(x_0)t)$: if $g'<0$ somewhere, then $u_x$ blows up at the finite time $t^*=1/\max(-g')$, the classical solution ends, and a shock must be introduced.}
+即特征线是直线 $x=x_0+z_0t$，$u=z_0$ 沿特征线为常数，隐式解为 $u=g(x-ut)$。沿特征线求导 $u_x=g'(x_0)/(1+g'(x_0)t)$：若 $M=\sup_x(-g'(x))$ 有限且在某点取得正值 $M$，则在 $t^*=1/M$ 时 $u_x$ 爆破，经典解终止，必须引入激波。}{For $u_t+uu_x=0$ take $x=(x,t)$ and $F(p,z,x)=p_2+zp_1$; then $D_pF=(z,1)$ and the characteristic system is displayed: characteristics are the straight lines $x=x_0+z_0t$, $u=z_0$ is constant along them, and the implicit solution is $u=g(x-ut)$. Differentiating along characteristics gives $u_x=g'(x_0)/(1+g'(x_0)t)$: if $M=\sup_x(-g'(x))$ is positive and attained, then $u_x$ blows up at $t^*=1/M$, the classical solution ends, and a shock must be introduced.}
 
 \ASK{特征方法什么时候失效？}{When does the method of characteristics fail?}{当初始曲线本身是特征线（特征初值问题）时，局部解可能不存在或不唯一，因为特征线无法``离开''初始流形去覆盖邻域；对拟线性方程，即使初值非特征，相邻特征线也会相交，经典解在有限时刻爆破，需要弱解与熵条件。}{It fails when the initial curve is itself characteristic (a characteristic initial-value problem): the local solution may fail to exist or be unique, since the characteristics cannot leave the initial manifold to cover a neighbourhood. For quasilinear equations, even with noncharacteristic data, neighbouring characteristics eventually cross, the classical solution blows up in finite time, and weak solutions with entropy conditions are required.}
 
@@ -677,28 +676,34 @@ D_pF(p,z,x)\cdot\nabla\Phi(x)\ne0,
 \[
 u_t+H(Du)=0,\qquad u(\cdot,0)=g
 \]
-的唯一粘性解为
+在比较原理适用的 Lipschitz 解类中，其粘性解可由下式表示
 \[
 u(x,t)=\min_{y\in\R^n}\Bigl\{t\,L\Bigl(\frac{x-y}{t}\Bigr)+g(y)\Bigr\},\qquad t>0 .
 \]
-\EN{Let $H$ be convex with superlinear growth, $L(q)=\sup_p(p\cdot q-H(p))$ its Legendre transform, and $g$ Lipschitz. Then the unique viscosity solution of the displayed initial-value problem is the displayed Hopf--Lax formula.}
+\EN{Let $H$ be convex with superlinear growth, $L(q)=\sup_p(p\cdot q-H(p))$ its Legendre transform, and $g$ Lipschitz. The Hopf--Lax formula gives the viscosity solution in the Lipschitz class for which comparison holds.}
 \end{theorem}
 
 \begin{proof}[证明思路 / Idea of proof]
-先验证 $L$ 凸、超线性且 $H(p)=\sup_q(p\cdot q-L(q))$。对公式中的 $u$，其最小值点 $y$ 满足最优性条件 $p:=L'((x-y)/t)\in\partial u(x,t)$；沿最优轨道用 Hamilton 方程直接验证 $u_t+H(Du)=0$。初值：$t\to0^+$ 时若 $y\ne x$，则 $tL((x-y)/t)\sim t\cdot\infty$，故只有 $y=x$ 的项存活，得 $u(x,0)=g(x)$。唯一性需要粘性解的比较原理（见下注）。\EN{First check that $L$ is convex and superlinear and that $H(p)=\sup_q(p\cdot q-L(q))$. For the formula, each minimizer $y$ satisfies the optimality condition $p:=L'((x-y)/t)\in\partial u(x,t)$; along the optimal trajectories Hamilton's equations verify $u_t+H(Du)=0$ directly. Initial data: as $t\to0^+$, a term with $y\ne x$ blows up like $t\cdot\infty$, so only $y=x$ survives and $u(x,0)=g(x)$. Uniqueness requires the comparison principle for viscosity solutions (see the remark).}
+按 Evans §3.3.2，在 $\gamma(0)=y$、$\gamma(t)=x$ 的路径中，Jensen 不等式给出
+\[
+ \int_0^t L(\dot\gamma(s))\,\dd s\ge tL((x-y)/t),
+\]
+直线取到等号，因此只需对出发点 $y$ 取最小值。设 $K$ 为 $g$ 的 Lipschitz 常数，记 $q=(x-y)/t$。由 $g(y)\ge g(x)-Kt|q|$，得 $u(x,t)\ge g(x)+t\inf_q\{L(q)-K|q|\}$；取 $y=x$ 得 $u(x,t)\le g(x)+tL(0)$，故满足初值。再把路径在中间时刻分段，得到同一最小化公式的时间分解恒等式，可用差商在可微点验证方程，也可用光滑测试函数验证粘性不等式。唯一性在比较原理适用的解类中由比较原理给出。这个论证不需要假设 $L$ 处处可微或最小值点唯一。
+\EN{Jensen's inequality minimizes the action at each fixed pair of endpoints by a straight path. Lipschitz continuity of $g$ and superlinear growth of $L$ give the lower bound, while choosing $y=x$ gives the upper bound and recovers the initial data. Splitting the time interval gives the functional identity used to test the equation; uniqueness in the relevant class uses comparison.}
 \end{proof}
 
 \begin{remark}[为什么需要粘性解 / why viscosity solutions]\label{rem:visc}
-Hamilton--Jacobi 方程一般没有整体 $C^1$ 解：特征线相交后解出现折角（例如 $H(p)=\frac12p^2$、$g(x)=|x|$ 时解是分段光滑的）。粘性解用极值原理代替逐点可微（定义 \ref{def:hj}），只要求 $u$ 连续，却保证比较原理与唯一性，并允许 Hopf--Lax 公式给出的 Lipschitz 解；$\varepsilon\to0^+$ 时 $u_t+H(Du)=\varepsilon\Delta u$ 的解收敛到粘性解，这是``粘性''一词的来源。\EN{Hamilton--Jacobi equations generally have no global $C^1$ solution: after characteristics cross the solution develops corners (for $H(p)=\frac12p^2$ and $g(x)=|x|$ the solution is only piecewise smooth). Viscosity solutions replace pointwise differentiability by a maximum principle (Definition \ref{def:hj}), require only continuity, yet give a comparison principle and uniqueness, and admit the Lipschitz solutions produced by the Hopf--Lax formula; as $\varepsilon\to0^+$ the solutions of $u_t+H(Du)=\varepsilon\Delta u$ converge to the viscosity solution, which is the origin of the name.}
+Hopf--Lax 解在 $t>0$ 时也可能有折角。例如 $H(p)=p^2/2$、$g(x)=-|x|$ 时，分别在 $y\ge0$ 与 $y\le0$ 上最小化，得 $u(x,t)=-|x|-t/2$。在 $x=0$ 两侧导数不同。粘性定义用从上、下接触的光滑测试函数检验方程，无需在折角处硬求偏导。
+\EN{With $H(p)=p^2/2$ and $g(x)=-|x|$, minimization on the two half-lines gives $u(x,t)=-|x|-t/2$. It has a corner even for $t>0$. The viscosity definition tests with smooth functions touching from above or below.}
 \end{remark}
 
-\EX{取 $H(p)=\frac12|p|^2$、$g(x)=\frac12|x|^2$。则 $L(q)=\frac12|q|^2$，Hopf--Lax 公式要最小化
+\EX{另作一个直接核验：取 $H(p)=\frac12|p|^2$、$g(x)=\frac12|x|^2$（它不是全局 Lipschitz；这里仅直接计算和验算）。则 $L(q)=\frac12|q|^2$，Hopf--Lax 公式要最小化
 \[
 \frac{|x-y|^2}{2t}+\frac{|y|^2}{2},
 \]
 最优 $y=x/(1+t)$，最小值 $\dfrac{|x|^2}{2(1+t)}$。直接验证：$u_t=-\dfrac{|x|^2}{2(1+t)^2}$，$Du=\dfrac{x}{1+t}$，故 $u_t+\frac12|Du|^2=0$，且 $u(x,0)=\frac12|x|^2$。这说明 Hopf--Lax 公式确实给出光滑解（当初始数据与 $H$ 都光滑且凸时，特征线在短时间内不相交）。}{With $H(p)=\frac12|p|^2$ and $g(x)=\frac12|x|^2$ we have $L(q)=\frac12|q|^2$, and the Hopf--Lax formula minimizes the displayed expression, with optimum $y=x/(1+t)$ and minimum $|x|^2/(2(1+t))$. Directly, $u_t=-|x|^2/(2(1+t)^2)$ and $Du=x/(1+t)$, so $u_t+\frac12|Du|^2=0$ and $u(x,0)=\frac12|x|^2$: the formula indeed gives a smooth solution (for smooth convex data, characteristics do not cross for short time).}
 
-\APS{最优控制解释：设受控系统 $\dot X=b(X,\alpha)$、运行代价 $\int_0^tL(X,\alpha)\dd s+g(X(t))$，值函数 $V(x,t)=\inf_\alpha\{\cdots\}$ 满足 Hamilton--Jacobi--Bellman 方程 $V_t+\min_\alpha\{b(x,\alpha)\cdot DV+L(x,\alpha)\}=0$，即 $H(p,x)=\min_\alpha\{b\cdot p+L\}$。Hopf--Lax 公式是``无控制项''（$b$ 只依赖 $p$）时的显式解，动态规划原理则是粘性解比较原理的物理版本。}{Optimal-control interpretation: for the controlled system $\dot X=b(X,\alpha)$ with running cost $\int_0^tL(X,\alpha)ds+g(X(t))$, the value function satisfies the Hamilton--Jacobi--Bellman equation displayed, i.e. $H(p,x)=\min_\alpha\{b\cdot p+L\}$. The Hopf--Lax formula is the explicit solution in the ``no state dependence'' case (when $b$ depends only on $p$), and the dynamic programming principle is the physical version of the comparison principle for viscosity solutions.}
+\APS{变分解释（Evans §3.3.2）：把 $g(y)$ 看作出发代价，$\int_0^t L(\dot\gamma(s))\,\dd s$ 是从 $y$ 走到 $x$ 的路径代价。当 $L$ 只依赖速度且为凸函数时，固定两端点的最小路径代价由等速直线给出；再选最优出发点，正是 Hopf--Lax 公式。一般显含位置的 Hamilton 量不能直接套用此卷积型公式。}{For a convex, velocity-only Lagrangian, a constant-speed path minimizes the action with endpoints fixed. Minimizing over the starting point gives the Hopf--Lax formula. A position-dependent Hamiltonian need not admit this convolution formula.}
 
 \subsection{守恒律、弱解与熵条件 | Conservation laws, weak solutions, entropy}
 \APS{标量守恒律 $u_t+\bigl(F(u)\bigr)_x=0$ 来自守恒陈述：任意区间 $[a,b]$ 上的总量只通过端点通量改变，
@@ -773,7 +778,7 @@ u=\lim_{\nu\to0^+}u^\nu,\qquad u^\nu_t+F(u^\nu)_x=\nu\,u^\nu_{xx},
 \[
 u(x,t)=\begin{cases}u_L,&x<st,\\ u_R,&x>st,\end{cases}\qquad s=\frac{u_L+u_R}{2},
 \]
-即右行激波；当 $u_L<u_R$ 时为中心稀疏波
+激波传播方向由 $s$ 的符号决定；当 $u_L<u_R$ 时为中心稀疏波
 \[
 u(x,t)=\begin{cases}u_L,&x<u_Lt,\\ x/t,&u_Lt<x<u_Rt,\\ u_R,&x>u_Rt .\end{cases}
 \]
@@ -781,10 +786,10 @@ u(x,t)=\begin{cases}u_L,&x<u_Lt,\\ x/t,&u_Lt<x<u_Rt,\\ u_R,&x>u_Rt .\end{cases}
 \end{theorem}
 
 \begin{proof}[证明思路 / Idea of proof]
-$u_L>u_R$ 时，Rankine--Hugoniot 条件给出 $s=(u_L+u_R)/2$，Lax 条件 $u_L>s>u_R$ 成立，故激波是熵解。$u_L<u_R$ 时特征线向右发散，尝试自相似解 $u=\phi(x/t)$：代入得 $-\phi'\xi+\phi\phi'=0$（$\xi=x/t$），即 $(\phi-\xi)\phi'=0$，在扇形内取 $\phi=\xi$，两侧与常数解匹配，得到连续解。\EN{For $u_L>u_R$ the jump condition gives $s=(u_L+u_R)/2$ and the Lax condition $u_L>s>u_R$ holds, so the shock is the entropy solution. For $u_L<u_R$ characteristics diverge to the right; the self-similar ansatz $u=\phi(x/t)$ with $\xi=x/t$ gives $(\phi-\xi)\phi'=0$, so $\phi=\xi$ in the fan, matched to the constant states on both sides.}
+$u_L>u_R$ 时，Rankine--Hugoniot 条件给出 $s=(u_L+u_R)/2$，Lax 条件 $u_L>s>u_R$ 成立，故激波是熵解。$u_L<u_R$ 时两侧特征线拉开，尝试自相似解 $u=\phi(x/t)$：代入得 $-\phi'\xi+\phi\phi'=0$（$\xi=x/t$），即 $(\phi-\xi)\phi'=0$，在扇形内取 $\phi=\xi$，两侧与常数解匹配，得到连续解。\EN{For $u_L>u_R$ the jump condition gives $s=(u_L+u_R)/2$ and the Lax condition $u_L>s>u_R$ holds, so the shock is the entropy solution. For $u_L<u_R$ the left and right characteristics separate; the self-similar ansatz $u=\phi(x/t)$ with $\xi=x/t$ gives $(\phi-\xi)\phi'=0$, so $\phi=\xi$ in the fan, matched to the constant states on both sides.}
 \end{proof}
 
-\EX{取 $u_L=1$、$u_R=0$：激波速度 $s=\frac12$，解为 $u=1$（$x<t/2$）、$u=0$（$x>t/2$），右行激波；取 $u_L=0$、$u_R=1$：稀疏波 $u=0$（$x<0$）、$u=x/t$（$0<x<t$）、$u=1$（$x>t$）。若初值是光滑的递减函数且在 $x_0$ 处 $u_0'(x_0)<0$，则激波在 $t^*=1/\max(-u_0')$ 处形成，位置由 Rankine--Hugoniot 条件确定。}{With $u_L=1$, $u_R=0$ the shock speed is $s=\frac12$ and the solution is $u=1$ for $x<t/2$, $u=0$ for $x>t/2$; with $u_L=0$, $u_R=1$ the rarefaction is displayed. If the initial data are a smooth decreasing function with $u_0'(x_0)<0$, a shock forms at $t^*=1/\max(-u_0')$ and its position is determined by the jump condition.}
+\EX{取 $u_L=1$、$u_R=0$：激波速度 $s=\frac12$，解为 $u=1$（$x<t/2$）、$u=0$（$x>t/2$），右行激波；取 $u_L=0$、$u_R=1$：稀疏波 $u=0$（$x<0$）、$u=x/t$（$0<x<t$）、$u=1$（$x>t$）。对光滑初值，若 $-u_0'$ 的有限正最大值在 $x_0$ 取得，则特征映射在 $t^*=1/(-u_0'(x_0))$ 在 $x_0$ 处首次失去局部可逆性，发生处为 $x=x_0+t^*u_0(x_0)$。此后若有激波，它的传播速度由两侧迹通过 Rankine--Hugoniot 条件确定。}{With $u_L=1$, $u_R=0$ the shock speed is $s=\frac12$ and the solution is $u=1$ for $x<t/2$, $u=0$ for $x>t/2$; with $u_L=0$, $u_R=1$ the rarefaction is displayed. For smooth data with a finite positive maximum of $-u_0'$ attained at $x_0$, the characteristic map first degenerates at time $t^*=1/(-u_0'(x_0))$, in particular at $x=x_0+t^*u_0(x_0)$. The jump condition gives the speed of a subsequent shock from its traces.}
 
 \APS{粘性 Burgers 方程 $u_t+uu_x=\nu u_{xx}$（$\nu>0$）没有激波，但有光滑的行波解：取 $\xi=(x-st)/(4\nu)$，
 \[
@@ -792,11 +797,11 @@ u(x,t)=\frac12\Bigl[1-\tanh\Bigl(\frac{x-t/2}{4\nu}\Bigr)\Bigr],
 \]
 它连接 $u_L=1$（$x\to-\infty$）与 $u_R=0$（$x\to+\infty$），波速 $s=\frac12$，过渡层宽度 $O(\nu)$。代入验证：$u_t+uu_x=\nu u_{xx}$ 等价于 $s=\frac{u_L+u_R}{2}$。令 $\nu\to0^+$ 时该行波收缩为上面的激波，这就是\textbf{粘性消没 / vanishing viscosity} 方法，也是熵条件的物理来源。}{The viscous Burgers equation $u_t+uu_x=\nu u_{xx}$ has no shocks but a smooth travelling wave: with $\xi=(x-st)/(4\nu)$ the displayed profile connects $u_L=1$ at $x\to-\infty$ to $u_R=0$ at $x\to+\infty$, moves with speed $s=\frac12$ and has a transition layer of width $O(\nu)$. Substituting verifies $u_t+uu_x=\nu u_{xx}$ precisely when $s=(u_L+u_R)/2$. As $\nu\to0^+$ the wave shrinks to the shock above: this is the \emph{vanishing viscosity} method and the physical origin of the entropy condition.}
 
-\APS{守恒律的一般理论还有两个重要结论：其一，熵解满足\textbf{Oleinik 熵条件}，对凸通量与任意介于 $u_L,u_R$ 之间的 $u$，
+\APS{对严格凸通量，跳跃两侧若 $u_L>u_R$，则由割线斜率的单调性，$F'(u_L)>s>F'(u_R)$。对任意 $u_R<u<u_L$，还有
 \[
-\frac{F(u)-F(u_L)}{u-u_L}\ge s\ge\frac{F(u)-F(u_R)}{u-u_R},
+ \frac{F(u)-F(u_L)}{u-u_L}\ge s\ge\frac{F(u)-F(u_R)}{u-u_R}.
 \]
-它等价于 Lax 条件并给出激波强度的单调性；其二，多解性的根源是特征线相交，而熵条件等价于``粘性极限''与``特征线进入激波''两种提法，三者一致。}{Two further results of the general theory: entropy solutions satisfy the \emph{Oleinik entropy condition}, which for convex flux and every $u$ between $u_L$ and $u_R$ reads as displayed; it is equivalent to the Lax condition and controls the strength of shocks. Second, nonuniqueness originates in crossing characteristics, and the entropy condition has three equivalent formulations: vanishing viscosity, characteristics entering the shock, and the Oleinik inequality.}
+这是这里采用的激波熵条件写法（参照 Evans §3.4.2）。它用来检验跳跃是否可接受；一般熵解的定义和唯一性还需使用相应的整体条件，不能把一处跳跃的检验当成整个解的唯一性证明。}{For strictly convex flux, a jump with $u_L>u_R$ has $F'(u_L)>s>F'(u_R)$ and satisfies the displayed secant inequalities. This checks admissibility of the jump; it is not a uniqueness proof for an arbitrary weak solution.}
 
 \section{解的表示：Evans 第 4 章 | Other ways to represent solutions}
 \APS{第 4 章换一个角度：不再问``解有什么性质''，而问``解能写成什么形式''。Evans 给出六类表示：分离变量（级数）、相似解（一元函数）、积分变换（Fourier 与 Laplace）、非线性转线性（Hopf--Cole、势函数、图变换）、渐近展开（奇异摄动、Laplace 方法、几何光学、驻相、均匀化）、幂级数（Cauchy--Kovalevskaya）。每一种表示都对应一类可解的问题，也对应一种近似或计算策略。}{Chapter 4 changes the question: instead of asking what properties a solution has, it asks in what form a solution can be written. Evans gives six kinds of representation: separation of variables (series), similarity solutions (functions of one variable), integral transforms (Fourier and Laplace), conversion of nonlinear problems to linear ones (Hopf--Cole, potential functions, hodograph), asymptotic expansions (singular perturbations, Laplace's method, geometric optics, stationary phase, homogenization), and power series (Cauchy--Kovalevskaya). Each representation corresponds to a solvable class of problems and to a computational or approximation strategy.}
@@ -914,10 +919,15 @@ u_t=-2\nu(\ln\varphi)_{xt},\qquad
 u_x=-2\nu(\ln\varphi)_{xx},\qquad
 u_{xx}=-2\nu(\ln\varphi)_{xxx}.
 \]
-代入 $u_t+uu_x-\nu u_{xx}$，利用 $\varphi_t=\nu\varphi_{xx}$（即 $(\ln\varphi)_t=\nu(\ln\varphi)_{xx}$）逐项相消，得零。\EN{Write $u=-2\nu(\ln\varphi)_x$. Then the displayed derivatives follow, and substituting into $u_t+uu_x-\nu u_{xx}$, using $\varphi_t=\nu\varphi_{xx}$ (i.e. $(\ln\varphi)_t=\nu(\ln\varphi)_{xx}$), cancels all terms.}
+令 $h=\ln\varphi$。由于 $\varphi_{xx}/\varphi=h_{xx}+h_x^2$，热方程化为 $h_t=\nu(h_{xx}+h_x^2)$，其中平方项不能省略。对 $x$ 求导，得 $h_{xt}=\nu h_{xxx}+2\nu h_xh_{xx}$，从而
+\[
+ u_t+uu_x-\nu u_{xx}=-2\nu\bigl(h_{xt}-\nu h_{xxx}-2\nu h_xh_{xx}\bigr)=0.
+\]
+\EN{For $h=\log\varphi$, the heat equation is $h_t=\nu(h_{xx}+h_x^2)$. Differentiating in $x$ gives the displayed cancellation and verifies the viscous Burgers equation.}
 \end{proof}
 
-\APS{Hopf--Cole 变换的意义：粘性 Burgers 方程可以通过线性热方程求解，从而得到显式的激波剖面（3.5 节的行波解就是 $\varphi$ 取高斯型时的结果）。但 $\nu\to0$ 时变换退化（$u$ 由 $\varphi$ 的对数导数给出，$\varphi$ 的零点对应激波），所以无粘极限仍需熵条件，不能直接由线性理论得到。}{The meaning of the Hopf--Cole transformation: the viscous Burgers equation is solvable through the linear heat equation, giving explicit shock profiles (the travelling wave of Section 3.5 corresponds to a Gaussian $\varphi$). But the transformation degenerates as $\nu\to0$ (the zeros of $\varphi$ become shocks), so the inviscid limit still requires the entropy condition and cannot be read off directly from the linear theory.}
+\APS{行波的核验：可取 $\varphi(x,t)=1+\exp(-(x-t/2)/(2\nu))$。这是两个热方程解相加且处处为正。它的对数导数给出 $u=(1+\exp((x-t/2)/(2\nu)))^{-1}$，与前面的双曲正切写法相同。$\nu\downarrow0$ 时，激波来自两个正项的主导地位在 $x=t/2$ 两侧交换，并非来自 $\varphi$ 的零点。}{The positive heat solution written above yields the logistic travelling-wave profile, equivalent to the earlier hyperbolic-tangent expression. Its inviscid jump comes from a change in which positive term dominates, not from a zero of $\varphi$.}
+
 
 \begin{definition}[势函数与图变换 / potential functions and hodograph transformations]\label{def:potential}
 (i) \textbf{势函数 / potential function}: 对守恒律 $v_t+\bigl(G(v)\bigr)_x=0$，若存在 $u$ 使 $v=u_x$，则 $u$ 称为 $v$ 的势函数，$u$ 满足 Hamilton--Jacobi 型方程 $u_t+G(u_x)=0$；反之 Hamilton--Jacobi 方程 $u_t+H(Du)=0$ 的梯度 $v=Du$ 满足守恒律 $v_t+\nabla\cdot\bigl(DH(v)\bigr)=0$。

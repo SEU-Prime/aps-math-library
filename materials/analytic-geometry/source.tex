@@ -1020,19 +1020,13 @@ x^2-2x(5x-5)-3(5x-5)^2-4x-6(5x-5)+3=0.
 \EN{A direction $X:Y$ with $\Phi(X,Y)=0$ is an asymptotic direction of (1); otherwise it is non-asymptotic.}
 \end{definition}
 
-\APS{因为二次曲线 (1) 的二次项系数不能全为零，所以渐近方向 $X:Y$ 所满足的 (3) 总有确定的解。如果 $a_{22}\ne0$，把 (3) 改写成
-\[
-a_{11}\Bigl(\frac{X}{Y}\Bigr)^2+2a_{12}\frac{X}{Y}+a_{22}=0
-\]
-得
-\[
-\frac{X}{Y}=\frac{-a_{12}\pm\sqrt{a_{12}^2-a_{11}a_{22}}}{a_{22}}=\frac{-a_{12}\pm\sqrt{-I_2}}{a_{22}}.
-\]
-如果 $a_{22}=0$，把 (3) 改写成
-\[
-X(a_{11}X+2a_{12}Y)=0,
-\]
-得 $X:Y=1:0$ 或 $X:Y=-2a_{12}:a_{11}$。所以，当且仅当 $I_2>0$ 时，二次曲线 (1) 的渐近方向是一对共轭的虚方向；$I_2=0$ 时，(1) 有一个实渐近方向；$I_2<0$ 时，(1) 有两个实渐近方向。因此二次曲线的渐近方向最多有两个，显然二次曲线的非渐近方向有无数多个。}{If $a_{22}\ne0$ then $X/Y=(-a_{12}\pm\sqrt{-I_2})/a_{22}$; if $a_{22}=0$ then $X:Y=1:0$ or $-2a_{12}:a_{11}$. Hence $I_2>0$ gives a pair of conjugate imaginary asymptotic directions, $I_2=0$ one real one, $I_2<0$ two real ones; there are at most two asymptotic directions and infinitely many non-asymptotic ones.}
+\APS{沿用教材 §5.2（第 131--132 页），方向是比例 $X:Y$，并有 $(X,Y)\ne(0,0)$。先根据非零系数选用比例，避免除以零：
+\begin{enumerate}
+\item 若 $a_{11}\ne0$，则 $Y=0$ 不可能给出渐近方向。令 $q=X/Y$，得到 $a_{11}q^2+2a_{12}q+a_{22}=0$，所以 $q=(-a_{12}\pm\sqrt{-I_2})/a_{11}$。
+\item 若 $a_{22}\ne0$，也可以用 $r=Y/X$，得到 $a_{22}r^2+2a_{12}r+a_{11}=0$，所以 $r=(-a_{12}\pm\sqrt{-I_2})/a_{22}$。若只知道 $a_{22}\ne0$，就用这一式。
+\item 若 $a_{11}=a_{22}=0$，则 $a_{12}\ne0$。此时 $2a_{12}XY=0$，得到两个方向 $1:0$ 和 $0:1$。
+\end{enumerate}
+写出比例后代回 $\Phi(X,Y)=0$ 核验。$I_2>0$ 给出一对共轭虚方向，$I_2=0$ 给出一个实方向，$I_2<0$ 给出两个实方向。}{A direction is a nonzero ratio $X:Y$. If $a_{11}\ne0$, use $X/Y$ and divide the quadratic formula by $a_{11}$. If $a_{22}\ne0$, use $Y/X$ and divide by $a_{22}$. If both diagonal coefficients vanish, solve $XY=0$. Substitute each result back into $\Phi=0$.}
 
 \begin{definition}[5.2.2 按渐近方向的类型 / types by asymptotic directions]\label{def:conictype}
 没有实渐近方向的二次曲线叫做\textbf{椭圆型的 / elliptic}，有一个实渐近方向的二次曲线叫做\textbf{抛物型的 / parabolic}，有两个实渐近方向的二次曲线叫做\textbf{双曲型的 / hyperbolic}。
@@ -1056,11 +1050,11 @@ X(a_{11}X+2a_{12}Y)=0,
 \[
 \Phi(X,Y)t^2+2\bigl[XF_1(x_0,y_0)+YF_2(x_0,y_0)\bigr]t+F(x_0,y_0)=0.\tag{4}
 \]
-因为 $X:Y$ 为任意非渐近方向，所以 (4) 式是关于 $X,Y$ 的恒等式，从而有
+两根之和为零。由于二次项系数非零，由韦达定理有 $XF_1(x_0,y_0)+YF_2(x_0,y_0)=0$。这对所有非渐近方向成立，所以这个关于 $X,Y$ 的一次式恒为零。从而有
 \[
 F_1(x_0,y_0)=0,\qquad F_2(x_0,y_0)=0.
 \]
-反过来，适合上面两式的点 $(x_0,y_0)$，显然是二次曲线的中心。}{If $(x_0,y_0)$ is a centre, the two roots in $t$ are opposite for every non-asymptotic direction, so (4) is an identity in $X,Y$, forcing $F_1=F_2=0$; conversely these equations make $(x_0,y_0)$ a centre.}
+反过来，适合上面两式的点 $(x_0,y_0)$，显然是二次曲线的中心。}{If $(x_0,y_0)$ is a centre, the two roots in $t$ are opposite for every non-asymptotic direction, so Vieta's formula makes the linear expression $XF_1+YF_2$ vanish in all such directions, forcing $F_1=F_2=0$; conversely these equations make $(x_0,y_0)$ a centre.}
 
 \begin{theorem}[5.2.1 中心坐标 / coordinates of the centre]\label{thm:centre}
 点 $C(x_0,y_0)$ 是二次曲线 (1) 的中心，其充要条件是
@@ -1079,19 +1073,14 @@ F_1(x_0,y_0)=0,\qquad F_2(x_0,y_0)=0.
 \[
 \begin{cases}F_1(x,y)\equiv a_{11}x+a_{12}y+a_{13}=0,\\ F_2(x,y)\equiv a_{12}x+a_{22}y+a_{23}=0.\end{cases}\tag{5.2-2}
 \]
-如果 $I_2=\begin{vmatrix}a_{11}&a_{12}\\ a_{12}&a_{22}\end{vmatrix}\ne0$，那么 (5.2-2) 有惟一解，这时二次曲线 (1) 将有惟一中心，(5.2-2) 的解即为中心的坐标。如果 $I_2=0$，即 $\frac{a_{11}}{a_{12}}=\frac{a_{12}}{a_{22}}$，那么当 $\frac{a_{11}}{a_{12}}=\frac{a_{12}}{a_{22}}\ne\frac{a_{13}}{a_{23}}$ 时，(5.2-2) 无解，二次曲线 (1) 没有中心；而当 $\frac{a_{11}}{a_{12}}=\frac{a_{12}}{a_{22}}=\frac{a_{13}}{a_{23}}$ 时，(5.2-2) 有无数多解，这时直线 $a_{11}x+a_{12}y+a_{13}=0$（或 $a_{12}x+a_{22}y+a_{23}=0$）上的所有点都是二次曲线 (1) 的中心，这条直线叫做\textbf{中心直线 / line of centres}。}{The centre solves (5.2-2). If $I_2\ne0$ there is a unique centre; if $I_2=0$ with $a_{11}/a_{12}=a_{12}/a_{22}\ne a_{13}/a_{23}$ there is no centre; if all three ratios are equal, every point of the line $a_{11}x+a_{12}y+a_{13}=0$ is a centre, the line of centres.}
+记 $Q=\begin{pmatrix}a_{11}&a_{12}\\a_{12}&a_{22}\end{pmatrix}$，$\ell=(a_{13},a_{23})^{\mathsf T}$。中心方程就是 $Q(x,y)^{\mathsf T}=-\ell$。若 $I_2=\det Q\ne0$，有惟一中心。若 $I_2=0$，因为二次项不全为零，所以 $\operatorname{rank}Q=1$。若增广矩阵 $[Q\mid-\ell]$ 的秩为 $2$，方程无解；若秩仍为 $1$，其解构成一条直线，叫做\textbf{中心直线 / line of centres}。教材第 133 页的比例关系可用这组秩条件判断，遇到零系数也能用。}{The centre solves $Q(x,y)^{\mathsf T}=-\ell$. When $\det Q\ne0$ it is unique. Otherwise $Q$ has rank one; compare the augmented rank to decide whether there is no centre or a line of centres. This implements the textbook's criterion without dividing by possibly zero coefficients.}
 
 \begin{definition}[5.2.4 按中心的分类 / types by centres]\label{def:centretype}
 有惟一中心的二次曲线叫做\textbf{中心二次曲线 / central conic}，没有中心的二次曲线叫做\textbf{无心二次曲线 / non-central conic}，有一条中心直线的二次曲线叫做\textbf{线心二次曲线 / line-central conic}，无心二次曲线与线心二次曲线统称为\textbf{非中心二次曲线 / non-central conics}。
 \EN{A conic with a unique centre is central; with no centre, non-central; with a line of centres, line-central; the last two are called non-central.}
 \end{definition}
 
-\APS{根据这个定义与 (5.2-2)，二次曲线 (1) 按其中心的分类为：
-\[
-\text{1) 中心曲线：}I_2\ne0;\qquad
-\text{2) 非中心曲线：}I_2=0,\ \text{即}\ \frac{a_{11}}{a_{12}}=\frac{a_{12}}{a_{22}},
-\]
-其中 $1^\circ$ \textbf{无心曲线}：$\frac{a_{11}}{a_{12}}=\frac{a_{12}}{a_{22}}\ne\frac{a_{13}}{a_{23}}$；$2^\circ$ \textbf{线心曲线}：$\frac{a_{11}}{a_{12}}=\frac{a_{12}}{a_{22}}=\frac{a_{13}}{a_{23}}$。从按渐近方向与按中心的两种初步分类中容易看出，椭圆型曲线与双曲型曲线都是中心曲线，而抛物型曲线是非中心曲线，它包括无心曲线与线心曲线。}{Classification: central if $I_2\ne0$; non-central if $I_2=0$, i.e.\ $a_{11}/a_{12}=a_{12}/a_{22}$; among these, non-central (no centre) if the constant ratios differ, line-central if all three agree. Elliptic and hyperbolic conics are central; parabolic conics are non-central and split into the two kinds.}
+\APS{$I_2\ne0$ 对应中心曲线；$I_2=0$ 时，再区分无心与线心。比如 $x^2-y=0$ 的中心方程中第二式为 $-1/2=0$，所以无中心；$x^2-1=0$ 的中心方程为 $x=0$ 和 $0=0$，所以中心直线是 $x=0$。两例的 $I_2$ 都是零，只凭这个行列式还分不开。}{For $x^2-y=0$ the second centre equation is inconsistent; for $x^2-1=0$ the centres form $x=0$. Both have $I_2=0$, so the augmented equation is needed to distinguish them.}
 
 \begin{definition}[5.2.5 渐近线 / asymptote]\label{def:asymptote}
 通过二次曲线的中心，而且以渐近方向为方向的直线叫做这二次曲线的\textbf{渐近线 / asymptote}。
@@ -1115,15 +1104,14 @@ F_1(x_0,y_0)=0,\qquad F_2(x_0,y_0)=0.
 \[
 I_2=\begin{vmatrix}1&-1\\ -1&-3\end{vmatrix}=-3-1=-4<0,
 \]
-所以曲线是\textbf{双曲型}，有两个实渐近方向。由 $\Phi(X,Y)=X^2-2XY-3Y^2=(X-3Y)(X+Y)=0$ 得渐近方向 $X:Y=1:3$ 与 $X:Y=1:(-1)$。中心由 $F_1=x-y-2=0$，$F_2=-x-3y-3=0$ 决定，解得 $x=\frac34$，$y=-\frac54$，即中心 $C\bigl(\frac34,-\frac54\bigr)$。过 $C$ 沿方向 $1:3$ 的渐近线为
+所以曲线是\textbf{双曲型}。由 $\Phi=(X-3Y)(X+Y)=0$，得到 $X:Y=3:1$ 与 $1:-1$。注意第一式是 $X=3Y$，不是 $Y=3X$。联立 $F_1=x-y-2=0$、$F_2=-x-3y-3=0$ 得中心 $C=(3/4,-5/4)$。平移 $\xi=x-3/4$、$\eta=y+5/4$ 后，$F(x,y)=\Phi(\xi,\eta)+21/4$。把平移后二次型置零：
 \[
-\frac{x-\frac34}{1}=\frac{y+\frac54}{3}\quad\Longleftrightarrow\quad 6x-2y-7=0;
+ (\xi-3\eta)(\xi+\eta)=0
+ \quad\Longrightarrow\quad
+ 2x-6y-9=0\quad\text{或}\quad 2x+2y+1=0 .
 \]
-过 $C$ 沿方向 $1:(-1)$ 的渐近线为
-\[
-\frac{x-\frac34}{1}=\frac{y+\frac54}{-1}\quad\Longleftrightarrow\quad 2x+2y+1=0.
-\]
-\EN{Here $I_2=-4<0$, so the conic is hyperbolic. $\Phi=(X-3Y)(X+Y)$ gives asymptotic directions $1:3$ and $1:-1$; the centre solves $x-y-2=0$, $-x-3y-3=0$, i.e.\ $(\tfrac34,-\tfrac54)$, and the two asymptotes through it are $6x-2y-7=0$ and $2x+2y+1=0$.}
+验算：两条线均经过 $C$，且 $\Phi(3,1)=\Phi(1,-1)=0$。这两项都要检查；仅检查直线过中心不能排除方向写反。
+\EN{The factored homogeneous part gives directions $3:1$ and $1:-1$. Translate to $C=(3/4,-5/4)$ and set the homogeneous part to zero to obtain the two asymptotes displayed. Check both the centre and the directions.}
 
 \EX{（补充算例）讨论二次曲线 $x^2-2xy+y^2+2x-2y-3=0$ 的类型、中心与渐近线。}{（Supplementary example）Discuss the type, centre and asymptotes of $x^2-2xy+y^2+2x-2y-3=0$.}
 这里 $a_{11}=1$，$a_{12}=-1$，$a_{22}=1$，$a_{13}=1$，$a_{23}=-1$，$a_{33}=-3$，故 $I_2=\begin{vmatrix}1&-1\\ -1&1\end{vmatrix}=0$，曲线是\textbf{抛物型}。又 $\frac{a_{11}}{a_{12}}=\frac{a_{12}}{a_{22}}=\frac{a_{13}}{a_{23}}=-1$，故它是\textbf{线心曲线}，有中心直线
