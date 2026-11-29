@@ -112,6 +112,20 @@
     "keywords": "微分几何 曲线 弧长 曲率 挠率 Frenet 标架 Frenet 公式 第一基本形式 第二基本形式 法曲率 Weingarten 映射 主曲率 Gauss 曲率 平均曲率 Gauss-Codazzi 方程 绝妙定理 测地线 平行移动 Gauss-Bonnet"
   },
   {
+    "id": "advanced-geometry",
+    "title": "高等几何选讲",
+    "subtitle": "Selected Topics in Advanced Geometry",
+    "group": "analysis",
+    "groupLabel": "分析",
+    "scope": "陈维桓《微分流形初步》（第 2 版）：第 1 章全章；第 2 章 §1–§4、§6；第 3 章 §1–§4；第 6 章 §1、§2、§5",
+    "pages": 32,
+    "summary": "双语统一版。按教材整理坐标与张量、光滑流形与切空间、浸入与嵌入、定向与边界、切向量场与流、Frobenius 定理、Maurer–Cartan 结构方程、李群作用与齐性空间。先讲定义、定理条件和证明思路，再用例题演示方法；附公式英文读法和中英问答。",
+    "pdf": "materials/advanced-geometry/advanced-geometry-aps.pdf",
+    "tex": "materials/advanced-geometry/source.tex",
+    "cover": "materials/advanced-geometry/cover.png",
+    "keywords": "高等几何选讲 微分流形初步 陈维桓 张量 外代数 切空间 子流形 浸入 嵌入 定向 切丛 切向量场 流 Frobenius Maurer-Cartan 李群 李代数 齐性空间 APS"
+  },
+  {
     "id": "analytic-geometry",
     "title": "解析几何",
     "subtitle": "Analytic Geometry",
