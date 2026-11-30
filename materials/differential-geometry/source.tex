@@ -1,4 +1,5 @@
 \documentclass[UTF8,11pt,a4paper]{ctexart}
+\PassOptionsToPackage{bookmarks=false}{hyperref}
 \usepackage{amsmath,amssymb,geometry,enumitem,hyperref,array,longtable,booktabs,ragged2e}
 \geometry{margin=2.1cm}\setlist{itemsep=2pt,topsep=3pt}
 \hypersetup{colorlinks=true,linkcolor=blue}
@@ -40,493 +41,203 @@
 \newcommand{\balpha}{\boldsymbol{\alpha}}
 \newcommand{\bbeta}{\boldsymbol{\beta}}
 \newcommand{\bomega}{\boldsymbol{\omega}}
-\title{微分几何 APS 面试准备\\[4pt]\large 第 1--6 章：曲线论、曲面论与测地几何}
-\author{Differential Geometry: Bilingual Review}
+\usepackage{tabularx,needspace,mathtools}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\UU}{\mathrm U}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\lieg}{\mathfrak g}
+\newcommand{\lieh}{\mathfrak h}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\chapterbreak}{\par\Needspace{10\baselineskip}}
+\newcommand{\BOOK}[1]{\par\noindent{\small\itshape 教材定位：#1（印刷页码）。}\par}
+\let\baseASK\ASK
+\renewcommand{\ASK}[4]{\par\noindent\begin{minipage}{\linewidth}\baseASK{#1}{#2}{#3}{#4}\end{minipage}\par}
+\hypersetup{pdftitle={微分几何 APS 面试准备：流形与李群},pdfsubject={Manifolds and Lie Groups: Bilingual Oral Review}}
+\title{微分几何 APS 面试准备\\[4pt]\large 流形、切空间、切丛与李群}
+\author{Differential Geometry: Manifolds and Lie Groups}
 \date{}
 \pagestyle{plain}
-\begin{document}\maketitle
+\begin{document}
+\maketitle
 
 \section*{课程概述 | Course overview}
-\APS{微分几何用微积分研究曲线与曲面的局部和整体性质。本讲义的主线是：先用标架和向量函数把几何对象写成可微映射；再在弧长参数下用曲率和挠率完全刻画空间曲线（Frenet 标架与曲线论基本定理）；然后把曲面放在三维欧氏空间中，用第一基本形式度量长度、角度和面积，用第二基本形式描述弯曲；接着由自然标架的运动公式得到 Gauss--Codazzi 方程，并证明 Gauss 绝妙定理：Gauss 曲率只由第一基本形式决定；最后研究曲面上的测地线、平行移动与 Gauss--Bonnet 公式，把局部曲率与整体拓扑联系起来。}{Differential geometry uses calculus to study the local and global properties of curves and surfaces. The main line of this review is: first write geometric objects as differentiable maps using frames and vector functions; then, in arc-length parametrization, characterize a space curve completely by its curvature and torsion (the Frenet frame and the fundamental theorem of curve theory); next place a surface in three-dimensional Euclidean space, measure length, angle and area with the first fundamental form, and describe bending with the second fundamental form; then obtain the Gauss--Codazzi equations from the motion formulas of the natural frame and prove Gauss's Theorema Egregium: the Gaussian curvature is determined by the first fundamental form alone; finally study geodesics, parallel transport and the Gauss--Bonnet formula, which links local curvature to global topology.}
-\APS{这里有三个层次的对比。局部与整体：曲率和挠率是局部量，Gauss--Bonnet 把曲率积分与 Euler 示性数这样的整体不变量联系起来。外蕴与内蕴：第二基本形式依赖曲面在 $\RR^3$ 中的嵌入方式，第一基本形式只依赖曲面上的度量；绝妙定理说明 Gauss 曲率其实是内蕴量，这是整个课程最重要的观念转折。计算与结构：面试时既要能算 $\kappa,\tau,E,F,G,L,M,N,K,H$，也要能说清这些量为什么这样定义、满足什么方程。}{Three contrasts organize the subject. Local versus global: curvature and torsion are local quantities, while Gauss--Bonnet links an integral of curvature to a global invariant, the Euler characteristic. Extrinsic versus intrinsic: the second fundamental form depends on how the surface sits in $\RR^3$, whereas the first fundamental form depends only on the metric on the surface; the Theorema Egregium says that the Gaussian curvature is in fact intrinsic, and this is the key conceptual turn of the whole course. Computation versus structure: in an interview one must both compute $\kappa,\tau,E,F,G,L,M,N,K,H$ and explain why these quantities are defined as they are and which equations they satisfy.}
-\APS{本讲义刻意少用算例、多讲结构，全书只保留三个服务理论的验证例：螺旋线（第 2 章，作为 Frenet 公式与曲线论基本定理的算例）、球面（第 3--4 章，作为第一、第二基本形式与 $K=1/R^2$ 的算例）、球面三角形（第 6 章，作为 Gauss--Bonnet 公式的算例）。其余曲面（环面、悬链面、柱面等）只在注记中给出结论，不展开完整计算。}{These notes deliberately use few computations and emphasize structure; only three theory-serving verification examples are retained: the helix (Chapter 2, for the Frenet formulas and the fundamental theorem), the sphere (Chapters 3--4, for the fundamental forms and $K=1/R^2$), and the spherical triangle (Chapter 6, for Gauss--Bonnet). Other surfaces (torus, catenoid, cylinder, etc.) are reported only in remarks, without full computations.}
-\subsection*{主线地图 | Road map}
-\begin{center}\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{9.2cm}@{}}
+\APS{这份讲义从一个问题开始：一个空间即使没有全局坐标，怎样在上面做微积分？先用坐标卡把点的邻域送到欧氏开集，用过渡映射的光滑性保证换坐标不改变结论，这就得到光滑流形。再把出发点固定在 \(p\)：通过 \(p\) 的曲线有各种一阶速度，它们组成切空间 \(T_pM\)；让 \(p\) 移动，所有切空间按坐标变换的 Jacobi 矩阵粘在一起，就构成切丛 \(TM\)。}{How can we do calculus on a space without global coordinates? Charts identify neighborhoods with Euclidean open sets, and smooth transition maps make calculus independent of the chart. At a fixed point \(p\), curve velocities form the tangent space \(T_pM\). As \(p\) varies, the Jacobians of the transition maps glue these spaces into the tangent bundle \(TM\).}
+\APS{接下来把群结构加到流形上。李群的乘法和取逆都是光滑的，因此左移动能把单位元处的切向量搬到任意一点。这些左不变向量场的括号仍左不变，于是整个群的无穷小信息集中到 \(T_eG\)，形成李代数。反方向用指数映射把一个切方向积成单参数子群；要从李代数恢复\textbf{整个群}，则必须区分局部结论与连通、单连通条件。最后统一用“写约束、在单位元求导、用指数验证”的步骤求实矩阵群和复矩阵群的李代数。}{Next add a group structure to the manifold. In a Lie group, left translation transports a tangent vector at the identity to every point. The bracket of left-invariant fields is again left invariant, giving the Lie algebra on \(T_eG\). In the reverse direction, the exponential map integrates an infinitesimal direction to a one-parameter subgroup. Recovering a global group requires distinguishing local statements from global ones and keeping track of connectedness and simple connectedness. For real and complex matrix groups, we differentiate the defining equations at the identity and check the converse by exponentiation.}
+\APS{口试时抓住两组区别：\(T_pM\) 是一个向量空间，\(TM\) 是所有切空间组成的流形；李代数记录单位元附近的结构，但通常不决定李群的整体拓扑。举例时可用 \(S^1\) 串起两组区别：它是流形，也是李群 \(U(1)\)；其实李代数与 \((\RR,+)\) 的一样，但一个是圆，一个是直线。}{Two distinctions are central: a tangent space is a vector space, whereas the tangent bundle is a manifold containing all tangent spaces; a Lie algebra describes local structure, not necessarily the global topology of the group. The circle \(S^1=U(1)\) illustrates both: it is a manifold and a Lie group, with the same real Lie algebra as \((\RR,+)\) but different global topology.}
+
+\chapterbreak
+\section{光滑流形的定义 | Smooth manifolds}\label{f:m}
+\BOOK{陈维桓《微分流形初步》（第 2 版），第二章 §1--§2，p.~54 起}
+
+\subsection{坐标卡、坐标变换与微分结构}
+\DEF{一个 \(n\) 维拓扑流形局部同胚于 \(\RR^n\) 的开集，并要求空间满足 Hausdorff 分离性。陈书定义 1.1 在此不列第二可数公理，使用它的定理另作假设；常见现代约定把第二可数性直接列入定义。本讲义的例子均满足它。坐标卡 \((U,\varphi)\) 由开邻域 \(U\subset M\) 与同胚 \(\varphi:U\to\varphi(U)\subset\RR^n\) 组成。}{An \(n\)-manifold is Hausdorff and locally homeomorphic to open subsets of \(\RR^n\). Chen's Definition 1.1 does not include second countability, while many modern definitions do; all examples here satisfy it. A chart consists of an open set \(U\) and its coordinate homeomorphism.}
+\DEF{两张卡 \((U,\varphi),(V,\psi)\) 有交叠时，若坐标变换 \(\psi\circ\varphi^{-1}:\varphi(U\cap V)\to\psi(U\cap V)\) 和逆向变换都光滑，称二者光滑相容。一族两两光滑相容、覆盖 \(M\) 的坐标卡给出光滑图册；把与原图册各卡相容的卡全部加入，得到唯一的极大图册，称为光滑结构。}{Two charts are compatible when the transition between their overlap coordinates and its inverse are smooth. A covering family of compatible charts generates a unique maximal atlas, the smooth structure.}
+\PROOF{为什么可以只检查一组覆盖卡？给两张新加入的卡，在它们交集的任一点找一张原图册中的卡经过该点。新卡之间的过渡在这个点附近可写成两段已知光滑过渡的复合。}{At every point of the overlap of two added charts, their transition factors locally through a chart of the original covering atlas. Both factors are smooth.}
+\DEF{对映射 \(F:M\to N\)，分别在 \(p,F(p)\) 取坐标 \(\varphi,\psi\)，把 \(F\) 写成 \(\psi\circ F\circ\varphi^{-1}\)。它在各点附近都光滑，则 \(F\) 光滑。用图册过渡公式可知不依赖坐标选择；若 \(F\) 双射且 \(F,F^{-1}\) 都光滑，则称光滑同胚。}{A map is smooth if it has smooth local coordinate representatives. Transition maps make this chart-independent. A diffeomorphism is a bijective smooth map with smooth inverse.}
+
+\subsection{例：怎样用局部坐标验证球面是流形}
+\EX{取 \(S^2=\{(x,y,z):x^2+y^2+z^2=1\}\)。在 \(z>0\) 的开半球，投影 \((x,y,z)\mapsto(x,y)\) 是到开单位圆盘的坐标卡，逆为 \((u,v)\mapsto(u,v,\sqrt{1-u^2-v^2})\)。对 \(z<0\) 取负根；对 \(x,y\) 分别也做正负半球，共六张卡，覆盖球面。两张卡重叠时，过渡是在一张卡中重建三个分量，再取另一张卡要的两个分量；平方根的被开方数在定义域内严格为正，故过渡和逆都光滑。结论是 \(S^2\) 为二维，不是因为它所在的空间是三维。}{Project an open hemisphere to its two free coordinates. Its inverse recovers the third coordinate by the smooth positive or negative square root. The six hemispheres cover the sphere; transitions reconstruct three coordinates and project to the next two. Thus \(S^2\) is two-dimensional.}
+\PROOF{\textbf{把一处过渡真正写出来。} 在 \(z>0\) 的卡中令 \(u=x,\ v=y\)；在 \(x>0\) 的卡中取 \(s=y,\ w=z\)。重叠区在第一张卡中的条件是 \(u>0,\ u^2+v^2<1\)，因此
+\[
+ (s,w)=(v,\sqrt{1-u^2-v^2}),\qquad
+ (u,v)=(\sqrt{1-s^2-w^2},s).
+\]
+两式分别定义在两边的\emph{重叠区域}，而不是定义在整张卡上；例如这处过渡没有 \(u\le0\) 的部分。若还要求该过渡的 Jacobi 矩阵，先固定输入顺序为 \((u,v)\)，则
+\[
+ \frac{\partial(s,w)}{\partial(u,v)}
+ =\begin{pmatrix}0&1\\-u/w&-v/w\end{pmatrix},
+ \qquad \det\frac{\partial(s,w)}{\partial(u,v)}=\frac uw\ne0.
+\]
+逆坐标变换存在与 Jacobi 矩阵可逆是互相吻合的；这里仍需要先写清过渡的定义域。}{On the overlap of the positive \(z\) and \(x\) hemispheres, the transition is \((u,v)\mapsto(v,\sqrt{1-u^2-v^2})\) for \(u>0\) and \(u^2+v^2<1\). Its inverse is given above. The Jacobian determinant is \(u/w\ne0\) on the overlap. The transition is not defined on the entire source chart, only on the overlap.}
+\ASK{为什么拓扑同胚不一定是光滑同胚？}{Why need a homeomorphism not be a diffeomorphism?}{标准实线上的 \(x\mapsto x^3\) 及其逆都连续，但逆 \(x\mapsto\sqrt[3]{x}\) 在零点不可微。}{On the standard real line cubing is a homeomorphism, but its inverse is not differentiable at zero.}
+
+\chapterbreak
+\section{切向量与切空间 | Tangent vectors and tangent spaces}\label{f:t}
+\BOOK{同书第二章 §3，p.~69 起}
+
+\subsection{从曲线的速度到点上的导子}
+\DEF{固定 \(p\in M\)。把在 \(p\) 的某邻域内相等的光滑函数视为同一函数芽，记这些芽为 \(C_p^\infty\)。切向量 \(v\in T_pM\) 是线性映射 \(v:C_p^\infty\to\RR\)，满足点上的 Leibniz 法则：\(v(fg)=f(p)v(g)+g(p)v(f)\)。一条通过 \(p\) 的光滑曲线 \(\gamma(0)=p\) 给出导子 \(\gamma'(0)(f)=(f\circ\gamma)'(0)\)。这就把“速度”定义在抽象流形上，不用从两个点相减。}{A tangent vector at \(p\) is a derivation on germs of smooth functions, obeying the Leibniz rule at \(p\). A curve through \(p\) gives a derivation by differentiating the composition with a test function at zero. No subtraction of two manifold points is needed.}
+\THM{取 \(p\) 附近坐标 \(x=(x^1,\ldots,x^n)\)，则 \(\partial_{x^1}|_p,\ldots,\partial_{x^n}|_p\) 构成 \(T_pM\) 的一组基，而且 \(v=\sum_i v(x^i)\partial_{x^i}|_p\)。任意切向量都是一条过 \(p\) 的曲线在零时刻的速度。}{The coordinate derivations form a basis. The coefficients of \(v\) are \(v(x^i)\). Every tangent vector is realized by a curve through \(p\).}
+\PROOF{令 \(a=x(p)\)。在小坐标球内，由微积分基本定理写 \(f(x)=f(a)+\sum_i(x^i-a^i)f_i(x)\)，其中 \(f_i(x)=\int_0^1\partial_i f(a+t(x-a))\,\dd t\)，故 \(f_i(a)=\partial_i f(a)\)。导子杀掉常数；对每项用 Leibniz 法则只剩 \(v(x^i)f_i(a)\)。把等式作用在 \(x^j\) 上得分量唯一。坐标里取 \(\gamma(t)=x^{-1}(a+t(v(x^1),\ldots,v(x^n)))\)，便实现所求速度。}{Express \(f-f(a)\) as coordinate differences times smooth coefficients by integrating along a line segment. The derivation kills constants and retains only the first derivatives at \(a\). Testing coordinate functions proves uniqueness. A straight line in coordinates realizes any given coefficients.}
+
+\subsection{切映射：追踪基点、方向和矩阵}
+\FORMULA{切映射}{Differential / tangent map}
+\[
+  F_{*p}:T_pM\longrightarrow T_{F(p)}N,\qquad
+  (F_{*p}v)(h)=v(h\circ F),\qquad
+  F_{*p}\gamma'(0)=(F\circ\gamma)'(0).
+\]
+\APS{取源坐标 \(x\) 与目标坐标 \(y\)，其矩阵为 \(\bigl(\partial(y^\alpha\circ F)/\partial x^i\bigr)(p)\)。行标对应输出分量，列标对应输入方向。链式法则是 \((H\circ F)_{*p}=H_{*F(p)}\circ F_{*p}\)，写出 \(F(p)\) 才能分清每个切空间。}{In coordinates the differential is represented by the Jacobian. The chain rule uses \(F_{*p}\) first and \(H_{*F(p)}\) second; the image point is part of the formula.}
+\EX{去掉基点后能否只写“切空间就是 \(\RR^n\)”？不能：坐标给同构，不给天然相等。作为计算，设 \(p\in S^2\)，约束 \(\|p\|^2=1\)。沿球面曲线求导得 \(2p\cdot v=0\)。反之若 \(p\cdot v=0\)，取 \(\gamma(t)=(p+tv)/\|p+tv\|\)，则 \(\gamma(0)=p,\ \gamma'(0)=v\)，故 \(T_pS^2=p^\perp\)。这里正反两步都做了，不能只靠对约束求导就省去充分性。}{At a point of \(S^2\), differentiating its equation shows every tangent vector is orthogonal to \(p\). Conversely, normalizing \(p+tv\) realizes every such vector as a velocity. Thus \(T_pS^2=p^\perp\). Coordinates give an isomorphism with \(\RR^2\), not a canonical identification.}
+
+\chapterbreak
+\section{切丛 | The tangent bundle}\label{f:b}
+\BOOK{同书第三章 §1，p.~123 起}
+\DEF{切丛是 \(TM=\bigsqcup_{p\in M}T_pM=\{(p,v):v\in T_pM\}\)，投影 \(\pi(p,v)=p\)。\(M\) 是底空间，\(TM\) 是总空间，\(\pi^{-1}(p)=T_pM\) 是纤维。这里的并是不交并；不同基点的零向量也不是 \(TM\) 中的同一点。}{The tangent bundle is the disjoint union of the tangent spaces, with projection \((p,v)\mapsto p\). The fiber over \(p\) is \(T_pM\). Even zero vectors in different fibers are distinct points of the total space.}
+\THM{若 \(M\) 是 \(n\) 维，\(TM\) 自然是 \(2n\) 维光滑流形，且局部有保持投影的同胚 \(\pi^{-1}(U)\simeq U\times\RR^n\)，在切丛的光滑结构下是光滑同胚。}{For an \(n\)-manifold, \(TM\) is naturally a smooth manifold of dimension \(2n\). It is smoothly a product over each coordinate neighborhood.}
+\PROOF{在 \((U,x)\) 中把 \((p,v)\) 记成 \((x(p),v_x)\)，其中 \(v_x\) 是 \(v\) 在坐标基下的分量。若 \(y=\Phi(x)\)，则过渡映射为
+\[
+ (x,v_x)\longmapsto(\Phi(x),D\Phi(x)v_x).
+\]
+Jacobi 矩阵随底点光滑变化且可逆，逆向变换由 \(\Phi^{-1}\) 给出，因此这些局部坐标相容。纤维图和基点的分离邻域共同使 \(TM\) 成为 Hausdorff 空间。若 \(M\) 第二可数，取其可数子图册可知 \(TM\) 也第二可数。}{The transition map changes the base by \(\Phi\) and the fiber by its Jacobian at that base point. Its inverse comes from \(\Phi^{-1}\). This gives compatible charts and the claimed dimension. Hausdorff separation follows either from the base or from a common bundle chart, and second countability passes to the bundle when assumed on the base.}
+\EX{\textbf{怎样读切丛坐标变换？} 取正半直线上的两套坐标 \(x>0\)、\(y=x^2\)。若同一个切向量写成 \(a\partial_x=b\partial_y\)，比较它们作用在坐标函数 \(y\) 上的值：左边得 \(a\,\partial_x y=2xa\)，右边得 \(b\)。因此在切丛中 \((x,a)\mapsto(x^2,2xa)\)，例如 \((2,3)\mapsto(4,12)\)；几何向量未变，改变的只是它的分量。反之 \(x=\sqrt y,\ a=b/(2\sqrt y)\)。还可反过来用这个公式判场的光滑性：若旧分量为 \(a(x)=x\)，则新分量为 \(b(y)=2y\)，在新图中仍光滑。}{On the positive half-line use \(y=x^2\). Evaluating \(a\partial_x=b\partial_y\) on \(y\) gives \(b=2xa\). The bundle coordinates change by \((x,a)\mapsto(x^2,2xa)\), with inverse \((y,b)\mapsto(\sqrt y,b/(2\sqrt y))\). A field with coefficient \(x\) in the first coordinates has coefficient \(2y\) in the second coordinates.}
+\EX{角坐标 \(\theta\) 给出单位圆的局部向量 \(\partial_\theta\)。把它改用欧氏坐标表示为 \(Jp=(-p_2,p_1)\)（\(p=(p_1,p_2)\in S^1\)），就得到全局非零切向量场。于是 \((p,a)\mapsto(p,aJp)\) 给 \(S^1\times\RR\) 到 \(TS^1\) 的光滑同胚，逆的纤维坐标为 \(a=v\cdot Jp\)。这证明圆的切丛\emph{全局}是积，不能据此说任意 \(TM\) 都是积。}{The globally defined field \(Jp=(-p_2,p_1)\) is a unit tangent vector on the circle. Every tangent vector is \(aJp\) with \(a=v\cdot Jp\); this gives an explicit trivialization of \(TS^1\), not of every tangent bundle.}
+\ASK{“向量场是切丛的截面”是什么意思？}{What does it mean for a vector field to be a section of the tangent bundle?}{一个光滑映射 \(X:M\to TM\) 满足 \(\pi\circ X=\id_M\)，即点 \(p\) 被送到同一基点的切向量；在局部坐标中其切向量分量都是光滑函数。}{A smooth section \(X\) satisfies \(\pi\circ X=\id_M\): its value at \(p\) lies in the fiber \(T_pM\), and its local coefficients are smooth.}
+
+\chapterbreak
+\section{李群与李代数 | Lie groups and Lie algebras}\label{f:g}
+\BOOK{同书第六章 §1，p.~266 起；向量场括号的定义见第三章 §2}
+\subsection{光滑群运算与左移动}
+\DEF{李群 \(G\) 同时是群和光滑流形，且 \((g,h)\mapsto gh^{-1}\) 光滑。这等价于乘法 \(G\times G\to G\) 和取逆 \(G\to G\) 都光滑。若流形为复流形、群运算全纯，则称复李群。复李群忘掉复结构后是实李群，实维为原复维的两倍。}{A Lie group is a smooth manifold and a group for which \((g,h)\mapsto gh^{-1}\) is smooth, equivalently multiplication and inversion are smooth. A complex Lie group has holomorphic operations on a complex manifold. Its underlying real Lie group has twice the dimension.}
+\APS{左移动 \(L_g(h)=gh\) 是光滑同胚，逆是 \(L_{g^{-1}}\)。所以 \((L_g)_{*e}:T_eG\to T_gG\) 为线性同构。任取 \(X\in T_eG\)，令 \(X^L(g)=(L_g)_{*e}X\)，就得到唯一在 \(e\) 取值为 \(X\) 的左不变场：\(L_h\circ L_g=L_{hg}\) 给出左不变性，反过来令出发点为 \(e\) 又得到该定义。分量由对光滑乘法求偏导而来，所以随 \(g\) 光滑。}{Left translation is a diffeomorphism, so its differential identifies \(T_eG\) with \(T_gG\). Transporting \(X\) by these maps gives the unique left-invariant field with value \(X\) at \(e\). Left invariance follows from the multiplication law for translations, and smoothness from differentiating smooth multiplication.}
+\PROP{这也给切丛的一个特殊结论：\(G\times T_eG\to TG,\ (g,X)\mapsto(g,(L_g)_{*e}X)\) 是光滑同胚，逆用 \(L_{g^{-1}}\) 的切映射。这是\textbf{李群}的切丛总能整体平凡化的理由。}{Left translation trivializes \(TG\) globally. Translate back by \(g^{-1}\) for the inverse. The argument uses the group structure, not just local coordinates.}
+
+\subsection{先延拓、再取括号、最后回到单位元}
+\DEF{李代数是一个向量空间，带双线性括号 \([\,,\,]\)，满足 \([X,Y]=-[Y,X]\) 和 Jacobi 恒等式
+\([X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0\)。
+对切向量场，括号定义为 \([A,B]f=A(Bf)-B(Af)\)。二阶导数相消，剩下一阶导子；Jacobi 恒等式来自算子交换子的展开。}{A Lie algebra is a vector space with a bilinear skew-symmetric bracket satisfying the Jacobi identity. On vector fields the bracket is the commutator of derivations. Second-order terms cancel, and the Jacobi identity follows by expanding the operator commutators.}
+\FORMULA{李群的李代数}{Lie algebra of a Lie group}
+\[
+ \lieg=T_eG,\qquad [X,Y]_{\lieg}=[X^L,Y^L](e).
+\]
+\PROOF{光滑同胚推出向量场时保括号；因为 \(L_g\) 保持 \(X^L,Y^L\)，也保持 \([X^L,Y^L]\)。因此括号仍是左不变场，由 \(e\) 处的取值唯一决定。由此从左不变向量场的李代数把括号转移到 \(T_eG\)。不能把两个固定点的切向量直接复合；括号要先指定怎样把它们延拓。}{Pushforward by diffeomorphisms preserves brackets. Left-invariant fields therefore form a Lie algebra, and evaluation at the identity transfers its bracket to \(T_eG\). Two isolated tangent vectors are not directly composed as operators on functions.}
+\EX{在 \(\GL(n,\RR)\) 或 \(\GL(n,\CC)\) 内，\(X^L(A)=AX\)。场的坐标公式给 \([X^L,Y^L](A)=D(Y^L)_A[AX]-D(X^L)_A[AY]=(AX)Y-(AY)X\)。在 \(A=I\) 取值：
+\[
+ [X,Y]=XY-YX.
+\]
+例如 \(X=E_{12},\,Y=E_{21}\)，括号是 \(E_{11}-E_{22}\)。它不是普通向量空间的加法，也不是将单位元处的群乘法当作代数的乘法。}{A left-invariant matrix field is \(X^L(A)=AX\). Differentiating these component functions gives the standard matrix commutator at the identity. In particular, the commutator of \(E_{12}\) and \(E_{21}\) is the diagonal matrix \(E_{11}-E_{22}\).}
+\ASK{为什么李代数不是只有一个没有额外结构的切空间？}{Why is the Lie algebra more than the tangent space as a vector space?}{左移动把切空间的向量延拓为左不变场；把它们的括号取回单位元，给这个向量空间增加了刻画非交换性的双线性运算。}{The Lie group supplies canonical left-invariant extensions. Their bracket, evaluated at the identity, adds a bilinear operation encoding infinitesimal noncommutativity.}
+
+\chapterbreak
+\section{李群与李代数的双向转换 | From groups to algebras and back}\label{f:e}
+\BOOK{同书第六章 §3，p.~290 起；一般的积分定理参见文末 Etingof 讲义}
+\subsection{从代数中的一个向量到群中的一个子群}
+\DEF{给定 \(X\in\lieg\)，以 \(e\) 为初值解左不变场的方程 \(\gamma'_X(t)=(L_{\gamma_X(t)})_{*e}X\)。其解是唯一具有初速度 \(X\) 的单参数子群（即从 \((\RR,+)\) 到 \(G\) 的光滑群同态）。写
+\(\exp_G X=\gamma_X(1)\)，于是 \(\exp_G(tX)=\gamma_X(t)\)。}{Solve the left-invariant differential equation starting at the identity. Its solution is the unique smooth homomorphism \(\RR\to G\) with initial velocity \(X\). The exponential map evaluates that solution at time one.}
+\PROOF{在共同定义区间内，\(t\mapsto\gamma_X(s+t)\) 与 \(t\mapsto\gamma_X(s)\gamma_X(t)\) 解同一方程，且在 \(t=0\) 初值相同，因为左移动保持该场。所以局部满足群法则。左移同一段局部解可以反复延拓到任意正负时间，不需要假设 \(G\) 紧致。反过来，对单参数子群的群法则求导就得到同一初值问题。}{Uniqueness yields the local addition law. Translating the same short solution repeatedly extends it to every real time. Conversely, differentiating a one-parameter subgroup's addition law gives the same initial value problem.}
+\FORMULA{矩阵指数与初速度}{Matrix exponential and initial velocity}
+\[
+ \exp(tX)=e^{tX}=\sum_{k=0}^{\infty}\frac{t^kX^k}{k!},\qquad
+ \left.\frac{\dd}{\dd t}e^{tX}\right|_{t=0}=X .
+\]
+\READ{The exponential of \(tX\) is the sum over nonnegative integers \(k\) of \(t^kX^k\) divided by \(k\) factorial. Its derivative at zero is \(X\).}
+\APS{在矩阵群上方程化为 \(A'(t)=A(t)X,\ A(0)=I\)，逐项求导验证指数级数是解。若 \(XY=YX\)，由二项式公式有 \(e^{X+Y}=e^Xe^Y\)；一般无此等式。因为 \((\dd\exp_G)_0=\id_{\lieg}\)，逆函数定理给出零附近到单位元附近的光滑同胚；这只说明存在局部对数，不等于全局一一或全局满射。}{The matrix exponential solves \(A'=AX,\ A(0)=I\). For commuting matrices exponentials add multiplicatively, but not in general. The derivative of the exponential at zero is the identity, so a local inverse exists near the identity; global injectivity and surjectivity do not follow.}
+
+\subsection{群同态求微分；代数同态何时可积分？}
+\THM{若 \(F:G\to H\) 是光滑群同态，则 \(F(e_G)=e_H\)，\((\dd F)_{e_G}:\lieg\to\lieh\) 保持李括号，而且
+\[
+ F\bigl(\exp_G(tX)\bigr)=\exp_H\bigl(t\,(\dd F)_{e_G}X\bigr).
+\]
+反过来，若 \(G\) 连通且单连通，任意李代数同态 \(\alpha:\lieg\to\lieh\) 都是唯一光滑群同态 \(G\to H\) 在单位元的微分。}{A smooth group homomorphism differentiates to a Lie algebra homomorphism and respects exponentials. Conversely, for a connected and simply connected source group, every Lie algebra homomorphism integrates to a unique smooth group homomorphism.}
+\PROOF{由 \(F\circ L_g=L_{F(g)}\circ F\)，两边求切映射得相应左不变场是 \(F\)-相关的；相关场的括号仍相关，故在 \(e_G\) 处得到保括号。复合 \(F\circ\gamma_X\) 是初速度 \((\dd F)_{e_G}X\) 的单参数子群，因此有指数公式。反向是李理论的积分定理，不能只凭 \(\exp_G\) 是局部同胚就推出存在全局同态。}{Equivariance under left translations makes the invariant fields \(F\)-related, and brackets preserve this relation. The exponential identity follows by uniqueness of the one-parameter subgroup with a given velocity. The converse is the integration theorem; a local inverse to the exponential alone does not prove it.}
+\APS{从抽象代数出发：每个有限维实李代数都可实现为一个连通单连通李群的李代数，该群在同构意义下唯一。若某个连通李群已知有这个代数，它由这个单连通群对一个离散中心子群取商得到。若不要求连通，\(T_eG\) 更看不出单位元连通分支以外的部分。}{Every finite-dimensional real Lie algebra integrates to a connected, simply connected Lie group, unique up to isomorphism. Any connected group with that Lie algebra is a quotient of the simply connected group by a discrete central subgroup. The Lie algebra does not record the other connected components of a disconnected group.}
+\EX{\((\RR,+)\) 和 \(S^1\) 的实李代数都是一维且括号为零，商映射是 \(t\mapsto e^{it}\)，核为 \(2\pi\mathbb Z\)。这说明同一李代数不能区分圆与直线。进一步，反方向若想找同态 \(S^1\to(\RR,+)\) 实现非零的一维代数同态，不可能：紧空间的连续像紧，而 \((\RR,+)\) 的唯一紧子群是 \(\{0\}\)。}{The real line and the circle have the same one-dimensional abelian Lie algebra, but the covering \(t\mapsto e^{it}\) has kernel \(2\pi\mathbb Z\). In the opposite direction no nonzero Lie algebra map can lift to a group homomorphism \(S^1\to\RR\), since the image would be a compact additive subgroup.}
+
+\PROOF{\textbf{怎样判断局部公式能否成为全局同态？} 对圆群，先在覆盖空间 \(\RR\) 上写一维代数同态 \(a\mapsto\lambda a\) 对应的公式 \(t\mapsto e^{i\lambda t}\)。想把它写成 \(F(e^{it})=e^{i\lambda t}\)，必须检查代表元：\(t\) 和 \(t+2\pi\) 给同一个输入，输出也必须相同。这恰好要求 \(e^{2\pi i\lambda}=1\)，即 \(\lambda\in\mathbb Z\)。若 \(\lambda=k\in\mathbb Z\)，得到 \(F(z)=z^k\)，是定义良好的群同态；若 \(\lambda=\tfrac12\)，虽然单位元附近可选单值角度写出公式，却不能延到整个圆。一般地，连通源群的代数同态先提升到源群的单连通覆盖上；要降回源群，提升得到的群同态必须把覆盖映射的核送到目标单位元。}{A Lie algebra map of the circle is multiplication by \(\lambda\in\RR\). On the universal cover it integrates to \(t\mapsto e^{i\lambda t}\). It descends to the circle exactly when replacing \(t\) by \(t+2\pi\) changes nothing, i.e. \(\lambda\in\mathbb Z\). For integral \(k\) it gives \(z\mapsto z^k\). In general the homomorphism on the simply connected cover descends if and only if it kills the kernel of the covering map.}
+\subsection{已经给出矩阵群时怎样求李代数？}
+\THM{设 \(G\) 是 \(\GL(n,\mathbb K)\) 的闭子群，其中 \(\mathbb K=\RR\) 或 \(\CC\)，将其视为实李群。闭子群定理给出嵌入李群结构。于是
+\[
+ \lieg=\{X\in\Mat_n(\mathbb K):e^{tX}\in G\ \text{对所有 }t\in\RR\}.
+\]
+向右：\(X\in T_IG\) 的单参数子群经包含映射成为环境矩阵指数。向左：\(e^{tX}\) 若一直在 \(G\)，该曲线在 \(I\) 的速度就是 \(X\in T_IG\)。}{A closed subgroup of a general linear group is an embedded Lie group. Its real Lie algebra consists exactly of the matrices whose exponentials \(e^{tX}\) stay in the subgroup for all real \(t\). The two directions follow from the one-parameter subgroup theorem and differentiation at zero.}
+\APS{因此常用两步：先对群的等式在 \(I\) 求导，推出 \(X\) 的必要线性条件；再证明满足这些条件的 \(X\) 使 \(e^{tX}\in G\)，给出充分性。给出李代数后，指数的有限乘积生成 \(G\) 的单位元连通分支：指数包含一个单位元邻域，而连通群由任意单位元邻域生成。这\emph{不是}说每个元素都是单个指数。}{First linearize the defining equations at the identity; then use exponentials to prove sufficiency. Finite products of exponentials generate the identity component because the exponential image contains an identity neighborhood. Individual exponentials need not cover the whole component.}
+\ASK{指数映射是不是总能写出整个连通李群的每一个元素？}{Is every element of a connected Lie group a single exponential?}{不一定。例：\(D=\operatorname{diag}(-2,-1/2)\in\SL(2,\RR)\)，从 \(I\) 可先旋转到 \(-I\)，再沿 \(\operatorname{diag}(-2^t,-2^{-t})\) 到 \(D\)。若 \(D=e^X\)，则 \(X\) 与 \(D\) 对易；\(D\) 的两个实特征值不同，迫使实矩阵 \(X\) 对角，从而 \(e^X\) 的对角元为正，矛盾。}{Not necessarily. The diagonal matrix \(\operatorname{diag}(-2,-1/2)\) lies in the identity component of \(\SL(2,\RR)\). Any real logarithm would commute with it and hence be real diagonal, whose exponential has positive diagonal entries.}
+
+\chapterbreak
+\section{典型实、复矩阵群 | Classical real and complex matrix groups}\label{f:x}
+\BOOK{同书第二章 §5 中有关一般线性群及其子群的例子，第六章 §1、§3；下表区分所用数域及实、复维数}
+\subsection{第一步：列出群条件和单位元处的线性条件}
+\APS{记 \(A^T\) 为转置，\(A^*=\overline A^{\,T}\) 为共轭转置，\(\mathbb K=\RR\) 或 \(\CC\)。下表各代数的括号都是 \(XY-YX\)。在复矩阵里取值，不等于该群是复李群；关键是群的流形与运算是否具有复结构。}{Write \(A^T\) for transpose and \(A^*=\overline A^T\) for conjugate transpose. All the matrix Lie algebras below use the commutator bracket. A group of complex matrices need not be a complex Lie group.}
+\begin{center}
+\small\renewcommand{\arraystretch}{1.26}
+\begin{tabularx}{\linewidth}{@{}p{3.25cm}p{3.5cm}X p{3.0cm}@{}}
 \toprule
-章 Chapter & 核心对象 Object & 关键结论 Key conclusion \\
+李群 / Group & 群条件 / Constraint & 李代数条件 / Lie algebra & 维数 / Dimension\\
 \midrule
-1 & 标架、向量函数 frame, vector function & 把曲线曲面写成可微映射，用活动标架求导 \\
-2 & 空间曲线 space curve & Frenet 公式；$\kappa,\tau$ 在刚体运动下完全决定曲线 \\
-3 & 曲面、第一基本形式 first fundamental form & $E,F,G$ 给出长度、角度、面积；可展曲面 \\
-4 & 第二基本形式 second fundamental form & $L,M,N$；主曲率、$K,H$；Dupin 标形 \\
-5 & 基本方程 fundamental equations & Gauss--Codazzi 方程；绝妙定理 $K=K(E,F,G)$ \\
-6 & 测地几何 geodesic geometry & 测地线、平行移动、Gauss--Bonnet 公式 \\
+\(\GL(n,\mathbb K)\) & \(\det A\ne0\) & 任意 \(X\in\Mat_n(\mathbb K)\) & \(\dim_{\mathbb K}=n^2\)\\
+\(\SL(n,\mathbb K)\) & \(\det A=1\) & \(\tr X=0\) & \(\dim_{\mathbb K}=n^2-1\)\\
+\(\OO(n,\mathbb K)\) & \(A^TA=I\) & \(X^T+X=0\) & \(\dim_{\mathbb K}=n(n-1)/2\)\\
+\(\SO(n,\mathbb K)\) & \(A^TA=I,\ \det A=1\) & \(X^T+X=0\) & \(\dim_{\mathbb K}=n(n-1)/2\)\\
+\(\UU(n)\) & \(A^*A=I\) & \(X^*+X=0\) & \(\dim_{\RR}=n^2\)\\
+\(\SU(n)\) & \(A^*A=I,\ \det A=1\) & \(X^*+X=0,\ \tr X=0\) & \(\dim_{\RR}=n^2-1\)\\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
+\APS{上表中写 \(\dim_{\mathbb K}\) 的各行：取 \(\mathbb K=\RR\) 就是实维；取 \(\mathbb K=\CC\) 就是复维，实维须乘 2。例如 \(\SL(2,\CC)\) 复维 3、实维 6；\(\SU(2)\) 实维 3。\(U(n),SU(n)\) 指通常的紧酉群，本讲义按实李群处理。}{In the rows marked \(\dim_{\mathbb K}\), the complex case gives complex dimensions; the underlying real dimensions are twice as large. For example \(\SL(2,\CC)\) has complex dimension three and real dimension six, whereas \(\SU(2)\) has real dimension three. The compact unitary groups are treated as real Lie groups here.}
 
-\section[预备知识]{预备知识：标架与向量函数 | Preliminaries: frames and vector functions}
-\subsection{三维欧氏空间中的标架 | Frames in Euclidean 3-space}
-\DEF{$\RR^3$ 中的一个（右手正交）标架由一个原点 $O$ 和三个右手正交单位向量 $\be_1,\be_2,\be_3$ 组成，即 $\be_i\cdot\be_j=\delta_{ij}$ 且 $\be_1\times\be_2=\be_3$。任何向量 $\ba$ 在这组基下唯一写成 $\ba=a_1\be_1+a_2\be_2+a_3\be_3$，坐标由 $a_i=\ba\cdot\be_i$ 给出；内积与外积分别为 $\ba\cdot\bb=\sum_i a_ib_i$ 与 $(\ba\times\bb)_i=\sum_{j,k}\epsilon_{ijk}a_jb_k$。标架的作用是把几何对象换成相对于一组方向的坐标，从而把几何问题化为数组运算。}{A (right-handed orthonormal) frame in $\RR^3$ consists of an origin $O$ and three right-handed orthonormal vectors $\be_1,\be_2,\be_3$, that is $\be_i\cdot\be_j=\delta_{ij}$ and $\be_1\times\be_2=\be_3$. Every vector $\ba$ is uniquely written as $\ba=a_1\be_1+a_2\be_2+a_3\be_3$ with coordinates $a_i=\ba\cdot\be_i$; the inner and cross products are $\ba\cdot\bb=\sum_i a_ib_i$ and $(\ba\times\bb)_i=\sum_{j,k}\epsilon_{ijk}a_jb_k$. The role of a frame is to replace a geometric object by its coordinates relative to chosen directions, turning geometry into array computations.}
-\DEF{若标架随参数 $t$ 变化，得到活动标架 $\{p(t);\be_1(t),\be_2(t),\be_3(t)\}$。每个导数 $\be_i'$ 都是标架向量的线性组合 $\be_i'=\sum_j\omega_{ij}\be_j$。}{If the frame varies with a parameter $t$, one obtains a moving frame $\{p(t);\be_1(t),\be_2(t),\be_3(t)\}$. Each derivative $\be_i'$ is a linear combination of the frame vectors, $\be_i'=\sum_j\omega_{ij}\be_j$.}
-\THM{设 $\{\be_i\}$ 是正交活动标架，则系数矩阵 $\Omega=(\omega_{ij})$ 反对称，即 $\omega_{ij}+\omega_{ji}=0$；等价地存在唯一向量 $\bomega$（角速度向量）使 $\be_i'=\bomega\times\be_i$。}{If $\{\be_i\}$ is an orthonormal moving frame, then the coefficient matrix $\Omega=(\omega_{ij})$ is skew-symmetric, $\omega_{ij}+\omega_{ji}=0$; equivalently there is a unique vector $\bomega$ (the angular velocity) such that $\be_i'=\bomega\times\be_i$.}
-\PROOF{对 $\be_i\cdot\be_j=\delta_{ij}$ 求导得 $0=(\be_i\cdot\be_j)'=\omega_{ij}+\omega_{ji}$。三阶反对称矩阵只有三个独立分量，可写成 $\Omega=\begin{pmatrix}0&-\omega_3&\omega_2\\ \omega_3&0&-\omega_1\\ -\omega_2&\omega_1&0\end{pmatrix}$；取 $\bomega=(\omega_1,\omega_2,\omega_3)$ 即得 $\be_i'=\bomega\times\be_i$。}{Differentiating $\be_i\cdot\be_j=\delta_{ij}$ gives $0=(\be_i\cdot\be_j)'=\omega_{ij}+\omega_{ji}$. A skew-symmetric $3\times3$ matrix has only three independent entries and can be written as displayed with $\bomega=(\omega_1,\omega_2,\omega_3)$, which yields $\be_i'=\bomega\times\be_i$.}
-\APS{这个"标架导数 = 反对称矩阵乘以标架"的格式是本课程反复出现的母题：Frenet 公式是它沿曲线的特例，曲面的自然标架运动公式是它沿曲面的二维版本，高维推广则是外微分意义下的结构方程 $\dd\be_i=\sum_j\omega_{ij}\be_j$。面试时可以用一句话概括活动标架法：不研究曲线或曲面本身，而研究附着在它上面的标架如何转动，曲率就是转动的速率。}{The pattern "derivative of a frame = a skew-symmetric matrix times the frame" is the recurring motif of the course: the Frenet formulas are its one-dimensional version along a curve, and the motion formulas of the natural frame are its two-dimensional version on a surface; the higher-dimensional generalization is the structure equations $\dd\be_i=\sum_j\omega_{ij}\be_j$ in exterior calculus. In one sentence, the moving-frame method studies not the curve or surface itself but how a frame attached to it rotates, and curvature is the rate of that rotation.}
+\subsection{第二步：逐条验证，不能只写必要条件}
+\PROOF{\textbf{一般线性群与特殊线性群。} \(\GL\) 是全体矩阵的开子集，所以 \(T_I\GL=\Mat_n(\mathbb K)\)。对 \(A(t)=I+tX+o(t)\)，行列式沿各列作一阶展开，得 \(\det A(t)=1+t\,\tr X+o(t)\)，故 \(\SL\) 的切向量必须无迹。反之，\(\det(e^{tX})=e^{t\tr X}\)（可在复数域把矩阵上三角化，再看对角元），所以无迹 \(X\) 的指数始终留在 \(\SL\)。迹是一个满射线性函数，故维数比全矩阵空间少一（在各自数域上计）。}{\(\GL\) is open in matrix space. The first variation of determinant at the identity is trace. Conversely, \(\det e^{tX}=e^{t\tr X}\) by triangularization, so trace zero is sufficient for the exponential to stay in \(\SL\). This removes one dimension over the specified field.}
+\PROOF{\textbf{正交群。} 对 \(A(t)^TA(t)=I\) 求导得 \(X^T+X=0\)。反过来 \(X^T=-X\) 时，\((e^{tX})^Te^{tX}=e^{-tX}e^{tX}=I\)。反对称矩阵对角为零，只有上三角部分可任意取值，维数为 \(n(n-1)/2\)。正交条件推出 \((\det A)^2=1\)，所以 \(\det A=1\) 这一部分是开闭子集，单位元附近与 \(\OO\) 相同，二者的李代数相同。这一结论对实、复两种正交群都成立。}{Differentiating \(A^TA=I\) gives skew-symmetry, and exponentiation proves sufficiency. The strictly upper triangular entries are free. The determinant takes only \(+1\) or \(-1\), so the determinant-one subset has the same identity neighborhood and Lie algebra.}
+\PROOF{\textbf{酉群。} 对 \(A(t)^*A(t)=I\) 沿\emph{实}参数求导，得 \(X^*+X=0\)。反向用 \((e^{tX})^*=e^{tX^*}=e^{-tX}\)。斜 Hermite 矩阵的 \(n\) 个对角元各为一个纯虚实自由度，上三角每个复数有两个实自由度，下三角由共轭负号决定，合计 \(n+2\binom n2=n^2\)。再要求 \(\det A=1\) 给 \(\tr X=0\)，并且可用指数证明充分性；这里的迹已是纯虚数，只再去掉一个\emph{实}自由度。}{Differentiate the Hermitian constraint along real time and use the conjugate transpose of the exponential to prove sufficiency. The skew-Hermitian matrices have \(n\) imaginary diagonal parameters and two real parameters per strictly upper triangular entry. The trace is purely imaginary, so the special unitary condition removes one real dimension.}
+\REM{为什么 \(\GL(n,\CC),\SL(n,\CC),\OO(n,\CC),\SO(n,\CC)\) 是复李群？\(\GL\) 是复矩阵空间中的开集；在可逆矩阵上行列式的微分非零；在 \(A^TA=I\) 的点，映射 \(A\mapsto A^TA\) 的微分 \(B\mapsto A^TB+B^TA\) 对复对称矩阵满射（给 \(S=S^T\)，可取 \(B=\tfrac12 AS\)）；所以相应约束集有复子流形结构。群运算来自环境全纯映射。对比之下，\(X^*=-X\) 的切空间通常不对乘 \(i\) 封闭，不能把 \(U(n)\) 与复正交群混为一谈。例如 \(iI\in\mathfrak u(n)\) 而 \(i(iI)=-I\notin\mathfrak u(n)\)。}{The complex general and special linear and orthogonal groups are complex manifolds: use the open condition or the holomorphic regular-level criterion and the displayed surjective derivative. The group operations restrict holomorphically. In contrast the tangent space of \(U(n)\) is not a complex subspace of the natural matrix representation.}
 
-\subsection{向量函数 | Vector functions}
-\DEF{向量函数 $\br(t)=(x(t),y(t),z(t))$ 是三个数量函数构成的三维向量。极限、连续、导数与积分都逐分量定义：$\br'(t)=(x'(t),y'(t),z'(t))$，$\int_a^b\br(t)\dd t=(\int_a^b x,\int_a^b y,\int_a^b z)$。若 $\br$ 有 $k$ 阶连续导数，记 $\br\in C^k$。}{A vector function $\br(t)=(x(t),y(t),z(t))$ is a three-dimensional vector of scalar functions. Limits, continuity, derivatives and integrals are defined componentwise: $\br'(t)=(x'(t),y'(t),z'(t))$ and $\int_a^b\br(t)\dd t=(\int_a^b x,\int_a^b y,\int_a^b z)$. If $\br$ has $k$ continuous derivatives we write $\br\in C^k$.}
-\APS{一元微积分的定理逐条成立：可导必连续，$\br(t)-\br(t_0)=\int_{t_0}^t\br'(u)\dd u$，以及求导法则
+\EX{\textbf{同一道题，怎样分别检验实群、复群和酉群？} 设 \(X=\operatorname{diag}(1,-1)\)、\(Y=iX\)。两者都无迹，所以 \(X,Y\in\mathfrak{sl}(2,\CC)\)。但 \(\mathfrak{sl}(2,\RR)\) 只收实矩阵，这里只有 \(X\) 属于它；\(\mathfrak{su}(2)\) 还要求 \(Z^*=-Z\)，所以这里只有 \(Y\) 属于它。从指数也能核对：\(e^{tX}=\operatorname{diag}(e^t,e^{-t})\) 的行列式为一，但 \(t\ne0\) 时不保持 Hermite 内积；\(e^{tY}=\operatorname{diag}(e^{it},e^{-it})\) 的对角元都是单位复数，故它在 \(\SU(2)\) 内。这就是为什么不能仅凭“元素是复矩阵”或“行列式为一”就认成同一种群。}{Both \(X=\operatorname{diag}(1,-1)\) and \(iX\) are in \(\mathfrak{sl}(2,\CC)\). Only \(X\) has real entries; only \(iX\) is skew-Hermitian. Their exponentials distinguish determinant-one real dilations from determinant-one unitary rotations. Thus the field of the entries and the form preserved by the matrices are separate tests.}
+\subsection{例：按同一个方法算 \texorpdfstring{\(\SO(2)\)}{SO(2)} 和 \texorpdfstring{\(\SU(2)\)}{SU(2)}}
+\EX{在 \(\SO(2)\) 中取 \(J=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}\)。反对称条件给 \(\mathfrak{so}(2)=\RR J\)。利用 \(J^2=-I\) 把指数级数分成偶项与奇项：
 \[
-(\br\cdot\bs)'=\br'\cdot\bs+\br\cdot\bs',\qquad
-(\br\times\bs)'=\br'\times\bs+\br\times\bs',\qquad
-(\br\circ\varphi)'=\varphi'\,\br'(\varphi),
+ e^{tJ}=\cos t\,I+\sin t\,J
+       =\begin{pmatrix}\cos t&-\sin t\\\sin t&\cos t\end{pmatrix}.
 \]
-其中 $\circ$ 表示与重参数化 $\varphi$ 复合。}{One-variable calculus carries over theorem by theorem: differentiability implies continuity, $\br(t)-\br(t_0)=\int_{t_0}^t\br'(u)\dd u$, and the product rules displayed, where $\circ$ denotes composition with a reparametrization $\varphi$.}
-\APS{局部研究曲线要用 Taylor 展开。若 $\br\in C^3$，则
+这给出所有二维定向旋转；角度相差 \(2\pi\) 得到同一旋转。}{The skew-symmetry equation gives \(\mathfrak{so}(2)=\RR J\). Since \(J^2=-I\), the even and odd powers give cosine and sine. The exponential parametrizes rotations, repeating with period \(2\pi\).}
+\par\Needspace{15\baselineskip}
+\EX{在 \(\SU(2)\) 中，斜 Hermite 与无迹两个条件一起给
 \[
-\br(t_0+h)=\br(t_0)+h\br'(t_0)+\frac{h^2}{2}\br''(t_0)+\frac{h^3}{6}\br'''(t_0)+o(h^3),
+ X=\begin{pmatrix}ia & z\\-\overline z & -ia\end{pmatrix},
+ \qquad a\in\RR,\ z\in\CC .
 \]
-每一阶导数都有几何含义：一阶给出切线方向，二阶给出弯曲方向和曲率，三阶给出挠率。带 Lagrange 余项的版本给出误差估计，在第 2 章证明曲线论基本定理和一点的标准展开时都会用到。}{Local study of curves uses Taylor expansion. If $\br\in C^3$, then the displayed expansion holds, and each derivative has geometric meaning: the first gives the tangent direction, the second the direction of bending and the curvature, the third the torsion. The version with Lagrange remainder gives error estimates, and both the fundamental theorem of curve theory and the standard expansion at a point use it.}
-\APS{向量函数的积分还给出弧长的来源：曲线从 $t_0$ 到 $t$ 的弧长是速率 $|\br'(u)|$ 的积分，即 $s(t)=\int_{t_0}^t|\br'(u)|\,\dd u$。因此 $\dd s/\dd t=|\br'(t)|>0$，$s$ 严格递增，可反解 $t=t(s)$，得到单位速度参数化。这一步把"任意参数"换成"几何参数"，是后面所有曲率公式简洁的原因。}{Integration of vector functions also gives the origin of arc length: the arc length from $t_0$ to $t$ is the integral of the speed, $s(t)=\int_{t_0}^t|\br'(u)|\,\dd u$. Hence $\dd s/\dd t=|\br'(t)|>0$ and $s$ is strictly increasing, so $t=t(s)$ can be inverted to give a unit-speed parametrization. This step replaces an arbitrary parameter by a geometric one and is the reason all later curvature formulas are simple.}
-\APS{为什么曲线曲面论需要标架与向量函数？因为几何量必须用可微对象表达才能做分析。切向量、法向量、曲率都是标架导数的分量；曲线论基本定理和曲面论基本定理本质上是同一类问题：给定这些分量（$\kappa,\tau$ 或 $E,F,G,L,M,N$），是否存在相应的几何对象，且唯一到刚体运动。这背后是线性 ODE 组和可积性（Frobenius）理论，而理论的对象正是向量函数。}{Why does curve and surface theory need frames and vector functions? Because geometric quantities must be expressed through differentiable objects before analysis can begin. Tangent vectors, normal vectors and curvatures are components of derivatives of frames; the fundamental theorem of curve theory and that of surface theory are essentially the same type of question: given these components ($\kappa,\tau$ or $E,F,G,L,M,N$), does a geometric object exist, and is it unique up to rigid motion? Behind this lie linear ODE systems and integrability (Frobenius) theory, whose objects are exactly vector functions.}
-\ASK{为什么用弧长参数而不是任意参数？}{Why use arc length rather than an arbitrary parameter?}{弧长参数使速度恒为 $1$，于是 $|\bT'|$ 直接就是曲率，Frenet 公式没有额外的 $|\bgamma'|$ 因子，曲率、挠率成为曲线在刚体运动下的不变量。任意参数化下公式要乘上 $|\bgamma'|$ 的幂次，计算和理论都变复杂；而且弧长是内蕴的几何量。}{The arc-length parameter has unit speed, so $|\bT'|$ is exactly the curvature and the Frenet formulas carry no extra factor $|\bgamma'|$; curvature and torsion become invariants under rigid motions. With an arbitrary parameter the formulas acquire powers of $|\bgamma'|$, complicating both computation and theory, and arc length itself is an intrinsic geometric quantity.}
-\ASK{活动标架法与固定坐标系有什么区别？}{What is the difference between the moving-frame method and a fixed coordinate system?}{固定坐标系的基向量不变，但曲线在空间中的位置和方向都随之变化；活动标架的基向量附着在几何对象上，导数的分量直接给出曲率、挠率等几何信息。代价是基向量本身在变，必须同时记录标架的转动，这正是反对称矩阵的作用。}{In a fixed coordinate system the basis vectors are constant while the position and orientation of the curve change; in a moving frame the basis is attached to the geometric object, so the components of derivatives directly give geometric information such as curvature and torsion. The price is that the basis itself changes and its rotation must be recorded, which is exactly the role of the skew-symmetric matrix.}
+这是三个实自由度。直接平方得 \(X^2=-r^2I,\ r=\sqrt{a^2+|z|^2}\)，因此 \(r>0\) 时 \(e^{tX}=\cos(rt)I+\frac{\sin(rt)}{r}X\)，而 \(r=0\) 时 \(X=0\) 指数为 \(I\)。和 \(\SO(2)\) 的计算方法相同，但 \(\mathfrak{su}(2)\) 一般不交换：若 \(X=\operatorname{diag}(i,-i)\)、\(Y=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}\)，则 \([X,Y]=\begin{psmallmatrix}0&2i\\2i&0\end{psmallmatrix}\ne0\)。}{Skew-Hermitian and trace-zero constraints leave three real parameters. Squaring gives \(X^2=-r^2I\), so the exponential again splits into cosine and sine terms. Unlike \(\mathfrak{so}(2)\), this Lie algebra is nonabelian, as the displayed commutator shows.}
+\ASK{为什么 \(\OO(n,\RR)\) 和 \(\SO(n,\RR)\) 有一样的李代数，却不一定是同一个群？}{Why do \(\OO(n,\RR)\) and \(\SO(n,\RR)\) have the same Lie algebra but differ as groups?}{单位元附近正交矩阵的行列式恒为 \(+1\)，故在单位元的切空间及括号相同。但 \(\OO(n,\RR)\) 还包含行列式为 \(-1\) 的反射，\(\SO(n,\RR)\) 不包含。对于 \(n\ge1\)，这是单位元附近的导数看不到的区别。}{Near the identity every orthogonal matrix has determinant \(+1\), giving the same tangent space and bracket. Reflections, which have determinant \(-1\), lie outside the special orthogonal group.}
 
-\section[曲线论]{曲线论：Frenet 标架与基本定理 | Curve theory: Frenet frames and the fundamental theorem}
-\subsection{正则参数曲线与弧长 | Regular curves and arc length}
-\DEF{空间曲线是区间 $I\subset\RR$ 到 $\RR^3$ 的可微映射 $\bgamma:I\to\RR^3$。若 $\bgamma\in C^k$（$k\ge1$）且 $\bgamma'(t)\ne0$ 对一切 $t\in I$ 成立，则称 $\bgamma$ 是正则参数曲线；$\bgamma'(t)$ 给出切方向，$|\bgamma'(t)|$ 是速率。非正则点（如尖点）处切方向可能不存在或突变，曲线论的基本公式在那里失效，所以正则性是整套理论的前提。}{A space curve is a differentiable map $\bgamma:I\to\RR^3$ from an interval $I\subset\RR$. If $\bgamma\in C^k$ with $k\ge1$ and $\bgamma'(t)\ne0$ for all $t\in I$, then $\bgamma$ is a regular parametrized curve; $\bgamma'(t)$ gives the tangent direction and $|\bgamma'(t)|$ the speed. At nonregular points, such as cusps, the tangent direction may fail to exist or may jump, and the basic formulas of curve theory break down, so regularity is a standing hypothesis.}
-\DEF{同一几何曲线可以有无数参数化：若 $t=t(\tau)$ 是 $C^1$ 且 $\dd t/\dd\tau\ne0$，则 $\tilde\bgamma(\tau)=\bgamma(t(\tau))$ 与 $\bgamma$ 表示同一曲线。弧长是最自然的参数：从固定点 $t_0$ 量起，
-\[
-s(t)=\int_{t_0}^t|\bgamma'(u)|\,\dd u,\qquad \frac{\dd s}{\dd t}=|\bgamma'(t)|>0 .
-\]
-}{The same geometric curve admits infinitely many parametrizations: if $t=t(\tau)$ is $C^1$ with $\dd t/\dd\tau\ne0$, then $\tilde\bgamma(\tau)=\bgamma(t(\tau))$ describes the same curve. Arc length is the most natural parameter: measured from a fixed point $t_0$, the displayed integral defines $s(t)$, and $\dd s/\dd t=|\bgamma'(t)|>0$.}
-\THM{任何正则曲线都存在（局部）弧长参数化 $\bgamma(s)$，满足 $|\bgamma'(s)|\equiv1$（单位速度）。}{Every regular curve admits a (local) arc-length parametrization $\bgamma(s)$ satisfying $|\bgamma'(s)|\equiv1$ (unit speed).}
-\PROOF{因 $\dd s/\dd t=|\bgamma'|>0$，由反函数定理 $t=t(s)$ 局部存在且光滑；复合 $\bgamma(t(s))$ 满足 $|\bgamma'|=|\dd\bgamma/\dd t|\cdot|\dd t/\dd s|=1$。}{Since $\dd s/\dd t=|\bgamma'|>0$, the inverse $t=t(s)$ exists locally and is smooth by the inverse function theorem; the composite $\bgamma(t(s))$ satisfies $|\bgamma'|=|\dd\bgamma/\dd t|\cdot|\dd t/\dd s|=1$.}
-\APS{讲义后面默认曲线已用弧长参数，除非特别说明。例如圆的单位速度参数化是 $\bgamma(s)=r(\cos(s/r),\sin(s/r))$，而用角度 $t$ 参数化时速率恒为 $r$。}{In the rest of these notes a curve is assumed to be arc-length parametrized unless stated otherwise. For example the unit-speed parametrization of a circle is $\bgamma(s)=r(\cos(s/r),\sin(s/r))$, while parametrizing by the angle $t$ has constant speed $r$.}
-
-\subsection{曲率、挠率与 Frenet 公式 | Curvature, torsion and the Frenet formulas}
-\DEF{设 $\bgamma(s)$ 是单位速度曲线。切向量 $\bT(s)=\bgamma'(s)$ 是单位向量，故 $\bT'(s)\perp\bT$。定义曲率 $\kappa(s)=|\bT'(s)|\ge0$。当 $\kappa>0$ 时定义主法向量 $\bN=\bT'/\kappa$，再令副法向量 $\bB=\bT\times\bN$；$\{\bT,\bN,\bB\}$ 是右手正交标架，称为 Frenet 标架。}{Let $\bgamma(s)$ be a unit-speed curve. The tangent $\bT(s)=\bgamma'(s)$ is a unit vector, so $\bT'(s)\perp\bT$. Define the curvature $\kappa(s)=|\bT'(s)|\ge0$. When $\kappa>0$, define the principal normal $\bN=\bT'/\kappa$ and then the binormal $\bB=\bT\times\bN$; the right-handed orthonormal frame $\{\bT,\bN,\bB\}$ is called the Frenet frame.}
-\DEF{挠率定义为 $\tau=-\bB'\cdot\bN$（等价地 $\tau=\bT'\cdot\bB'/\kappa$；符号约定因书而异，本文采用前者）。}{The torsion is defined by $\tau=-\bB'\cdot\bN$ (equivalently $\tau=\bT'\cdot\bB'/\kappa$; the sign convention varies, and we adopt this one).}
-\THM{曲率度量偏离直线的程度：直线 $\kappa\equiv0$，圆 $\kappa=1/r$ 为常数。挠率度量偏离平面的程度：$\tau\equiv0$ 当且仅当 $\bB$ 为常向量，即曲线落在与 $\bB$ 垂直的平面内。}{Curvature measures deviation from a straight line: a line has $\kappa\equiv0$, and a circle has constant $\kappa=1/r$. Torsion measures deviation from a plane: $\tau\equiv0$ exactly when $\bB$ is constant, that is when the curve lies in a plane perpendicular to $\bB$.}
-\PROOF{$\bB'=-\tau\bN$ 恒成立（见下文），故 $\tau\equiv0\iff\bB'\equiv0\iff\bB$ 为常向量；此时 $(\bgamma\cdot\bB)'=\bT\cdot\bB=0$，曲线落在平面 $\bgamma\cdot\bB=\text{const}$ 内。}{$\bB'=-\tau\bN$ holds identically (see below), so $\tau\equiv0\iff\bB'\equiv0\iff\bB$ is constant; then $(\bgamma\cdot\bB)'=\bT\cdot\bB=0$ and the curve lies in the plane $\bgamma\cdot\bB=\text{const}$.}
-\FORMULA{Frenet 公式}{the Frenet formulas}
-\[
-\bT'=\kappa\bN,\qquad \bN'=-\kappa\bT+\tau\bB,\qquad \bB'=-\tau\bN .
-\]
-\READ{``T prime equals kappa N; N prime equals minus kappa T plus tau B; B prime equals minus tau N.''}
-\PROOF{$\bT'=\kappa\bN$ 是 $\bN$ 的定义。设 $\bN'=a\bT+b\bN+c\bB$；由 $\bN$ 是单位向量得 $b=0$，对 $\bN\cdot\bT=0$ 求导得 $a=-\kappa$，由定义 $\tau=-\bB'\cdot\bN$ 及 $\bB'=\bT'\times\bN+\bT\times\bN'$ 得 $c=\tau$。同理 $\bB'=-\tau\bN$。}{$\bT'=\kappa\bN$ is the definition of $\bN$. Write $\bN'=a\bT+b\bN+c\bB$; $b=0$ since $\bN$ is a unit vector, $a=-\kappa$ by differentiating $\bN\cdot\bT=0$, and $c=\tau$ from the definition of $\tau$ together with $\bB'=\bT'\times\bN+\bT\times\bN'$. Likewise $\bB'=-\tau\bN$.}
-\APS{Frenet 公式说明 Frenet 标架的导数矩阵是反对称的：
-\[
-\begin{pmatrix}\bT\\ \bN\\ \bB\end{pmatrix}'
-=\begin{pmatrix}0&\kappa&0\\ -\kappa&0&\tau\\ 0&-\tau&0\end{pmatrix}
-\begin{pmatrix}\bT\\ \bN\\ \bB\end{pmatrix}.
-\]
-这正是第 1 章"标架导数是反对称矩阵乘以标架"的具体化：曲率和挠率就是标架转动的两个独立角速度分量。}{The Frenet formulas say that the derivative matrix of the Frenet frame is skew-symmetric, as displayed. This is exactly the concrete form of the Chapter 1 principle that the derivative of a frame is a skew-symmetric matrix times the frame: curvature and torsion are the two independent angular velocities of the frame's rotation.}
-\APS{当曲线用任意参数 $t$ 给出时，曲率和挠率可直接计算，不必先求弧长参数：
-\[
-\kappa=\frac{|\bgamma'\times\bgamma''|}{|\bgamma'|^3},\qquad
-\tau=\frac{\det(\bgamma',\bgamma'',\bgamma''')}{|\bgamma'\times\bgamma''|^2}.
-\]
-第一式来自 $\bT'=\frac{\bgamma''|\bgamma'|^2-\bgamma'(\bgamma'\cdot\bgamma'')}{|\bgamma'|^4}$ 与 $\bT'=\kappa\bN$；第二式由 $\bB=\frac{\bgamma'\times\bgamma''}{|\bgamma'\times\bgamma''|}$ 求导后与 $\bN$ 作内积得到。}{When the curve is given with an arbitrary parameter $t$, curvature and torsion can be computed directly without first finding arc length, by the displayed formulas. The first follows from the stated expression for $\bT'$ together with $\bT'=\kappa\bN$; the second comes from differentiating $\bB=\frac{\bgamma'\times\bgamma''}{|\bgamma'\times\bgamma''|}$ and taking the inner product with $\bN$.}
-\EX{螺旋线 $\bgamma(t)=(a\cos t,a\sin t,bt)$（$a>0$）是本讲义唯一的曲线算例。速度 $|\bgamma'|=\sqrt{a^2+b^2}=:c$，$s=ct$，$\bT=\frac1c(-a\sin t,a\cos t,b)$。由 $\bgamma''=(-a\cos t,-a\sin t,0)$ 得
-\[
-\kappa=|\bT'|=\frac{a}{c^2}=\frac{a}{a^2+b^2},\qquad \bN=-(\cos t,\sin t,0),
-\]
-再由 $\bB=\bT\times\bN=\frac1c(b\sin t,-b\cos t,a)$ 及 $\bB'=-(b/c)\bN$ 得
-\[
-\tau=-\bB'\cdot\bN=\frac{b}{c^2}=\frac{b}{a^2+b^2} .
-\]
-故螺旋线的 $\kappa,\tau$ 均为常数；$b=0$ 时 $\tau=0$、$\kappa=1/a$，退化为平面圆；$a=b=1$ 时 $\kappa=\tau=1/2$。}{The helix $\bgamma(t)=(a\cos t,a\sin t,bt)$ with $a>0$ is the only curve computation in these notes. Its speed is $|\bgamma'|=\sqrt{a^2+b^2}=:c$, so $s=ct$ and $\bT=\frac1c(-a\sin t,a\cos t,b)$. From $\bgamma''=(-a\cos t,-a\sin t,0)$ one gets $\kappa=|\bT'|=a/c^2=a/(a^2+b^2)$ and $\bN=-(\cos t,\sin t,0)$; then $\bB=\bT\times\bN=\frac1c(b\sin t,-b\cos t,a)$ and $\bB'=-(b/c)\bN$ give $\tau=-\bB'\cdot\bN=b/c^2=b/(a^2+b^2)$. Thus the helix has constant $\kappa$ and $\tau$; for $b=0$ one has $\tau=0$ and $\kappa=1/a$, degenerating to a plane circle; for $a=b=1$, $\kappa=\tau=1/2$.}
-
-\subsection{曲线论基本定理 | The fundamental theorem of curve theory}
-\THM{设 $\kappa,\tau:I\to\RR$ 是给定函数。\textbf{唯一性：}若两条单位速度曲线 $\bgamma_1,\bgamma_2$ 定义在同一区间 $I$ 上，曲率恒为正，且对应点的 $\kappa,\tau$ 相同，则存在刚体运动 $g(\bx)=A\bx+\bb$（$A$ 为三阶正交矩阵、$\det A=1$）使 $\bgamma_2(s)=g(\bgamma_1(s))$ 对一切 $s\in I$ 成立。\textbf{存在性：}若 $\kappa>0$ 连续、$\tau$ 连续，则存在单位速度曲线以它们为曲率和挠率，且该曲线在刚体运动下唯一。}{Let $\kappa,\tau:I\to\RR$ be given functions. \textbf{Uniqueness:} if two unit-speed curves $\bgamma_1,\bgamma_2$ are defined on the same interval $I$, have positive curvature, and have the same $\kappa,\tau$ at corresponding points, then there is a rigid motion $g(\bx)=A\bx+\bb$ with $A$ orthogonal and $\det A=1$ such that $\bgamma_2(s)=g(\bgamma_1(s))$ for all $s\in I$. \textbf{Existence:} if $\kappa>0$ is continuous and $\tau$ is continuous, then there is a unit-speed curve having them as curvature and torsion, and such a curve is unique up to rigid motion.}
-\PROOF{（唯一性）把两条曲线的标架写成矩阵 $F_i=(\bT_i,\bN_i,\bB_i)$，Frenet 公式给出 $F_i'=F_i\Omega$，其中 $\Omega$ 是同一个反对称矩阵。令 $A(s)=F_2(s)F_1(s)^T$，则 $A'=F_2'F_1^T+F_2(F_1')^T=F_2(\Omega+\Omega^T)F_1^T=0$（因 $\Omega$ 反对称），故 $A$ 为常特殊正交矩阵，因为两 Frenet 标架都取正定向。再对 $\bgamma_2-A\bgamma_1$ 求导并用标架比较，得其为常向量 $\bb$，于是 $\bgamma_2=A\bgamma_1+\bb$。}{(Uniqueness) Write each frame as a matrix $F_i=(\bT_i,\bN_i,\bB_i)$; the Frenet formulas give $F_i'=F_i\Omega$ with the same skew-symmetric matrix $\Omega$. Setting $A(s)=F_2(s)F_1(s)^T$ gives $A'=F_2'F_1^T+F_2(F_1')^T=F_2(\Omega+\Omega^T)F_1^T=0$ since $\Omega$ is skew-symmetric, so $A$ is a constant special orthogonal matrix, since both Frenet frames are positively oriented. Differentiating $\bgamma_2-A\bgamma_1$ and comparing frames shows it is a constant vector $\bb$, hence $\bgamma_2=A\bgamma_1+\bb$.}
-\PROOF{（存在性）以任意初始标架 $F(0)=I$ 解 Frenet 方程 $F'=F\Omega(s)$；这是系数连续的线性 ODE 组，由连续系数线性系统的整体存在唯一性，在系数定义的整个区间上有唯一解，且解保持正交（因 $\Omega$ 反对称）。再令 $\bgamma(s)=\int_0^s\bT(u)\dd u+\bgamma(0)$，则 $\bgamma'=\bT$ 是单位向量，且按构造 Frenet 公式成立，故 $\kappa,\tau$ 正是所求。}{(Existence) Solve the Frenet equations $F'=F\Omega(s)$ with initial frame $F(0)=I$; this is a linear ODE system with continuous coefficients, so the global existence theorem for continuous linear systems gives a unique solution throughout the coefficient interval, and the solution stays orthonormal because $\Omega$ is skew-symmetric. Then set $\bgamma(s)=\int_0^s\bT(u)\dd u+\bgamma(0)$; by construction $\bgamma'=\bT$ is a unit vector and the Frenet equations hold, so $\kappa,\tau$ are exactly the prescribed functions.}
-\APS{定理的意义是：曲线在刚体运动下的局部形状完全由两个函数 $\kappa(s),\tau(s)$ 决定，这是"平面曲线由曲率函数决定"在三维的推广。它也解释了为什么 Frenet 公式比任何具体坐标公式都重要：它是把几何对象还原出来的 ODE。}{The meaning of the theorem is that the local shape of a curve up to rigid motion is completely determined by the two functions $\kappa(s),\tau(s)$, the three-dimensional analogue of the fact that a plane curve is determined by its curvature function. It also explains why the Frenet formulas matter more than any explicit coordinate formula: they are the ODE that reconstructs the geometric object.}
-
-\subsection{一点的标准展开 | The standard expansion at a point}
-\APS{把 $\bgamma(s)$ 在 $s=0$ 处 Taylor 展开，并用 Frenet 公式把各阶导数换成 $\bT_0,\bN_0,\bB_0$，得到一点的标准展开
-\[
-\bgamma(s)=\bgamma(0)+\left(s-\frac{\kappa^2s^3}{6}\right)\bT_0
-+\left(\frac{\kappa s^2}{2}+\frac{\kappa's^3}{6}\right)\bN_0
-+\frac{\kappa\tau s^3}{6}\bB_0+o(s^3),
-\]
-其中 $\kappa,\tau,\kappa'$ 均在 $s=0$ 处取值。}{Expand $\bgamma(s)$ in Taylor series at $s=0$ and use the Frenet formulas to express the derivatives in $\bT_0,\bN_0,\bB_0$; this gives the displayed standard expansion, where $\kappa,\tau,\kappa'$ are evaluated at $s=0$.}
-\APS{这个展开有清晰的几何读法：沿 $\bT_0$ 的一阶项是切线；沿 $\bN_0$ 的二阶项 $\frac{\kappa s^2}{2}$ 说明曲线向主法向弯曲，弯曲强弱由 $\kappa$ 给出（密切圆半径 $1/\kappa$）；沿 $\bB_0$ 的最低阶项是三次的 $\frac{\kappa\tau s^3}{6}$，说明曲线离开密切平面的速度由挠率控制。}{The expansion has a clear geometric reading: the first-order term along $\bT_0$ is the tangent; the second-order term $\frac{\kappa s^2}{2}$ along $\bN_0$ says the curve bends toward the principal normal with strength $\kappa$ (the radius of the osculating circle is $1/\kappa$); the lowest-order term along $\bB_0$ is the cubic $\frac{\kappa\tau s^3}{6}$, so the speed at which the curve leaves the osculating plane is controlled by the torsion.}
-
-\subsection{平面曲线 | Plane curves}
-\DEF{平面曲线是挠率为零的特例。设单位速度曲线 $\bgamma(s)=(x(s),y(s))$，则 $\bT=(x',y')=(\cos\theta,\sin\theta)$，其中 $\theta(s)$ 是切线与 $x$ 轴的夹角。定义相对曲率（带符号曲率）
-\[
-\kappa_r=\frac{\dd\theta}{\dd s}=\frac{x'y''-y'x''}{(x'^2+y'^2)^{3/2}} ,
-\]
-则 $\kappa=|\kappa_r|$，且 Frenet 公式变为 $\bT'=\kappa_r\bN$、$\bN'=-\kappa_r\bT$，其中 $\bN=(-\sin\theta,\cos\theta)$。$\kappa_r>0$ 表示向左弯，$\kappa_r<0$ 向右弯。}{A plane curve is the special case of zero torsion. For a unit-speed curve $\bgamma(s)=(x(s),y(s))$, one has $\bT=(x',y')=(\cos\theta,\sin\theta)$ with $\theta(s)$ the angle between the tangent and the $x$-axis. Define the relative (signed) curvature by the displayed formula; then $\kappa=|\kappa_r|$ and the Frenet formulas become $\bT'=\kappa_r\bN$, $\bN'=-\kappa_r\bT$ with $\bN=(-\sin\theta,\cos\theta)$. Positive $\kappa_r$ means the curve turns left, negative means right.}
-\THM{给定连续函数 $\kappa_r(s)$，存在平面曲线以它为相对曲率，且唯一到平面刚体运动（平移与旋转）。}{Given a continuous function $\kappa_r(s)$, there is a plane curve having it as relative curvature, unique up to planar rigid motions (translations and rotations).}
-\PROOF{令 $\theta(s)=\int\kappa_r(s)\dd s$，再令 $\bgamma(s)=(\int\cos\theta\dd s,\int\sin\theta\dd s)$；直接求导即得 $\theta'=\kappa_r$，故 $\kappa_r$ 正是相对曲率。与三维情形相比少了挠率，因此平面曲线形状只由一个函数决定。}{Set $\theta(s)=\int\kappa_r(s)\dd s$ and then $\bgamma(s)=(\int\cos\theta\dd s,\int\sin\theta\dd s)$; differentiating gives $\theta'=\kappa_r$, so $\kappa_r$ is the relative curvature. Compared with the space case there is no torsion, so the shape of a plane curve is determined by a single function.}
-\APS{曲率圆是与曲线在一点有二阶切触的圆，圆心为 $\bc(s)=\bgamma(s)+\bN(s)/\kappa_r(s)$，半径 $1/|\kappa_r|$；这些圆心的轨迹叫做渐屈线，它是曲线法线的包络。反过来，原曲线是渐屈线的一条渐伸线。若曲线是简单闭凸曲线，则相对曲率至少有四个极值点（四顶点定理）。}{The osculating circle is the circle having second-order contact with the curve at a point; its center is $\bc(s)=\bgamma(s)+\bN(s)/\kappa_r(s)$ and its radius is $1/|\kappa_r|$. The locus of these centers is the evolute, the envelope of the normals of the curve; conversely, the original curve is an involute of the evolute. If the curve is a simple closed convex curve, its relative curvature has at least four extremal points, which is the four-vertex theorem.}
-\ASK{曲率和挠率的几何意义是什么？}{What is the geometric meaning of curvature and torsion?}{曲率是切向量方向对弧长的转动率，$\kappa=|\bT'|$，衡量曲线偏离直线的程度，倒数 $1/\kappa$ 是曲率半径；挠率是副法向量（等价地密切平面）绕切线的转动率，$\tau=-\bB'\cdot\bN$，衡量曲线偏离平面的程度。$\kappa\equiv0$ 为直线，$\tau\equiv0$ 为平面曲线。}{Curvature is the rate at which the tangent direction turns with arc length, $\kappa=|\bT'|$; it measures deviation from a straight line, and $1/\kappa$ is the radius of curvature. Torsion is the rate at which the binormal, equivalently the osculating plane, rotates about the tangent, $\tau=-\bB'\cdot\bN$, and measures deviation from a plane. A line has $\kappa\equiv0$ and a plane curve has $\tau\equiv0$.}
-\ASK{曲线论基本定理为什么重要？}{Why is the fundamental theorem of curve theory important?}{它说 $\kappa,\tau$ 是曲线在刚体运动下的完全不变量：给定两个连续函数就有曲线，且曲线只由它们决定。这把"研究曲线形状"化为"研究两个函数"，也是标架方法、ODE 存在唯一性在几何中的直接应用；曲面论基本定理是同一思想在二维的推广。}{It says that $\kappa,\tau$ are complete invariants of a curve up to rigid motion: given two continuous functions a curve exists and is determined by them. This reduces the study of curve shapes to the study of two functions and is a direct application of the moving-frame method and ODE existence-uniqueness in geometry; the fundamental theorem of surface theory is the two-dimensional analogue.}
-
-\section[曲面的第一基本形式]{曲面的第一基本形式 | The first fundamental form of a surface}
-\subsection{正则参数曲面与切平面 | Regular parametrized surfaces and tangent planes}
-\DEF{曲面是平面区域 $D\subset\RR^2$ 到 $\RR^3$ 的双参数向量函数
-\[
-\br(u,v)=\bigl(x(u,v),y(u,v),z(u,v)\bigr).
-\]
-若 $\br\in C^k$（$k\ge1$）且偏导数向量 $\br_u,\br_v$ 线性无关，即 $\br_u\times\br_v\ne0$，则称 $\br$ 是正则参数曲面；$u,v$ 叫参数或坐标，固定 $u$ 或 $v$ 得到的曲线叫参数曲线（坐标曲线）。正则性保证每点有唯一切平面，曲面没有尖点或折痕。}{A surface is a two-parameter vector function $\br(u,v)=(x(u,v),y(u,v),z(u,v))$ on a plane domain $D\subset\RR^2$. If $\br\in C^k$ with $k\ge1$ and the partial derivatives $\br_u,\br_v$ are linearly independent, that is $\br_u\times\br_v\ne0$, then $\br$ is a regular parametrized surface; $u,v$ are parameters or coordinates, and fixing $u$ or $v$ gives the parameter curves (coordinate curves). Regularity guarantees a unique tangent plane at every point and rules out cusps or folds.}
-\DEF{在正则点 $p=\br(u,v)$ 处，切平面是 $\br_u,\br_v$ 张成的二维平面
-\[
-T_pS=\operatorname{span}\{\br_u,\br_v\}=\{\br_u a+\br_v b:\ a,b\in\RR\},
-\]
-单位法向量为 $\bn=\frac{\br_u\times\br_v}{|\br_u\times\br_v|}$。曲面上一条曲线 $\bgamma(t)=\br(u(t),v(t))$ 的切向量是 $\bgamma'=\br_u u'+\br_v v'\in T_pS$。}{At a regular point $p=\br(u,v)$ the tangent plane is the plane spanned by $\br_u,\br_v$, displayed, with unit normal $\bn=\frac{\br_u\times\br_v}{|\br_u\times\br_v|}$. The tangent vector of a curve $\bgamma(t)=\br(u(t),v(t))$ on the surface is $\bgamma'=\br_u u'+\br_v v'\in T_pS$.}
-\REM{若曲面由隐式方程 $F(x,y,z)=0$ 给出，则法向平行于 $\nabla F$，因为沿曲面 $F$ 恒为零、其方向导数为零。常见曲面（平面、图像曲面、球面、环面、旋转面）的具体参数式在需要时再给出，不逐一展开计算。}{If the surface is given implicitly by $F(x,y,z)=0$, the normal is parallel to $\nabla F$, since $F$ vanishes identically along the surface and so does its directional derivative. Explicit parametrizations of common surfaces (plane, graph, sphere, torus, surface of revolution) are given when needed, without separate computations.}
-
-\subsection{第一基本形式 | The first fundamental form}
-\DEF{把切向量的长度用参数增量表示，得到第一基本形式。设 $\dd\br=\br_u\dd u+\br_v\dd v$，则
-\[
-I=\dd\br\cdot\dd\br=E\,\dd u^2+2F\,\dd u\,\dd v+G\,\dd v^2,
-\qquad
-E=\br_u\cdot\br_u,\quad F=\br_u\cdot\br_v,\quad G=\br_v\cdot\br_v .
-\]
-}{Expressing the length of a tangent vector through parameter increments gives the first fundamental form. With $\dd\br=\br_u\dd u+\br_v\dd v$, one obtains $I=E\dd u^2+2F\dd u\dd v+G\dd v^2$, where $E=\br_u\cdot\br_u$, $F=\br_u\cdot\br_v$ and $G=\br_v\cdot\br_v$.}
-\THM{由 $\br_u,\br_v$ 线性无关得 $E>0$、$G>0$、$EG-F^2=|\br_u\times\br_v|^2>0$，所以 $I$ 是正定二次型，是曲面上的度量张量。}{Linear independence of $\br_u,\br_v$ gives $E>0$, $G>0$ and $EG-F^2=|\br_u\times\br_v|^2>0$, so $I$ is a positive definite quadratic form, the metric tensor of the surface.}
-\APS{第一基本形式给出三种基本测量。弧长：曲线 $u=u(t),v=v(t)$（$a\le t\le b$）的弧长是 $\int_a^b\sqrt{Eu'^2+2Fu'v'+Gv'^2}\,\dd t$。夹角：两个切向量 $\dd\br_1,\dd\br_2$ 的夹角余弦为 $\frac{I(\dd\br_1,\dd\br_2)}{|\dd\br_1||\dd\br_2|}$；两条坐标曲线的夹角 $\omega$ 满足 $\cos\omega=\frac{F}{\sqrt{EG}}$。面积：参数区域 $D$ 对应的曲面面积为
-\[
-A=\iint_D\sqrt{EG-F^2}\,\dd u\,\dd v .
-\]
-这三个公式是内蕴几何的出发点：它们只用 $E,F,G$，不涉及曲面在空间中的位置。}{The first fundamental form provides three basic measurements. Arc length: the length of a curve $u=u(t),v=v(t)$ is the displayed integral. Angle: the cosine of the angle between tangent vectors $\dd\br_1,\dd\br_2$ is $\frac{I(\dd\br_1,\dd\br_2)}{|\dd\br_1||\dd\br_2|}$; the angle $\omega$ between the coordinate curves satisfies $\cos\omega=\frac{F}{\sqrt{EG}}$. Area: the area corresponding to a parameter domain $D$ is the displayed double integral. These three formulas are the starting point of intrinsic geometry: they use only $E,F,G$ and not the position of the surface in space.}
-\APS{若 $F=0$，称参数曲线网是正交的，此时 $I=E\dd u^2+G\dd v^2$，面积元为 $\sqrt{EG}\,\dd u\dd v$。局部总存在等温坐标，使 $E=G=\lambda^2$、$F=0$，即 $I=\lambda^2(\dd u^2+\dd v^2)$；其存在性归结为解 Beltrami 方程（复分析或椭圆型 PDE），说明任意曲面局部都"保角于平面"。}{If $F=0$ the parameter net is called orthogonal, and then $I=E\dd u^2+G\dd v^2$ with area element $\sqrt{EG}\,\dd u\dd v$. Isothermal coordinates always exist locally, with $E=G=\lambda^2$ and $F=0$, that is $I=\lambda^2(\dd u^2+\dd v^2)$; their existence reduces to a Beltrami equation (complex analysis or elliptic PDE), and it says that every surface is locally conformal to a plane.}
-\EX{球面 $\br(u,v)=R(\sin u\cos v,\sin u\sin v,\cos u)$（$0<u<\pi$，$0<v<2\pi$）的第一基本形式。偏导数为
-\[
-\br_u=R(\cos u\cos v,\cos u\sin v,-\sin u),\qquad
-\br_v=R(-\sin u\sin v,\sin u\cos v,0),
-\]
-直接计算内积得 $E=R^2$、$F=0$、$G=R^2\sin^2u$，故
-\[
-I=R^2\,\dd u^2+R^2\sin^2u\,\dd v^2 .
-\]
-面积 $A=\int_0^{2\pi}\int_0^\pi R^2\sin u\,\dd u\,\dd v=4\pi R^2$。}{Sphere $\br(u,v)=R(\sin u\cos v,\sin u\sin v,\cos u)$ with $0<u<\pi$ and $0<v<2\pi$. The displayed partial derivatives give, by direct inner products, $E=R^2$, $F=0$ and $G=R^2\sin^2u$, hence $I=R^2\dd u^2+R^2\sin^2u\dd v^2$. The area is $A=\int_0^{2\pi}\int_0^\pi R^2\sin u\,\dd u\,\dd v=4\pi R^2$.}
-\REM{旋转面 $\br(u,v)=(f(u)\cos v,f(u)\sin v,g(u))$（$f>0$）的统一公式为
-\[
-E=f'^2+g'^2,\qquad F=0,\qquad G=f^2 .
-\]
-球面（$f=R\sin u$、$g=R\cos u$）、柱面（$f=R$、$g=u$，得 $I=\dd u^2+R^2\dd v^2$）、悬链面（$f=a\cosh(u/a)$、$g=u$）都是它的特例。}{For a surface of revolution $\br(u,v)=(f(u)\cos v,f(u)\sin v,g(u))$ with $f>0$, the general formula is $E=f'^2+g'^2$, $F=0$, $G=f^2$. The sphere ($f=R\sin u$, $g=R\cos u$), the cylinder ($f=R$, $g=u$, giving $I=\dd u^2+R^2\dd v^2$) and the catenoid ($f=a\cosh(u/a)$, $g=u$) are all special cases.}
-
-\subsection{保长对应与保角对应 | Isometries and conformal maps}
-\DEF{两个曲面之间的映射若保持第一基本形式，称为保长对应（局部等距）：在对应点处 $\dd\br\cdot\dd\br=\dd\tilde\br\cdot\dd\tilde\br$ 对一切切向量成立，则弧长、夹角、面积都被保持。}{A map between two surfaces that preserves the first fundamental form is called an isometry (local isometry): if $\dd\br\cdot\dd\br=\dd\tilde\br\cdot\dd\tilde\br$ at corresponding points for all tangent vectors, then arc length, angle and area are preserved.}
-\DEF{若映射把第一基本形式乘以一个正函数，$I'=\lambda^2 I$，称为保角对应。保角映射保持夹角，但长度和面积按 $\lambda$ 与 $\lambda^2$ 缩放。}{If a map multiplies the first fundamental form by a positive function, $I'=\lambda^2 I$, it is called conformal. A conformal map preserves angles, while lengths and areas scale by $\lambda$ and $\lambda^2$.}
-\APS{最典型的等距是平面与柱面：单位柱面 $\br(u,v)=(\cos u,\sin u,v)$ 与平面 $\tilde\br(u,v)=(u,v,0)$ 的 $I$ 都是 $\dd u^2+\dd v^2$，把柱面沿母线剪开摊平就是等距映射。球面与平面只能保角（球极投影、Mercator 投影），不能保长，因为第 5 章的绝妙定理证明 $K$ 是保长不变量，而球面 $K=1/R^2$、平面 $K=0$。}{The standard isometry is the plane and the cylinder: the unit cylinder $\br(u,v)=(\cos u,\sin u,v)$ and the plane $\tilde\br(u,v)=(u,v,0)$ both have $I=\dd u^2+\dd v^2$, and cutting the cylinder along a generator and flattening it is an isometry. The sphere and the plane are only conformal (stereographic projection, the Mercator projection), never isometric, because the Theorema Egregium in Chapter 5 shows that $K$ is an isometric invariant while the sphere has $K=1/R^2$ and the plane has $K=0$.}
-
-\subsection{可展曲面 | Developable surfaces}
-\DEF{直纹面是由一族直线（直母线）生成的曲面，参数形式为 $\br(u,v)=\ba(u)+v\,\bb(u)$，其中 $\ba(u)$ 是准线、$\bb(u)$ 是直母线的方向。可展曲面是沿每条直母线切平面都相同的直纹面，等价条件是 $\det(\ba',\bb,\bb')=0$。}{A ruled surface is generated by a one-parameter family of straight lines (generators) and has the form $\br(u,v)=\ba(u)+v\,\bb(u)$, where $\ba(u)$ is a directrix and $\bb(u)$ the direction of the generator. A developable surface is a ruled surface whose tangent plane is the same along each generator, equivalently $\det(\ba',\bb,\bb')=0$.}
-\THM{可展曲面的 Gauss 曲率恒为零，且可等距地展开成平面。三类基本可展曲面是柱面（$\bb$ 为常向量）、锥面（直母线过定点）和切线面（直母线是某条空间曲线的切线）。}{A developable surface has identically zero Gaussian curvature and can be developed isometrically onto a plane. The three basic types are cylinders ($\bb$ constant), cones (all generators pass through a fixed point) and tangent surfaces (the generators are tangents to a space curve).}
-\APS{这正是制图、钣金和服装裁剪中"把曲面展开成平面"的数学依据：柱面与平面等距，锥面去掉顶点后与平面等距，而球面不能展开（$K=1/R^2\ne0$）。第 4、5 章会从第二基本形式和绝妙定理两个角度重新解释这件事。}{This is the mathematical basis of unrolling a surface in cartography, sheet-metal work and garment cutting: cylinders are isometric to the plane, cones with the vertex removed are isometric to the plane, but the sphere cannot be developed since $K=1/R^2\ne0$. Chapters 4 and 5 explain this again from the viewpoints of the second fundamental form and the Theorema Egregium.}
-\ASK{为什么第一基本形式是内蕴的？}{Why is the first fundamental form intrinsic?}{$E,F,G$ 只由曲面上的切向量内积决定，不依赖曲面如何嵌入 $\RR^3$；它们决定曲面上的长度、角度、面积，也决定测地线、平行移动和 Gauss 曲率。两个曲面即使外蕴形状不同（如平面与柱面），只要第一基本形式相同，内蕴几何就完全相同。}{$E,F,G$ are determined solely by inner products of tangent vectors on the surface and do not depend on how the surface is embedded in $\RR^3$; they determine length, angle and area on the surface, and also geodesics, parallel transport and Gaussian curvature. Two surfaces with different extrinsic shapes, such as a plane and a cylinder, have exactly the same intrinsic geometry whenever their first fundamental forms agree.}
-\ASK{可展曲面为什么重要？}{Why are developable surfaces important?}{它们是把曲面局部等距展开成平面的对象，等价于 Gauss 曲率为零，也等价于沿直母线切平面不变。工程上对应可展开的板材、钣金件和地图；理论上它们是把内蕴几何与外蕴几何联系起来的最简单例子，并且是第 5 章绝妙定理的直接应用。}{They are the surfaces that can be developed isometrically onto a plane, equivalently they have zero Gaussian curvature and constant tangent plane along each generator. In engineering they correspond to unfoldable sheet metal and maps; theoretically they are the simplest link between intrinsic and extrinsic geometry and a direct application of the Theorema Egregium in Chapter 5.}
-
-\section[第二基本形式]{曲面的第二基本形式与曲率 | The second fundamental form and curvature}
-\subsection{第二基本形式 | The second fundamental form}
-\APS{第一基本形式只记录长度、角度和面积，无法区分"平"与"弯"：平面和球面在很小局部可以用相似坐标描述，弯曲程度却完全不同。描述弯曲需要看法向量如何变化，等价地看曲面上的曲线加速度的法向分量。设 $\bn$ 是单位法向量，定义
-\[
-L=\br_{uu}\cdot\bn,\qquad M=\br_{uv}\cdot\bn,\qquad N=\br_{vv}\cdot\bn,
-\]
-则第二基本形式为
-\[
-II=L\,\dd u^2+2M\,\dd u\,\dd v+N\,\dd v^2 .
-\]
-把法向量换成 $-\bn$，$II$ 变号，所以 $II$ 的符号依赖曲面的定向，但其零点、主曲率等几何信息不依赖。}{The first fundamental form records only length, angle and area on a surface and cannot distinguish flat from curved: a plane and a sphere look similar in a small neighbourhood with suitable coordinates, yet their bending is completely different. Describing bending requires looking at how the normal vector changes, equivalently at the normal component of the acceleration of curves on the surface. Let $\bn$ be the unit normal and define $L=\br_{uu}\cdot\bn$, $M=\br_{uv}\cdot\bn$, $N=\br_{vv}\cdot\bn$; then the second fundamental form is the displayed quadratic form. Replacing $\bn$ by $-\bn$ changes its sign, so the sign of $II$ depends on the orientation of the surface, while its zeros and the principal curvatures do not.}
-\APS{第二基本形式有直接的几何解释。设 $\bgamma(t)=\br(u(t),v(t))$ 是曲面上一条曲线，则
-\[
-\bgamma''=\br_{uu}u'^2+2\br_{uv}u'v'+\br_{vv}v'^2+\br_u u''+\br_v v'',
-\qquad
-\bgamma''\cdot\bn=II(\bgamma',\bgamma').
-\]
-所以 $II$ 度量曲线加速度中垂直于曲面的部分，与切向部分（由 $I$ 描述）一起把曲面上的曲线运动分解为"沿曲面"和"离开曲面"两个方向。}{The second fundamental form has a direct geometric interpretation. For a curve $\bgamma(t)=\br(u(t),v(t))$ on the surface, the displayed decomposition holds, so $\bgamma''\cdot\bn=II(\bgamma',\bgamma')$. Thus $II$ measures the part of the acceleration perpendicular to the surface; together with the tangential part, described by $I$, it splits the motion of a curve on the surface into an along-surface and an off-surface component.}
-
-\subsection{法曲率与 Weingarten 映射 | Normal curvature and the Weingarten map}
-\DEF{给定单位切向量 $\bv\in T_pS$，用过 $\bv$ 与法向量 $\bn$ 的平面截曲面得到法截线，其曲率称为沿 $\bv$ 的法曲率：
-\[
-\kappa_n(\bv)=\frac{II(\bv,\bv)}{I(\bv,\bv)} .
-\]
-法曲率只依赖切方向，不依赖具体曲线。}{Given a unit tangent vector $\bv\in T_pS$, intersect the surface with the plane through $\bv$ and the normal $\bn$; the resulting normal section has a curvature called the normal curvature in the direction $\bv$, given by the displayed quotient. The normal curvature depends only on the tangent direction, not on the particular curve.}
-\THM{（Meusnier）曲面上过同一点、具有同一单位切向量的所有曲线，其曲率 $\kappa$ 与法曲率满足 $\kappa_n=\kappa\cos\varphi$，其中 $\varphi$ 是曲线主法向量与曲面法向量的夹角。}{(Meusnier) For all curves on the surface through a point with the same unit tangent vector, the curvature $\kappa$ and the normal curvature satisfy $\kappa_n=\kappa\cos\varphi$, where $\varphi$ is the angle between the curve's principal normal and the surface normal.}
-\DEF{把法向量的变化写成切映射，得到 Weingarten 映射（形状算子）
-\[
-S:T_pS\to T_pS,\qquad S(\bv)=-\dd\bn(\bv)=-\left.\frac{\dd}{\dd t}\bn(\bgamma(t))\right|_{t=0},
-\]
-其中 $\bgamma(0)=p$、$\bgamma'(0)=\bv$。}{Writing the change of the normal as a tangent map gives the Weingarten map (shape operator) displayed, where $\bgamma(0)=p$ and $\bgamma'(0)=\bv$.}
-\THM{$S$ 是自伴线性变换：$\langle S(\bv),\bw\rangle=\langle\bv,S(\bw)\rangle$，这等价于第二基本形式的对称性。因此在单位正交基下 $S$ 可对角化，有两个实特征值 $\kappa_1,\kappa_2$（主曲率）和两个正交特征方向（主方向）。}{$S$ is a self-adjoint linear transformation, $\langle S(\bv),\bw\rangle=\langle\bv,S(\bw)\rangle$, which is equivalent to the symmetry of the second fundamental form. Hence in an orthonormal basis $S$ is diagonalizable, with two real eigenvalues $\kappa_1,\kappa_2$ (the principal curvatures) and two orthogonal eigendirections (the principal directions).}
-\APS{在基 $\{\br_u,\br_v\}$ 下，$S$ 的矩阵是 $I^{-1}II$：
-\[
-(h^i_j)=\begin{pmatrix}E&F\\F&G\end{pmatrix}^{-1}
-\begin{pmatrix}L&M\\M&N\end{pmatrix},
-\qquad
-II(\bv,\bw)=\langle S(\bv),\bw\rangle .
-\]
-于是 Gauss 曲率和平均曲率是 $S$ 的行列式与迹的一半：
-\[
-K=\det S=\frac{LN-M^2}{EG-F^2},\qquad
-H=\frac12\operatorname{tr}S=\frac{EN-2FM+GL}{2(EG-F^2)} .
-\]
-这两个公式是曲面论中计算量最大的公式，必须背熟并能从 $I^{-1}II$ 推出。}{In the basis $\{\br_u,\br_v\}$ the matrix of $S$ is $I^{-1}II$, displayed, and $II(\bv,\bw)=\langle S(\bv),\bw\rangle$. Hence the Gaussian and mean curvatures are the determinant and half the trace of $S$, as displayed. These two formulas are the most heavily used computations in surface theory; they must be memorized and derivable from $I^{-1}II$.}
-\DEF{若 $\kappa_1=\kappa_2$，称该点为脐点，此时所有方向的法曲率相同（球面上每一点都是脐点）；若 $\kappa_1\ne\kappa_2$，两个主方向给出法曲率的极大与极小方向。}{If $\kappa_1=\kappa_2$ the point is called umbilical, and all directions have the same normal curvature (every point of a sphere is umbilical); if $\kappa_1\ne\kappa_2$, the two principal directions give the directions of maximal and minimal normal curvature.}
-\THM{（Euler 公式）若 $\bv$ 与第一主方向的夹角为 $\theta$，则 $\kappa_n(\theta)=\kappa_1\cos^2\theta+\kappa_2\sin^2\theta$。（Rodrigues 公式）沿主方向有 $\dd\bn(\bv)=-\kappa\bv$，即法向量沿主方向的变化恰好是缩放。}{(Euler's formula) If $\bv$ makes angle $\theta$ with the first principal direction, then $\kappa_n(\theta)=\kappa_1\cos^2\theta+\kappa_2\sin^2\theta$. (Rodrigues' formula) Along a principal direction, $\dd\bn(\bv)=-\kappa\bv$, so the change of the normal is exactly a scaling.}
-
-\subsection{主方向和主曲率的计算 | Computing principal directions and curvatures}
-\APS{主曲率是特征方程 $\det(II-\kappa I)=0$ 的根：
-\[
-(EG-F^2)\kappa^2-(EN-2FM+GL)\kappa+(LN-M^2)=0 .
-\]
-由韦达定理，两根之和为 $2H$、之积为 $K$。主方向满足 $(L-\kappa E)\dd u+(M-\kappa F)\dd v=0$；消去 $\kappa$ 得到主方向方程
-\[
-(EM-FL)\,\dd u^2+(EN-GL)\,\dd u\,\dd v+(FN-GM)\,\dd v^2=0 .
-\]
-当 $F=0$（正交参数网）时该式化简为 $(EM-FL)\dd u^2+(EN-GL)\dd u\dd v-GM\dd v^2=0$，通常可分解为两个方向。若系数全为零，则该点为脐点，主方向不确定。}{The principal curvatures are the roots of the characteristic equation $\det(II-\kappa I)=0$, displayed. By Vieta's formulas their sum is $2H$ and their product is $K$. Principal directions satisfy $(L-\kappa E)\dd u+(M-\kappa F)\dd v=0$; eliminating $\kappa$ gives the displayed principal-direction equation. When $F=0$ (orthogonal parameter net) it reduces to $(EM-FL)\dd u^2+(EN-GL)\dd u\dd v-GM\dd v^2=0$, which usually factors into two directions; if all coefficients vanish the point is umbilical and the principal directions are undefined.}
-
-\subsection{Dupin 标形与一点的标准展开 | The Dupin indicatrix and the standard expansion}
-\APS{在一点 $p$ 取主方向为 $x,y$ 轴、法向量为 $z$ 轴，则曲面局部可写成 Monge 形式
-\[
-z=\frac12\left(\kappa_1x^2+\kappa_2y^2\right)+O(x^3,y^3),
-\]
-其中 $\kappa_1,\kappa_2$ 是 $p$ 处的主曲率。Dupin 标形是切平面内满足 $II(\bv,\bv)=\pm1$ 的点集，即
-\[
-\kappa_1x^2+\kappa_2y^2=\pm1 .
-\]
-}{At a point $p$ choose the principal directions as the $x,y$ axes and the normal as the $z$ axis; then the surface is locally the Monge form displayed, where $\kappa_1,\kappa_2$ are the principal curvatures at $p$. The Dupin indicatrix is the set of vectors in the tangent plane with $II(\bv,\bv)=\pm1$, that is $\kappa_1x^2+\kappa_2y^2=\pm1$.}
-\THM{按 $K=\kappa_1\kappa_2$ 的符号可把点分类：$K>0$ 时两主曲率同号，标形是椭圆，称椭圆点，曲面局部位于切平面同侧；$K<0$ 时异号，标形是双曲线，称双曲点，曲面局部穿过切平面；$K=0$ 时至少一个主曲率为零，标形退化为抛物线或一对平行线，称抛物点。$K$ 的符号因此决定曲面局部的凹凸类型。}{The sign of $K=\kappa_1\kappa_2$ classifies points: if $K>0$ the principal curvatures have the same sign, the indicatrix is an ellipse and the point is elliptic, with the surface locally on one side of its tangent plane; if $K<0$ they have opposite signs, the indicatrix is a hyperbola and the point is hyperbolic, with the surface locally crossing its tangent plane; if $K=0$ at least one principal curvature vanishes, the indicatrix degenerates to a parabola or a pair of parallel lines, and the point is parabolic. The sign of $K$ therefore determines the local convexity type of the surface.}
-
-\subsection{特殊曲面 | Special surfaces}
-\APS{旋转面 $\br(u,v)=(f(u)\cos v,f(u)\sin v,g(u))$ 的两族主方向就是经线（$u$ 曲线）和纬线（$v$ 曲线）。由 $E=f'^2+g'^2$、$F=0$、$G=f^2$ 及第二基本形式可得两个主曲率
-\[
-\kappa_1=\frac{f'g''-f''g'}{(f'^2+g'^2)^{3/2}},\qquad
-\kappa_2=\frac{g'}{f\sqrt{f'^2+g'^2}},
-\]
-从而 $K=\kappa_1\kappa_2$、$H=(\kappa_1+\kappa_2)/2$。}{For a surface of revolution $\br(u,v)=(f(u)\cos v,f(u)\sin v,g(u))$ the two families of principal directions are the meridians ($u$-curves) and the parallels ($v$-curves). From $E=f'^2+g'^2$, $F=0$, $G=f^2$ and the second fundamental form one obtains the displayed principal curvatures, hence $K=\kappa_1\kappa_2$ and $H=(\kappa_1+\kappa_2)/2$.}
-\THM{直纹面 $\br(u,v)=\ba(u)+v\,\bb(u)$ 的 Gauss 曲率满足
-\[
-K=-\frac{\det(\ba',\bb,\bb')^2}{EG-F^2}\le0 ,
-\]
-故直纹面（除可展曲面外）是负曲率曲面；$K\equiv0$ 当且仅当 $\det(\ba',\bb,\bb')=0$，即曲面可展。}{For a ruled surface $\br(u,v)=\ba(u)+v\,\bb(u)$ the Gaussian curvature satisfies the displayed expression, which is nonpositive. Hence a ruled surface other than a developable one is negatively curved; $K\equiv0$ exactly when $\det(\ba',\bb,\bb')=0$, that is when the surface is developable.}
-\DEF{极小曲面是满足 $H\equiv0$ 的曲面，即两个主曲率处处互为相反数。肥皂膜在表面张力作用下使面积局部极小，其 Euler--Lagrange 方程正是 $H=0$。}{A minimal surface is one with $H\equiv0$, that is, the two principal curvatures are opposite at every point. A soap film minimizes area locally under surface tension, and its Euler--Lagrange equation is exactly $H=0$.}
-\EX{球面 $\br(u,v)=R(\sin u\cos v,\sin u\sin v,\cos u)$（外法向 $\bn=\br/R$）的第二基本形式。已求得 $E=R^2$、$F=0$、$G=R^2\sin^2u$。二阶导数为
-\[
-\br_{uu}=-R\bn,\qquad
-\br_{vv}=-R\sin^2u\,\bn,\qquad
-\br_{uv}=R\cos u(-\sin v,\cos v,0),
-\]
-故 $L=-R$、$M=0$、$N=-R\sin^2u$，于是
-\[
-K=\frac{LN-M^2}{EG-F^2}=\frac{R^2\sin^2u}{R^4\sin^2u}=\frac{1}{R^2},\qquad
-H=\frac{EN-2FM+GL}{2(EG-F^2)}=-\frac1R .
-\]
-两个主曲率都是 $-1/R$，与"球面处处是脐点"一致；$K>0$ 说明球面全由椭圆点组成，弯曲程度随 $R$ 增大而减小。}{Sphere $\br(u,v)=R(\sin u\cos v,\sin u\sin v,\cos u)$ with outward normal $\bn=\br/R$. We already have $E=R^2$, $F=0$, $G=R^2\sin^2u$. The second derivatives are $\br_{uu}=-R\bn$, $\br_{vv}=-R\sin^2u\,\bn$ and $\br_{uv}=R\cos u(-\sin v,\cos v,0)$, so $L=-R$, $M=0$, $N=-R\sin^2u$; hence $K=(LN-M^2)/(EG-F^2)=1/R^2$ and $H=(EN-2FM+GL)/(2(EG-F^2))=-1/R$. Both principal curvatures equal $-1/R$, consistent with the fact that every point of a sphere is umbilical; $K>0$ says the sphere consists entirely of elliptic points, and the bending decreases as $R$ grows.}
-\REM{环面上 $K=\frac{\cos u}{r(R+r\cos u)}$ 在外赤道为正、内赤道为负、两圈 $\cos u=0$ 处为零，故同时出现椭圆、双曲与抛物点；悬链面 $K=-\frac{1}{a^2\cosh^4(u/a)}$、$H=0$，是极小曲面。这些结论只作定性注记，不再展开完整计算。}{On the torus, $K=\frac{\cos u}{r(R+r\cos u)}$ is positive on the outer equator, negative on the inner equator and zero on the two circles $\cos u=0$, so elliptic, hyperbolic and parabolic points occur at once; the catenoid has $K=-\frac{1}{a^2\cosh^4(u/a)}$ and $H=0$, so it is minimal. These are reported only qualitatively, without full computations.}
-\ASK{第二基本形式与第一基本形式的区别是什么？}{What is the difference between the first and second fundamental forms?}{第一基本形式是切向量的内积，只度量曲面上的长度、角度和面积，是内蕴的；第二基本形式是曲线加速度的法向分量，描述曲面如何弯曲，依赖曲面在空间中的嵌入方式，是外蕴的（差一个符号）。二者合起来 $(I,II)$ 才在刚体运动下决定曲面。}{The first fundamental form is the inner product of tangent vectors and measures only length, angle and area on the surface, so it is intrinsic; the second fundamental form is the normal component of the acceleration of curves and describes how the surface bends, depending on the embedding in space, so it is extrinsic up to sign. Only the pair $(I,II)$ determines the surface up to rigid motion.}
-\ASK{为什么球面上每一点都是脐点？}{Why is every point of a sphere umbilical?}{因为球面的单位法向量是位置向量除以半径，沿任意切方向法向量的变化率都相同：$\dd\bn(\bv)=-\bv/R$，所以 Weingarten 映射是数乘 $-1/R$，两个主曲率都是 $-1/R$，所有方向等价。这也是球面具有最大对称性的体现。}{Because the unit normal of a sphere is its position vector divided by the radius, the normal changes at the same rate in every tangent direction: $\dd\bn(\bv)=-\bv/R$. Hence the Weingarten map is the scalar $-1/R$, both principal curvatures are $-1/R$, and all directions are equivalent, which reflects the maximal symmetry of the sphere.}
-
-\section[曲面论基本定理]{曲面论基本定理与绝妙定理 | The fundamental theorem and the Theorema Egregium}
-\subsection{自然标架的运动公式 | Motion formulas of the natural frame}
-\APS{曲面上每点有一个自然标架 $\{\br_u,\br_v,\bn\}$。把它们对 $u,v$ 求导并仍用这组标架展开，就得到 Gauss 公式与 Weingarten 公式：
-\[
-\br_{uu}=\Gamma^1_{11}\br_u+\Gamma^2_{11}\br_v+L\bn,\quad
-\br_{uv}=\Gamma^1_{12}\br_u+\Gamma^2_{12}\br_v+M\bn,\quad
-\br_{vv}=\Gamma^1_{22}\br_u+\Gamma^2_{22}\br_v+N\bn,
-\]
-\[
-\bn_u=-h^1_1\br_u-h^2_1\br_v,\qquad
-\bn_v=-h^1_2\br_u-h^2_2\br_v,
-\]
-其中 $L,M,N$ 是第二基本形式系数，$h^i_j$ 是 Weingarten 映射的矩阵元素。}{Every point of a surface carries the natural frame $\{\br_u,\br_v,\bn\}$. Differentiating these vectors with respect to $u,v$ and expanding again in the natural frame gives the Gauss and Weingarten formulas displayed, where $L,M,N$ are the coefficients of the second fundamental form and $h^i_j$ are the matrix entries of the Weingarten map.}
-\THM{Christoffel 符号 $\Gamma^k_{ij}$ 完全由第一基本形式决定。由度量相容性 $\partial_k g_{ij}=\Gamma^l_{ki}g_{lj}+\Gamma^l_{kj}g_{li}$ 可解出
-\[
-\Gamma^k_{ij}=\frac12 g^{kl}\left(\partial_i g_{jl}+\partial_j g_{il}-\partial_l g_{ij}\right),
-\]
-其中 $(g_{ij})=\begin{pmatrix}E&F\\F&G\end{pmatrix}$、$(g^{ij})=(g_{ij})^{-1}$。特别地，在正交参数网 $F=0$ 下，
-\[
-\Gamma^1_{11}=\frac{E_u}{2E},\quad \Gamma^1_{12}=\frac{E_v}{2E},\quad \Gamma^1_{22}=-\frac{G_u}{2E},\quad
-\Gamma^2_{11}=-\frac{E_v}{2G},\quad \Gamma^2_{12}=\frac{G_u}{2G},\quad \Gamma^2_{22}=\frac{G_v}{2G}.
-\]
-}{The Christoffel symbols $\Gamma^k_{ij}$ are determined entirely by the first fundamental form. From metric compatibility $\partial_k g_{ij}=\Gamma^l_{ki}g_{lj}+\Gamma^l_{kj}g_{li}$ one solves the displayed formula, where $(g_{ij})=\begin{pmatrix}E&F\\F&G\end{pmatrix}$ and $(g^{ij})=(g_{ij})^{-1}$. In particular, for an orthogonal net $F=0$ they take the displayed values.}
-\APS{运动公式的价值在于把"曲面的几何"翻译成"系数矩阵的微分方程"。知道这些系数就能通过解 ODE 重建标架，再积分得到曲面；这条路线的可积性条件正是下一节的 Gauss--Codazzi 方程。}{The value of the motion formulas is that they translate the geometry of a surface into differential equations for a coefficient matrix. Knowing these coefficients one reconstructs the frame by solving ODEs and then integrates to obtain the surface; the integrability conditions of this programme are exactly the Gauss--Codazzi equations of the next subsection.}
-
-\subsection{曲面的唯一性定理 | The uniqueness theorem for surfaces}
-\THM{（Bonnet）设两张正则曲面定义在同一参数区域上，且在对应点处有相同的第一、第二基本形式系数 $E,F,G,L,M,N$，则它们只相差一个刚体运动。换句话说，六个函数 $(E,F,G,L,M,N)$ 在刚体运动下完全决定曲面。}{(Bonnet) If two regular surfaces are defined on the same parameter domain and have the same coefficients $E,F,G,L,M,N$ of the first and second fundamental forms at corresponding points, then they differ only by a rigid motion. In other words, the six functions $(E,F,G,L,M,N)$ determine the surface completely up to rigid motion.}
-\PROOF{与曲线论基本定理相同：在对应点把两个自然标架对齐，运动公式说明标架矩阵满足同一个一阶线性 ODE 组；两个解在初始时刻相同，由 Picard--Lindelöf 唯一性得标架处处相同，再积分比较位置向量，即得刚体运动。关键是运动公式的系数只依赖 $I,II$，因此两个曲面共享同一个 ODE。}{The proof follows the same idea as the fundamental theorem of curve theory: align the two natural frames at corresponding points; the motion formulas say that the frame matrices satisfy the same first-order linear ODE system. Two solutions agree initially, so Picard--Lindelöf uniqueness makes the frames agree everywhere; integrating and comparing position vectors then gives a rigid motion. The key point is that the coefficients in the motion formulas depend only on $I,II$, so the two surfaces share the same ODE.}
-
-\subsection{曲面论基本方程 | The fundamental equations: Gauss and Codazzi}
-\APS{运动公式的系数不能任意给定，因为混合偏导数必须交换次序：$(\br_u)_{uv}=(\br_u)_{vu}$、$(\bn)_{uv}=(\bn)_{vu}$ 等。把这些等式用运动公式展开，比较 $\br_u,\br_v,\bn$ 的系数，就得到曲面论基本方程：一个 Gauss 方程和两个 Codazzi 方程。}{The coefficients in the motion formulas cannot be prescribed arbitrarily, because mixed partial derivatives must commute: $(\br_u)_{uv}=(\br_u)_{vu}$, $(\bn)_{uv}=(\bn)_{vu}$, and so on. Expanding these identities with the motion formulas and comparing coefficients of $\br_u,\br_v,\bn$ gives the fundamental equations of surface theory: one Gauss equation and two Codazzi equations.}
-\FORMULA{Gauss 方程与 Codazzi 方程}{the Gauss and Codazzi equations}
-\[
-K=\frac{LN-M^2}{EG-F^2},
-\]
-\[
-L_v-M_u=\Gamma^1_{12}L+\left(\Gamma^2_{12}-\Gamma^1_{11}\right)M-\Gamma^2_{11}N,
-\]
-\[
-N_u-M_v=-\Gamma^1_{22}L+\left(\Gamma^1_{12}-\Gamma^2_{22}\right)M+\Gamma^2_{12}N .
-\]
-\APS{下标约定：$L_v=\partial L/\partial v$、$M_u=\partial M/\partial u$。Gauss 方程把 $K$ 与第二基本形式联系起来；Codazzi 方程描述第二基本形式如何随参数变化。它们正是六个函数 $E,F,G,L,M,N$ 必须满足的全部相容性条件。}{The subscript convention is $L_v=\partial L/\partial v$ and $M_u=\partial M/\partial u$. The Gauss equation links $K$ to the second fundamental form, and the Codazzi equations describe how the second fundamental form varies with the parameters. They are exactly the complete compatibility conditions that the six functions $E,F,G,L,M,N$ must satisfy.}
-\APS{基本方程是唯一性与存在性定理的分界线：满足 Gauss--Codazzi 方程的六个函数一定来自某张曲面（存在性），而任何曲面的六个系数一定满足这些方程（必要性）；因此这组方程恰好刻画了什么样的 $I,II$ 能成为曲面。}{The fundamental equations are the dividing line between the uniqueness and existence theorems: six functions satisfying the Gauss--Codazzi equations always come from some surface (existence), and the six coefficients of any surface always satisfy these equations (necessity); the equations therefore characterize exactly which pairs $I,II$ can arise from a surface.}
-
-\subsection{曲面的存在性定理 | The existence theorem for surfaces}
-\THM{给定定义在单连通参数区域上的六个 $C^2$ 函数 $E,F,G$ 与 $L,M,N$，若 $E>0$、$G>0$、$EG-F^2>0$（正定），且它们满足 Gauss--Codazzi 方程，则存在正则曲面以它们为第一、第二基本形式，并且这样的曲面在刚体运动下唯一。}{Given six $C^2$ functions $E,F,G$ and $L,M,N$ on a simply connected parameter domain, if $E>0$, $G>0$, $EG-F^2>0$ (positive definite) and they satisfy the Gauss--Codazzi equations, then there is a regular surface having them as first and second fundamental forms, and such a surface is unique up to rigid motion.}
-\PROOF{把运动公式看作关于标架矩阵 $\{\br_u,\br_v,\bn\}$ 的一阶线性 ODE 组，任取一组正交右手初始标架解之；Gauss--Codazzi 方程保证解出的标架自动保持正交，且 $\br_{uv}=\br_{vu}$ 保证存在向量函数 $\br(u,v)$ 使 $\br_u,\br_v$ 为解中的前两个向量；最后 $\br$ 的法向量就是解中的第三个向量。这一步用到 Frobenius 可积性定理，是"用 ODE 构造几何对象"的典范。}{Regard the motion formulas as a first-order linear ODE system for the frame matrix $\{\br_u,\br_v,\bn\}$ and solve it with any orthonormal right-handed initial frame; the Gauss--Codazzi equations guarantee that the solution frame stays orthonormal, and the symmetry $\br_{uv}=\br_{vu}$ guarantees the existence of a vector function $\br(u,v)$ whose partial derivatives are the first two vectors of the solution; finally the normal of $\br$ is the third vector. This step uses the Frobenius integrability theorem and is a model of constructing a geometric object by ODEs.}
-
-\subsection{Gauss 绝妙定理 | Gauss's Theorema Egregium}
-\THM{（Gauss 绝妙定理）Gauss 曲率 $K$ 只由第一基本形式 $E,F,G$ 决定，与第二基本形式无关；等价地，$K$ 是内蕴量，若两个曲面保长对应，则对应点的 $K$ 相等。}{(Gauss's Theorema Egregium) The Gaussian curvature $K$ is determined by the first fundamental form $E,F,G$ alone, independently of the second fundamental form; equivalently $K$ is intrinsic, and if two surfaces are isometric then their Gaussian curvatures agree at corresponding points.}
-\PROOF{把 Gauss 方程 $K=(LN-M^2)/(EG-F^2)$ 的右端用第一基本形式表示。对正交参数网，
-\[
-K=-\frac{1}{2\sqrt{EG}}\left[\frac{\partial}{\partial v}\!\left(\frac{E_v}{\sqrt{EG}}\right)
-+\frac{\partial}{\partial u}\!\left(\frac{G_u}{\sqrt{EG}}\right)\right].
-\]
-该式只含 $E,G$ 及其一、二阶导数，故 $K$ 是内蕴的。验证：球面 $E=R^2$、$G=R^2\sin^2u$ 代入得 $K=1/R^2$；柱面 $E=R^2$、$G=1$ 代入得 $K=0$，与直接计算一致。}{Express the right-hand side of the Gauss equation $K=(LN-M^2)/(EG-F^2)$ through the first fundamental form. For an orthogonal net, the displayed formula holds; it contains only $E,G$ and their first and second derivatives, so $K$ is intrinsic. Check: substituting the sphere $E=R^2$, $G=R^2\sin^2u$ gives $K=1/R^2$, and the cylinder $E=R^2$, $G=1$ gives $K=0$, in agreement with direct computation.}
-\APS{绝妙定理最重要的推论是"曲率是等距不变量"。平面与柱面都是 $K=0$ 的可展曲面，可以互相等距展开；球面 $K=1/R^2>0$，不可能与平面等距，因此任何地图投影都必须在长度或角度上妥协。这就是"球面不能摊平"的精确数学表述。}{The most important corollary of the Theorema Egregium is that curvature is an isometric invariant. The plane and the cylinder are both developable surfaces with $K=0$ and can be unrolled into each other isometrically; the sphere has $K=1/R^2>0$ and cannot be isometric to a plane, so every map projection must distort either length or angle. This is the precise mathematical statement that a sphere cannot be flattened.}
-\APS{绝妙定理也解释了 Gauss 映射的几何意义：$\bn:S\to S^2$ 把曲面映到单位球面，$K$ 恰好是这一映射的 Jacobi 行列式，$\int_S|K|\,\dd A$ 是球面像的面积；$K$ 的符号对应映射保向或反向。第 6 章的 Gauss--Bonnet 公式把 $K$ 的积分与曲面的整体拓扑联系起来，可看作绝妙定理的全局版本。}{The Theorema Egregium also explains the geometry of the Gauss map: $\bn:S\to S^2$ maps the surface to the unit sphere, $K$ is exactly the Jacobian determinant of this map, and $\int_S|K|\,\dd A$ is the area of the spherical image; the sign of $K$ records whether the map preserves or reverses orientation. The Gauss--Bonnet formula of Chapter 6 links the integral of $K$ to the global topology of the surface and may be regarded as the global version of the Theorema Egregium.}
-\ASK{为什么说绝妙定理是"绝妙"的？}{Why is the Theorema Egregium called remarkable?}{因为 $K$ 最初由法向量的变化（第二基本形式）定义，看起来依赖曲面在空间中的嵌入；定理却说 $K$ 只由第一基本形式决定，因而在弯曲曲面（只要不拉伸）时保持不变。这解释了为什么地图不能既保长又保角地表示球面，也把内蕴几何从外蕴描述中分离出来。}{Because $K$ was originally defined through the change of the normal (the second fundamental form) and seems to depend on how the surface is embedded in space; the theorem says instead that $K$ depends only on the first fundamental form and is therefore preserved under bending without stretching. This explains why no map can represent a sphere both length-preserving and angle-preserving, and it separates intrinsic geometry from extrinsic description.}
-\ASK{Gauss--Codazzi 方程的作用是什么？}{What is the role of the Gauss--Codazzi equations?}{它们是六个系数 $E,F,G,L,M,N$ 的相容性条件，等价于曲面存在且唯一（到刚体运动）的充要条件。Gauss 方程把 $K$ 与 $II$ 联系起来，Codazzi 方程保证第二基本形式的变化与第一基本形式匹配；没有它们，就无法由六个函数构造出曲面。}{They are the compatibility conditions on the six coefficients $E,F,G,L,M,N$ and are equivalent to the necessary and sufficient conditions for a surface to exist and be unique up to rigid motion. The Gauss equation links $K$ to $II$, and the Codazzi equations ensure that the variation of the second fundamental form matches the first; without them the six functions cannot be assembled into a surface.}
-
-\section[测地几何]{测地曲率、测地线与 Gauss--Bonnet | Geodesic curvature, geodesics and Gauss--Bonnet}
-\subsection{测地曲率与测地挠率 | Geodesic curvature and geodesic torsion}
-\DEF{曲面上一条曲线有两种弯曲：沿曲面"转弯"和离开曲面"抬头"。设曲线单位速度、Frenet 标架为 $\{\bT,\bN,\bB\}$，曲面单位法向量为 $\bn$。把加速度 $\bT'$ 分解为法向与切向两部分：
-\[
-\bT'=\kappa_n\bn+\kappa_g(\bn\times\bT),\qquad
-\kappa_n=II(\bT,\bT),\qquad
-\kappa_g=\bT'\cdot(\bn\times\bT),
-\]
-其中 $\kappa_n$ 是法曲率，$\kappa_g$ 是测地曲率。}{A curve on a surface bends in two ways: it turns within the surface and it tilts away from the surface. Let the curve have unit speed and Frenet frame $\{\bT,\bN,\bB\}$, and let $\bn$ be the unit normal of the surface. Decompose the acceleration $\bT'$ into normal and tangential parts as displayed, where $\kappa_n$ is the normal curvature and $\kappa_g$ the geodesic curvature.}
-\THM{由 $\bT'\perp\bT$ 得 $\kappa^2=\kappa_n^2+\kappa_g^2$：曲线的总曲率由"曲面自身的弯曲"与"曲线在曲面内转弯"两部分组成。}{Since $\bT'\perp\bT$, one has $\kappa^2=\kappa_n^2+\kappa_g^2$: the total curvature of the curve splits into the bending of the surface itself and the turning of the curve inside the surface.}
-\APS{在正交参数网 $F=0$ 下，设曲线切向量与 $u$ 曲线的夹角为 $\theta$，则测地曲率有 Liouville 公式
-\[
-\kappa_g=\frac{\dd\theta}{\dd s}
-+\frac{1}{2\sqrt E}\frac{\partial\ln G}{\partial u}\sin\theta
--\frac{1}{2\sqrt G}\frac{\partial\ln E}{\partial v}\cos\theta .
-\]
-它把"曲线在曲面内转弯"分成两项：$\dd\theta/\dd s$ 是切向量相对于参数网转动的速率，其余两项来自参数网自身的尺度变化。}{For an orthogonal net $F=0$, if $\theta$ is the angle between the tangent of the curve and the $u$-curve, then the geodesic curvature has the displayed Liouville formula. It splits the turning of the curve inside the surface into two parts: $\dd\theta/\dd s$ is the rate at which the tangent turns relative to the parameter net, and the remaining terms come from the changing scale of the net.}
-\DEF{类似地定义测地挠率 $\tau_g=-\bn'\cdot(\bn\times\bT)$。它与曲线的挠率 $\tau$ 及曲面法向量与曲线主法向量的夹角 $\varphi$ 满足 $\tau_g=\tau+\frac{\dd\varphi}{\dd s}$；用主方向计算则
-\[
-\tau_g=\frac12(\kappa_1-\kappa_2)\sin2\theta ,
-\]
-其中 $\theta$ 是切向量与第一主方向的夹角。因此沿主方向（曲率线）测地挠率为零。}{Similarly define the geodesic torsion $\tau_g=-\bn'\cdot(\bn\times\bT)$. It satisfies $\tau_g=\tau+\frac{\dd\varphi}{\dd s}$, where $\tau$ is the torsion of the curve and $\varphi$ the angle between the surface normal and the principal normal of the curve; in terms of the principal directions, the displayed formula holds, where $\theta$ is the angle between the tangent and the first principal direction. Hence the geodesic torsion vanishes along principal directions (lines of curvature).}
-
-\subsection{测地线 | Geodesics}
-\DEF{测地线是测地曲率恒为零的曲线：$\kappa_g\equiv0$，等价地 $\bT'$ 处处平行于曲面法向量 $\bn$，即曲线在曲面内不"转弯"，其加速度只改变它离开曲面的程度。}{A geodesic is a curve with identically zero geodesic curvature, $\kappa_g\equiv0$; equivalently $\bT'$ is everywhere parallel to the surface normal $\bn$, so the curve does not turn inside the surface and its acceleration only changes how it leaves the surface.}
-\THM{测地线是曲面上"最直的线"，也是局部最短线：任一点附近，连接两点的最短曲线必是测地线；反之测地线在小范围内实现最短距离，但整体上不一定（球面大圆的两段弧一长一短）。}{Geodesics are the straightest curves on a surface and locally the shortest: near any point the shortest curve joining two points is a geodesic, and conversely a geodesic realizes the shortest distance in a small range, though not globally (the two arcs of a great circle on a sphere have different lengths).}
-\THM{测地线是长度（等价地能量）泛函的临界点，其 Euler--Lagrange 方程是测地线方程
-\[
-u''+\Gamma^1_{11}(u')^2+2\Gamma^1_{12}u'v'+\Gamma^1_{22}(v')^2=0,\qquad
-v''+\Gamma^2_{11}(u')^2+2\Gamma^2_{12}u'v'+\Gamma^2_{22}(v')^2=0 .
-\]
-}{Geodesics are critical points of the length (equivalently energy) functional, and their Euler--Lagrange equations are the displayed geodesic equations.}
-\PROOF{取能量泛函 $E[\bgamma]=\frac12\int\left(Eu'^2+2Fu'v'+Gv'^2\right)\dd t$（能量与弧长同临界点，但 Euler--Lagrange 方程更简单）。对变分 $\delta E=0$ 分别关于 $u,v$ 求 Euler--Lagrange 方程，即得上述二阶拟线性 ODE 组。给定一点及一个单位切方向，由解的存在唯一性得到唯一测地线；所有测地线构成指数映射 $\exp_p:T_pS\to S$。}{Take the energy functional $E[\bgamma]=\frac12\int(Eu'^2+2Fu'v'+Gv'^2)\dd t$ (energy and arc length share the same critical points, but the Euler--Lagrange equations are simpler). Setting the first variation to zero and applying the Euler--Lagrange equations to $u$ and $v$ gives the second-order quasilinear ODE system above. Given a point and a unit tangent direction, existence and uniqueness of solutions give a unique geodesic, and all geodesics define the exponential map $\exp_p:T_pS\to S$.}
-\REM{球面的测地线方程（$E=R^2$、$G=R^2\sin^2u$，略去常数因子）为 $u''-\sin u\cos u(v')^2=0$、$v''+2\cot u\,u'v'=0$，解是大圆；柱面可等距展开成平面，故其测地线由平面直线展开得到，即各种螺旋线（含母线与平行圆）。}{The geodesic equations of a sphere ($E=R^2$, $G=R^2\sin^2u$, constant factors dropped) are $u''-\sin u\cos u(v')^2=0$ and $v''+2\cot u\,u'v'=0$, whose solutions are great circles; the cylinder can be unrolled isometrically onto a plane, so its geodesics are obtained by unrolling straight lines, namely various helices (including generators and parallels).}
-
-\subsection{测地坐标系与法坐标系 | Geodesic and normal coordinates}
-\APS{以点 $p$ 为中心，用测地极坐标 $(r,\theta)$ 表示曲面上的点：$r$ 是从 $p$ 出发的测地线长度，$\theta$ 是初始切方向的角度。此时第一基本形式化为
-\[
-I=\dd r^2+G(r,\theta)\,\dd\theta^2,
-\]
-其中 $G(0,\theta)=0$、$G_r(0,\theta)=1$、$G_{rr}(0,\theta)=0$。这就是 Gauss 引理：从 $p$ 出发的测地线与以 $p$ 为心的测地圆正交，因此 $F=0$、$E=1$。}{With a point $p$ as center, use geodesic polar coordinates $(r,\theta)$ to parametrize the surface: $r$ is the length of a geodesic starting at $p$ and $\theta$ is the angle of the initial tangent direction. The first fundamental form then becomes the displayed expression, where $G(0,\theta)=0$, $G_r(0,\theta)=1$ and $G_{rr}(0,\theta)=0$. This is Gauss's lemma: geodesics from $p$ are orthogonal to the geodesic circles centered at $p$, so $F=0$ and $E=1$.}
-\THM{由 $\sqrt G$ 在 $r=0$ 附近的展开可读出曲率：$G(r,\theta)=r^2-\frac{K(p)}{3}r^4+O(r^5)$，于是以 $p$ 为心、半径 $r$ 的测地圆周长为 $2\pi r\left(1-\frac{K(p)}{6}r^2+O(r^4)\right)$，面积为 $\pi r^2\left(1-\frac{K(p)}{12}r^2+O(r^4)\right)$。当 $K>0$ 时圆周比 Euclidean 圆短、面积比 Euclidean 小；$K<0$ 时相反。}{The expansion of $\sqrt G$ near $r=0$ reveals the curvature: $G(r,\theta)=r^2-\frac{K(p)}{3}r^4+O(r^5)$, so the circumference of the geodesic circle of radius $r$ centered at $p$ is $2\pi r(1-\frac{K(p)}{6}r^2+O(r^4))$ and its area is $\pi r^2(1-\frac{K(p)}{12}r^2+O(r^4))$. When $K>0$ the circumference is shorter and the area smaller than in the Euclidean plane, and the opposite holds when $K<0$.}
-\APS{法坐标系是测地极坐标的直角版本：取 $T_pS$ 的单位正交基 $\be_1,\be_2$，令 $\bx=x^1\be_1+x^2\be_2$，定义 $\exp_p(\bx)$ 为从 $p$ 出发、初始切向量为 $\bx$ 的测地线在参数 $1$ 处的点。在法坐标下 $g_{ij}(p)=\delta_{ij}$、$\partial_k g_{ij}(p)=0$，即度量在 $p$ 处与 Euclidean 度量有二阶接近；这是"任意曲面局部近似于平面"的精确说法。}{Normal coordinates are the Cartesian version of geodesic polar coordinates: choose an orthonormal basis $\be_1,\be_2$ of $T_pS$, write $\bx=x^1\be_1+x^2\be_2$, and define $\exp_p(\bx)$ as the point at parameter $1$ on the geodesic starting at $p$ with initial tangent vector $\bx$. In normal coordinates $g_{ij}(p)=\delta_{ij}$ and $\partial_k g_{ij}(p)=0$, so the metric agrees with the Euclidean metric at $p$ to second order; this is the precise statement that every surface is locally approximated by a plane.}
-
-\subsection{常曲率曲面 | Surfaces of constant curvature}
-\THM{（Minding）若 Gauss 曲率 $K$ 为常数，则两张 $K$ 相同的常曲率曲面局部等距。因此常曲率曲面只有三种局部模型：$K=1/R^2>0$ 的球面（半径 $R$）、$K=0$ 的平面、$K=-1/a^2<0$ 的双曲平面。}{(Minding) If the Gaussian curvature $K$ is constant, then two surfaces of constant curvature with the same $K$ are locally isometric. Hence there are only three local models: the sphere of radius $R$ with $K=1/R^2>0$, the plane with $K=0$, and the hyperbolic plane with $K=-1/a^2<0$.}
-\APS{常曲率曲面上测地三角形的内角和由 $K$ 决定。对由测地线围成的三角形，Gauss--Bonnet 给
-\[
-\alpha+\beta+\gamma-\pi=\iint_\triangle K\,\dd A=K\cdot\operatorname{Area}(\triangle).
-\]
-因此 $K>0$ 时内角和大于 $\pi$（球面三角形），$K=0$ 时等于 $\pi$，$K<0$ 时小于 $\pi$（双曲三角形）。这是"曲率 = 角度亏损"的最直观表达，也是非欧几何的起点。}{On a surface of constant curvature the angle sum of a geodesic triangle is determined by $K$. For a triangle bounded by geodesics, Gauss--Bonnet gives the displayed identity, so the angle sum is greater than $\pi$ when $K>0$ (spherical triangles), equal to $\pi$ when $K=0$, and less than $\pi$ when $K<0$ (hyperbolic triangles). This is the most intuitive expression of "curvature equals angle defect" and the starting point of non-Euclidean geometry.}
-
-\subsection{平行移动与和乐 | Parallel transport and holonomy}
-\DEF{沿曲线 $\bgamma$ 的向量场 $V$ 若满足 $\nabla_{\bgamma'}V=0$，即 $V'$ 没有切向分量（$V'$ 平行于法向量 $\bn$），则称 $V$ 沿曲线平行移动。}{A vector field $V$ along a curve $\bgamma$ is said to be parallel transported if $\nabla_{\bgamma'}V=0$, that is if $V'$ has no tangential component ($V'$ is parallel to the normal $\bn$).}
-\THM{平行移动方程是一阶线性 ODE，给定初值 $V(0)$ 有唯一解，且解保持长度与夹角，因此平行移动给出切空间之间的等距。}{The parallel transport equation is a first-order linear ODE with a unique solution for given initial value $V(0)$, and the solution preserves lengths and angles, so parallel transport gives isometries between tangent spaces.}
-\APS{平行移动一般依赖路径：沿闭曲线平行移动一周后，向量会转过一个角度，称为和乐（holonomy）。对单位速度曲线，若 $V$ 与切向量的夹角为 $\alpha$，则 $\frac{\dd\alpha}{\dd s}=-\kappa_g$，沿闭曲线一周的转角为 $-\oint\kappa_g\dd s$。由 Gauss--Bonnet，它等于 $-2\pi+\iint_DK\dd A$，模 $2\pi$ 后就是 $\iint_DK\dd A$：和乐角（模 $2\pi$）正是所围区域的总曲率。和乐为零当且仅当所围区域总曲率为零，这刻画了"平坦"的曲面片。}{Parallel transport generally depends on the path: after transporting a vector once around a closed curve it returns rotated by an angle called the holonomy. For a unit-speed curve, if $\alpha$ is the angle between $V$ and the tangent, then $\frac{\dd\alpha}{\dd s}=-\kappa_g$, and the rotation around a closed curve is $-\oint\kappa_g\dd s$. By Gauss--Bonnet this equals $-2\pi+\iint_DK\dd A$, which modulo $2\pi$ is $\iint_DK\dd A$: the holonomy angle modulo $2\pi$ is exactly the total curvature of the enclosed region. The holonomy vanishes exactly when the total curvature of the enclosed region is zero, which characterizes flat pieces of a surface.}
-
-\subsection{抽象曲面与内蕴几何 | Abstract surfaces and intrinsic geometry}
-\APS{抽象曲面是不依赖 $\RR^3$ 的二维流形：由坐标卡（图册）覆盖，坐标变换光滑；再在每点给定一个正定二次型作为度量（第一基本形式），就得到抽象曲面。长度、角度、面积、Christoffel 符号、测地线、平行移动都可以只由度量定义，不需要外部空间。平面与柱面作为抽象曲面是等距的，尽管它们在 $\RR^3$ 中的形状完全不同。}{An abstract surface is a two-dimensional manifold that does not depend on $\RR^3$: it is covered by coordinate charts with smooth transition maps, and a positive definite quadratic form (the first fundamental form) is prescribed at every point as the metric. Length, angle, area, Christoffel symbols, geodesics and parallel transport can all be defined from the metric alone, without any ambient space. The plane and the cylinder are isometric as abstract surfaces even though their shapes in $\RR^3$ are completely different.}
-\APS{抽象曲面上的曲率可内蕴地定义：由度量算出 Christoffel 符号，再定义 Riemann 曲率张量；在二维情形 Riemann 张量只有一个独立分量，它就等于 $K$。这正是绝妙定理的抽象版本：曲率不需要第二基本形式，也不需要嵌入，它是度量自身的性质。}{The curvature of an abstract surface can be defined intrinsically: compute the Christoffel symbols from the metric and then define the Riemann curvature tensor; in two dimensions the Riemann tensor has only one independent component, and it equals $K$. This is the abstract version of the Theorema Egregium: curvature needs neither the second fundamental form nor an embedding, but is a property of the metric itself.}
-
-\subsection{Gauss--Bonnet 公式 | The Gauss--Bonnet formula}
-\THM{（局部 Gauss--Bonnet）设 $C$ 是曲面上一条简单闭曲线，围成区域 $D$，则
-\[
-\oint_C\kappa_g\,\dd s+\iint_DK\,\dd A=2\pi .
-\]
-若 $C$ 有角点，设外角（转向角）为 $\varepsilon_i$，则公式改为
-\[
-\oint_C\kappa_g\,\dd s+\sum_i\varepsilon_i+\iint_DK\,\dd A=2\pi .
-\]
-特别地，测地三角形的三个外角之和为 $2\pi-\iint_\triangle K\dd A$，等价于 $\alpha+\beta+\gamma-\pi=\iint_\triangle K\dd A$。}{(Local Gauss--Bonnet) Let $C$ be a simple closed curve on a surface bounding a region $D$; then the first displayed formula holds. If $C$ has corners with exterior angles (turning angles) $\varepsilon_i$, the formula becomes the second displayed one. In particular, for a geodesic triangle the sum of the three exterior angles is $2\pi-\iint_\triangle K\dd A$, equivalently $\alpha+\beta+\gamma-\pi=\iint_\triangle K\dd A$.}
-\THM{（整体 Gauss--Bonnet）设 $M$ 是紧致、可定向的闭曲面，Euler 示性数为 $\chi(M)$，则
-\[
-\iint_MK\,\dd A=2\pi\chi(M).
-\]
-球面 $\chi=2$，故总曲率为 $4\pi$；环面 $\chi=0$，总曲率为零；亏格 $g$ 的曲面 $\chi=2-2g$，总曲率为 $4\pi(1-g)$。因此无论怎样弯曲曲面（只要不撕裂），总曲率是拓扑不变量，只由亏格决定。}{(Global Gauss--Bonnet) Let $M$ be a compact, orientable closed surface with Euler characteristic $\chi(M)$; then the displayed identity holds. The sphere has $\chi=2$, hence total curvature $4\pi$; the torus has $\chi=0$, hence zero total curvature; a surface of genus $g$ has $\chi=2-2g$ and total curvature $4\pi(1-g)$. Hence however the surface is bent (without tearing), the total curvature is a topological invariant determined by the genus alone.}
-\APS{Euler 示性数可以用剖分计算：$\chi=V-E+F$（顶点数减边数加面数）。Gauss--Bonnet 因此也适用于多面体：把每个顶点的角亏损（$2\pi$ 减去该顶点处各面角之和）相加得到 $4\pi$，这是 Descartes 的角亏损定理，也是离散版本的 Gauss--Bonnet。对带边界的曲面，公式为 $\iint_MK\dd A+\oint_{\partial M}\kappa_g\dd s=2\pi\chi(M)$，边界按诱导定向取测地曲率。}{The Euler characteristic can be computed from a triangulation: $\chi=V-E+F$ (vertices minus edges plus faces). Gauss--Bonnet therefore also applies to polyhedra: summing the angle defect at each vertex ($2\pi$ minus the sum of the face angles there) gives $4\pi$, which is Descartes' angle-defect theorem and the discrete version of Gauss--Bonnet. For a surface with boundary the formula reads $\iint_MK\dd A+\oint_{\partial M}\kappa_g\dd s=2\pi\chi(M)$, with the geodesic curvature taken with respect to the induced orientation of the boundary.}
-\EX{球面三角形与 Gauss--Bonnet 的验证。取单位球面 $R=1$ 上由三个大圆围成的卦限三角形：顶点为 $(1,0,0)$、$(0,1,0)$、$(0,0,1)$，三条边都是大圆弧。每两条边在顶点处的夹角都是 $\pi/2$，故内角和为 $3\pi/2$，超出 $\pi/2$；三角形面积是球面面积的 $1/8$，即 $4\pi/8=\pi/2$。而 $\iint_\triangle K\dd A=1\cdot\pi/2=\pi/2$，与角度超出量一致，Gauss--Bonnet 成立。}{Verification of Gauss--Bonnet with a spherical triangle. On the unit sphere take the octant triangle bounded by three great circles with vertices $(1,0,0)$, $(0,1,0)$ and $(0,0,1)$; each pair of sides meets at angle $\pi/2$, so the angle sum is $3\pi/2$, exceeding $\pi$ by $\pi/2$. The area of the triangle is $1/8$ of the sphere, that is $4\pi/8=\pi/2$. Since $\iint_\triangle K\dd A=1\cdot\pi/2=\pi/2$, the angle excess and the curvature integral agree, confirming Gauss--Bonnet.}
-\ASK{测地线一定是曲面上两点间的最短线吗？}{Is a geodesic always the shortest path between two points?}{不一定。测地线是局部最短的：每点附近存在邻域使其实现最短距离；但整体上可能有另一条更短的曲线，或测地线自身绕远（球面大圆的两段弧一长一短）。闭测地线是周期解，只满足"局部最短"或"变分为零"，不一定是全局最短。}{Not necessarily. A geodesic is locally shortest: near each point there is a neighbourhood in which it realizes the shortest distance; globally, however, another curve may be shorter, or the geodesic itself may take the long way around (the two arcs of a great circle have different lengths). Closed geodesics are periodic solutions; they satisfy only "locally shortest" or "first variation zero", not necessarily global minimality.}
-\ASK{Gauss--Bonnet 公式的意义是什么？}{What is the significance of the Gauss--Bonnet formula?}{它把局部量（Gauss 曲率的积分）与整体拓扑量（Euler 示性数）联系起来：总曲率只由曲面的亏格决定，与具体形状无关。它是绝妙定理的全局版本，也给出测地三角形角度与曲率的关系、多面体角亏损定理、以及平行移动和乐的几何解释。}{It links a local quantity (the integral of Gaussian curvature) with a global topological quantity (the Euler characteristic): the total curvature is determined by the genus of the surface and is independent of its shape. It is the global version of the Theorema Egregium and yields the relation between angles and curvature for geodesic triangles, the angle-defect theorem for polyhedra, and the geometric explanation of holonomy in parallel transport.}
-
-\section*{应用与延伸 | Applications and outlook}
-\APS{CAD 与曲面造型中，可展曲面（$K=0$）是唯一能用平板无拉伸成形的曲面，曲率与主曲率是判断光顺性的指标；地图投影中，绝妙定理使球面（$K=1/R^2$）与平面（$K=0$）无法等距，故保角与保积不可兼得；极小曲面（$H=0$）是肥皂膜的形状；广义相对论把引力解释为时空弯曲，自由粒子沿测地线运动。这些应用都是本讲义各定理（可展性、绝妙定理、测地线）的直接推论。}{In CAD and surface modelling, developable surfaces ($K=0$) are the only ones that can be formed from flat sheets without stretching, and curvature and principal curvature measure surface fairness; in cartography, the Theorema Egregium forbids an isometry between a sphere ($K=1/R^2$) and a plane ($K=0$), so conformality and area preservation cannot both hold; minimal surfaces ($H=0$) are the shapes of soap films; and general relativity interprets gravity as spacetime curvature, with free particles moving along geodesics. Each of these is a direct corollary of a theorem in these notes (developability, the Theorema Egregium, geodesics).}
-
-\section*{中英术语表 | Chinese--English glossary}
-\noindent\small
-\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{3.5cm}>{\RaggedRight\arraybackslash}p{4.6cm}>{\RaggedRight\arraybackslash}p{6.6cm}@{}}
-\toprule
-\textbf{中文} & \textbf{English} & \textbf{简要说明 / Note} \\
-\midrule
-\endhead
-正则参数曲线 & regular parametrized curve & 速度处处非零的可微曲线 \\
-弧长 & arc length & $s=\int|\bgamma'|\dd t$，单位速度参数 \\
-曲率 & curvature & $\kappa=|\bT'|$，切线方向的转动率 \\
-挠率 & torsion & $\tau=-\bB'\cdot\bN$，离开密切平面的速率 \\
-Frenet 标架 & Frenet frame & $\{\bT,\bN,\bB\}$ 右手正交标架 \\
-密切平面 & osculating plane & 由 $\bT,\bN$ 张成的平面 \\
-主法向量 & principal normal & $\bN=\bT'/\kappa$ \\
-副法向量 & binormal & $\bB=\bT\times\bN$ \\
-曲率半径 & radius of curvature & $1/\kappa$ \\
-渐屈线 & evolute & 曲率圆心的轨迹 \\
-渐伸线 & involute & 切线为原曲线法线的曲线 \\
-相对曲率 & relative (signed) curvature & 平面曲线的带符号曲率 \\
-正则参数曲面 & regular parametrized surface & $\br_u\times\br_v\ne0$ 的双参数曲面 \\
-切平面 & tangent plane & 由 $\br_u,\br_v$ 张成的平面 \\
-第一基本形式 & first fundamental form & $I=E\dd u^2+2F\dd u\dd v+G\dd v^2$ \\
-第二基本形式 & second fundamental form & $II=L\dd u^2+2M\dd u\dd v+N\dd v^2$ \\
-法曲率 & normal curvature & $\kappa_n=II/I$ \\
-主曲率 & principal curvature & Weingarten 映射的特征值 \\
-主方向 & principal direction & 主曲率对应的切方向 \\
-Weingarten 映射 & Weingarten map (shape operator) & $S=-\dd\bn$，自伴线性变换 \\
-Gauss 曲率 & Gaussian curvature & $K=\det S=(LN-M^2)/(EG-F^2)$ \\
-平均曲率 & mean curvature & $H=\frac12\operatorname{tr}S$ \\
-Dupin 标形 & Dupin indicatrix & $II(\bv,\bv)=\pm1$ 的二次曲线 \\
-椭圆点/双曲点/抛物点 & elliptic / hyperbolic / parabolic point & 按 $K>0$、$K<0$、$K=0$ 分类 \\
-脐点 & umbilic point & 两个主曲率相等的点 \\
-可展曲面 & developable surface & $K=0$，可等距展开成平面 \\
-直纹面 & ruled surface & 由一族直线生成的曲面 \\
-保长对应 & isometry & 保持第一基本形式的映射 \\
-保角对应 & conformal map & $I'=\lambda^2I$ \\
-等温坐标 & isothermal coordinates & $E=G=\lambda^2$、$F=0$ 的坐标 \\
-Gauss--Codazzi 方程 & Gauss--Codazzi equations & $I,II$ 的相容性条件 \\
-Gauss 绝妙定理 & Theorema Egregium & $K$ 只由第一基本形式决定 \\
-测地曲率 & geodesic curvature & 曲线在曲面内转弯的速率 \\
-测地线 & geodesic & $\kappa_g\equiv0$ 的曲线 \\
-测地坐标系 & geodesic coordinates & $I=\dd r^2+G\dd\theta^2$ \\
-平行移动 & parallel transport & $\nabla_{\bgamma'}V=0$ 的向量场 \\
-和乐 & holonomy & 绕闭曲线平行移动的转角 \\
-常曲率曲面 & surface of constant curvature & $K$ 为常数，Minding 定理 \\
-抽象曲面 & abstract surface & 带度量的二维流形 \\
-Gauss--Bonnet 公式 & Gauss--Bonnet formula & $\iint K\dd A=2\pi\chi(M)$ \\
-Euler 示性数 & Euler characteristic & $\chi=V-E+F=2-2g$ \\
-极小曲面 & minimal surface & $H\equiv0$ 的曲面 \\
-内蕴几何 & intrinsic geometry & 只依赖第一基本形式的几何 \\
-\bottomrule
-\end{longtable}
-\normalsize
-
-\section*{参考文献 | References}
-\noindent 陈维桓．微分几何（第 2 版）．北京：北京大学出版社，2017．第 1 章（预备知识）、第 2 章（曲线论）、第 3 章（曲面的第一基本形式）、第 4 章（曲面的第二基本形式）、第 5 章（曲面论基本定理）、第 6 章（测地曲率和测地线）．\par
-\noindent 梅向明，黄敬之．微分几何（第四版）．北京：高等教育出版社．第 1--5 章（曲线论、曲面的第一与第二基本形式、曲面论基本定理、测地线）．\par
-\noindent M. P. do Carmo. \emph{Differential Geometry of Curves and Surfaces}. Englewood Cliffs: Prentice-Hall, 1976. Chapters 1--4 (curves, regular surfaces, the geometry of the Gauss map, the intrinsic geometry of surfaces).\par
-\EN{Main source: Chen Weihuan, \emph{Differential Geometry}, Peking University Press, Chapters 1--6. Supplementary: Mei Xiangming and Huang Jingzhi, \emph{Differential Geometry} (4th ed.), Higher Education Press, Chapters 1--5; do Carmo, \emph{Differential Geometry of Curves and Surfaces}, Chapters 1--4. References are given at chapter level; page numbers are omitted on purpose.}
-
+\section*{参考资料 | References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.4em]
+\item 陈维桓，《微分流形初步》（第 2 版）。第二章 §1--§3、§5 的有关例子，第三章 §1--§2，第六章 §1、§3。定义、记号与基本构造据此整理。原《微分几何》讲义的曲线、曲面专题不属于这一版的复习范围。
+\item Pavel Etingof, MIT 18.745, \href{https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/resources/lecture-notes/}{\emph{Lie Groups and Lie Algebras I}}, Lectures 7--10. 用于核对指数映射、李理论基本定理及连通群的覆盖结论。
+\end{enumerate}
 \end{document}

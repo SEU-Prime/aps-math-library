@@ -103,13 +103,13 @@
     "subtitle": "Differential Geometry",
     "group": "analysis",
     "groupLabel": "分析",
-    "scope": "陈维桓《微分几何》第 1–6 章",
-    "pages": 28,
-    "summary": "从标架与向量函数讲起，系统整理曲线论（弧长、曲率、挠率、Frenet 标架与曲线论基本定理）与曲面论（第一/第二基本形式、法曲率、主曲率、Gauss 曲率与平均曲率、Gauss–Codazzi 方程与绝妙定理），再讲测地曲率、测地线、平行移动与 Gauss–Bonnet 公式；配完整计算与应用。",
+    "scope": "陈维桓《微分流形初步》（第 2 版）相关章节：流形、切空间、切丛与李群",
+    "pages": 11,
+    "summary": "双语详解版。开头由课程概述串起光滑流形、切空间、切丛、李群与李代数；区分指数映射的局部性质与群同态的整体积分。最后按「写矩阵约束、在单位元求导、用指数验证」比较典型实、复矩阵群及酉群。无单独目录。",
     "pdf": "materials/differential-geometry/differential-geometry-aps.pdf",
     "tex": "materials/differential-geometry/source.tex",
     "cover": "materials/differential-geometry/cover.png",
-    "keywords": "微分几何 曲线 弧长 曲率 挠率 Frenet 标架 Frenet 公式 第一基本形式 第二基本形式 法曲率 Weingarten 映射 主曲率 Gauss 曲率 平均曲率 Gauss-Codazzi 方程 绝妙定理 测地线 平行移动 Gauss-Bonnet"
+    "keywords": "微分几何 流形 坐标卡 光滑图册 切空间 切向量 切映射 切丛 李群 李代数 指数映射 单参数子群 单连通 实矩阵群 复矩阵群 特殊线性群 正交群 酉群 APS"
   },
   {
     "id": "advanced-geometry",
