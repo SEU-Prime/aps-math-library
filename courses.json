@@ -299,12 +299,12 @@
     "subtitle": "Stability Theory",
     "group": "applied",
     "groupLabel": "计算与应用",
-    "scope": "常微分方程平衡点与课程课件",
-    "pages": 26,
-    "summary": "解的存在唯一性与不变集、稳定性定义（Lyapunov/渐近/指数/一致）、Lyapunov 直接法与 LaSalle 原理、线性系统与 Lyapunov 方程、线性化与 Hartman-Grobman、非自治与扰动、Hopfield 网络应用；配完整例题与术语表。",
+    "scope": "三项核心精简版：稳定性定义、劳斯判据、李亚普诺夫方程",
+    "pages": 6,
+    "summary": "中英双语。用简单例子区分稳定、渐近稳定与指数稳定；逐行演示劳斯表，区分缺项补零、零主元和全零行；用二维线性系统逐项解李亚普诺夫方程并检验正定性。",
     "pdf": "materials/stability/stability-aps.pdf",
     "tex": "materials/stability/source.tex",
     "cover": "materials/stability/cover.png",
-    "keywords": "平衡点 解的存在唯一性 不变集 Lyapunov 稳定 渐近稳定 指数稳定 吸引域 Lyapunov 函数 LaSalle 不变性原理 Lyapunov 方程 线性化 Hartman-Grobman 非自治 Barbalat 引理 Hopfield 网络"
+    "keywords": "稳定性 稳定性定义 Lyapunov 稳定 渐近稳定 指数稳定 劳斯判据 Routh Hurwitz 缺项 零主元 全零行 辅助多项式 李亚普诺夫方程 正定矩阵 APS"
   }
 ]

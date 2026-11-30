@@ -17,389 +17,133 @@
 \newcommand{\APS}[2]{\par\noindent\textbf{中文。} #1\par\noindent\textbf{English.} #2\par}
 \newcommand{\R}{\mathbb{R}}\newcommand{\N}{\mathbb{N}}
 \newcommand{\norm}[1]{\lVert #1\rVert}\newcommand{\abs}[1]{\lvert #1\rvert}
-\title{稳定性理论 APS 面试准备\\[4pt]\large 双语课程概述、知识点与口试题}
-\author{Stability Theory: Bilingual Review}
+\usepackage{booktabs,tabularx,needspace}
+\newcommand{\Topic}[1]{\par\Needspace{7\baselineskip}\noindent\textbf{#1}\par\nobreak}
+\newcommand{\Loc}[1]{\par\noindent{\small\itshape #1}\par}
+\let\FullAsk\ASK
+\renewcommand{\ASK}[4]{\par\noindent\begin{minipage}{\linewidth}\FullAsk{#1}{#2}{#3}{#4}\end{minipage}\par}
+\hypersetup{pdftitle={稳定性理论 APS 面试准备：三项核心精简版}}
+\title{稳定性理论 APS 面试准备\\[4pt]\large 稳定性的定义、劳斯判据、李亚普诺夫方程}
+\author{Stability Theory: Bilingual Oral Review}
 \date{}
 \begin{document}\maketitle
 
 \section*{课程概述 | Course overview}
-\APS{稳定性理论研究动力系统在初始偏差或扰动下如何演化：平衡点（或参考解）附近的解是否一直留在附近、是否最终回到附近、以多快的速度回去。课程主线：自治/非自治系统、解的存在唯一性与不变集；用 $\varepsilon$-$\delta$ 语言定义 Lyapunov 稳定、吸引、渐近、一致渐近与指数稳定；Lyapunov 直接法与 LaSalle 不变性原理；线性系统的特征值、Hurwitz/Routh--Hurwitz 判据与 Lyapunov 方程，非线性系统的线性化；最后是非自治系统、Barbalat 引理、扰动鲁棒性、输入-状态稳定（ISS），以及 Hopfield 网络、控制、种群、化学反应与力学系统等应用。}{Stability theory studies how solutions behave after initial deviations or disturbances: whether they stay near an equilibrium, return to it, and how fast. Topics: autonomous and nonautonomous systems, existence, uniqueness and invariant sets; Lyapunov, asymptotic, uniform and exponential stability; Lyapunov's direct method and LaSalle's principle; eigenvalues, Hurwitz/Routh--Hurwitz and the Lyapunov equation for linear systems, linearization for nonlinear ones; nonautonomous systems, Barbalat's lemma, robustness, ISS, and applications to Hopfield networks, control, populations, chemistry and mechanics.}
+\APS{先用定义回答三个问题：从原点附近出发，会不会跑远？会不会趋于原点？能不能给出指数衰减的界？再把问题限制到连续时间常系数线性系统 $\dot x=Ax$。此时，\textbf{劳斯判据}从特征多项式出发，用首列变号数判断右半平面根；\textbf{李亚普诺夫方程}从矩阵 $A$ 出发，构造沿解严格下降的正定二次型。两种方法都可以证明线性系统的指数稳定，但做题的输入、步骤和能给出的附加信息不同。}{First use definitions to distinguish staying close, convergence to the origin, and exponential decay. Then study the continuous-time system $\dot x=Ax$. The Routh criterion counts right-half-plane roots from the characteristic polynomial; the Lyapunov equation constructs a positive quadratic form that decreases along trajectories. Both can establish exponential stability, but they use different input and produce different certificates.}
+\APS{复习时按这个顺序说：先指出用的是哪个稳定性定义；如果题目给多项式，就按次数填劳斯表；如果题目给 $A$ 并要求构造 $V$，就解矩阵方程，再检查正定性。尤其不要混淆“多项式缺项”“表里首项为零”和“整行全零”。}{State the intended stability notion first. If given a polynomial, build the Routh array in descending powers. If asked to construct $V$ from $A$, solve the Lyapunov equation and check positive definiteness. A missing coefficient, a zero pivot, and an all-zero row are different situations.}
 
-\subsection*{例一：负定导数证明指数稳定 | A negative derivative proves decay}
-\APS{对 $\dot x=-x$，$V=x^2/2$ 满足 $\dot V=x\dot x=-x^2=-2V$，故 $V(t)=V(0)e^{-2t}$、$\abs{x(t)}=\abs{x_0}e^{-t}$：全局指数稳定。对 $\dot x=-x^3$，同一 $V$ 给出 $\dot V=-x^4$，得全局渐近稳定；但解为 $x_0/\sqrt{1+2x_0^2t}$，只有代数衰减，不能由此得到指数速率。}{For $\dot x=-x$, $V=x^2/2$ gives $\dot V=-x^2=-2V$, hence $V(t)=V(0)e^{-2t}$ and $\abs{x(t)}=\abs{x_0}e^{-t}$: global exponential stability. For $\dot x=-x^3$, the same $V$ gives $\dot V=-x^4$ and global asymptotic stability, but the solution $x_0/\sqrt{1+2x_0^2t}$ decays only algebraically, so no exponential rate follows.}
-
-\subsection*{例二：半负定导数需要不变集 | A semidefinite derivative requires invariance}
-\APS{阻尼振子 $\dot q=p,\ \dot p=-q-cp$（$c>0$）取能量 $V=(q^2+p^2)/2$，得 $\dot V=-cp^2\le0$，但在整条 $p=0$ 上为零。轨迹要留在该集合还需 $\dot p=-q=0$，故最大不变集只有原点；能量子水平集紧且正向不变，LaSalle 原理给出所有轨道趋于原点。$\dot V\le0$ 只说明能量不增，吸引性来自对零导数集合的分析。}{For the damped oscillator $\dot q=p,\ \dot p=-q-cp$ ($c>0$), the energy $V=(q^2+p^2)/2$ gives $\dot V=-cp^2\le0$, vanishing on the line $p=0$. Staying there requires $\dot p=-q=0$, so the largest invariant subset is the origin; compact positively invariant sublevel sets and LaSalle's principle give convergence. $\dot V\le0$ only says energy does not increase; attraction comes from analyzing the zero-derivative set.}
-
-\section{系统、解与不变集 | Systems, solutions and invariant sets}
-\APS{状态 $x(t)\in\R^n$ 满足初值问题 $\dot x=f(t,x)$、$x(t_0)=x_0$，其解 $x(t;t_0,x_0)$ 是轨迹。$f$ 不显含 $t$ 时称自治系统 $\dot x=f(x)$，否则称非自治。若 $f(x^*)=0$，$x^*$ 是平衡点，从它出发解恒为 $x^*$；令 $z=x-x^*$ 可把平衡点平移到原点，但要同时改写方程。非自治系统可无固定平衡点，此时讨论参考解 $x^*(t)$（$\dot x^*=f(t,x^*)$）的稳定性，误差 $e=x-x^*$ 满足新方程。“附近”用范数 $\norm{x-x^*}$ 度量；有限维空间中范数等价，稳定性概念不变。}{The state $x(t)\in\R^n$ solves $\dot x=f(t,x)$, $x(t_0)=x_0$, and $x(t;t_0,x_0)$ is the trajectory. If $f$ does not depend explicitly on $t$ the system is autonomous, otherwise nonautonomous. An equilibrium satisfies $f(x^*)=0$; the shift $z=x-x^*$ moves it to the origin but changes the equation. A nonautonomous system may have no fixed equilibrium, so one studies a reference solution $x^*(t)$ with error $e=x-x^*$. “Nearby” is measured by $\norm{x-x^*}$, and all norms on $\R^n$ are equivalent.}
-
-\EX{$\dot x=-x$ 的平衡点为 $0$，解 $x_0e^{-(t-t_0)}$ 衰减；$\dot x=x$ 的平衡点也是 $0$，解 $x_0e^{t-t_0}$ 增长：“平衡”只表示状态可保持不变，不表示稳定。非自治例子 $\dot x=-x+\sin t$ 无固定平衡点，但 $x^*(t)=(\sin t-\cos t)/2$ 是参考解，误差满足 $\dot e=-e$，故它全局指数稳定。}{For $\dot x=-x$ the equilibrium is $0$ and solutions $x_0e^{-(t-t_0)}$ decay; for $\dot x=x$ the equilibrium is also $0$ but solutions grow: being an equilibrium does not mean stability. The nonautonomous $\dot x=-x+\sin t$ has no fixed equilibrium, but $x^*(t)=(\sin t-\cos t)/2$ is a reference solution with error $\dot e=-e$, so it is globally exponentially stable.}
-
-\APS{\textbf{Picard 条件与存在唯一性。} $f(t,x)$ 在开区域 $D$ 连续、关于 $x$ 局部 Lipschitz（每个紧子集有 $L_K$ 使 $\norm{f(t,x)-f(t,y)}\le L_K\norm{x-y}$）时，初值问题有唯一局部解并连续依赖初值（Picard--Lindel\"of 定理）。证明把方程写成积分方程 $x=x_0+\int_{t_0}^tf(s,x(s))ds$，用压缩映射原理。只有连续性时存在性仍成立（Peano 定理），但唯一性可能失败：$\dot x=\sqrt{\abs{x}}$、$x(0)=0$ 在 $t\ge0$ 同时有解 $x\equiv0$ 与 $x=t^2/4$。没有唯一性，“从初值出发的解”就有歧义，故课程在 Lipschitz 条件下讨论。}{$\textbf{Picard condition and existence.}$ If $f(t,x)$ is continuous on $D$ and locally Lipschitz in $x$, the initial-value problem has a unique local solution depending continuously on the data (Picard--Lindel\"of). The proof uses the integral equation $x=x_0+\int_{t_0}^tf(s,x(s))ds$ and the contraction mapping principle. Continuity alone gives existence (Peano) but may fail uniqueness: $\dot x=\sqrt{\abs{x}}$, $x(0)=0$ has both $x\equiv0$ and $x=t^2/4$ on $t\ge0$; hence the Lipschitz hypothesis.}
-
-\APS{局部解可延拓到最大存在区间；若解在有限时刻前始终留在 $D$ 的紧子集内就能继续延拓，故有限时间逃逸只在解离开每个紧子集时发生。推论：若紧集 $K\subset D$ 正向不变且含初值，则解对所有 $t\ge t_0$ 存在——这是 Lyapunov 子水平集重要的原因之一。稳定性要求“对一切 $t\ge t_0$”解都在且误差有界，所以必须先保证整体存在；有限时间爆破本身就是不稳定（如 $\dot x=x^2$ 的解 $x_0/(1-x_0t)$ 在 $t=1/x_0$ 爆破）。}{A local solution extends to a maximal interval; if it stays in a compact subset of $D$ up to a finite time it continues, so finite-time escape happens only when it leaves every compact subset. If a compact positively invariant $K\subset D$ contains the initial state, the solution exists for all $t\ge t_0$ — one reason sublevel sets matter. Stability requires existence and boundedness for all future times, so finite-time blow-up (e.g. $x_0/(1-x_0t)$ for $\dot x=x^2$) is itself instability.}
-
-\APS{\textbf{正向不变集与 $\omega$-极限集。} $D$ 正向不变指 $x(t_0)\in D$ 蕴含 $x(t)\in D$ 对所有 $t\ge t_0$；若 $\dot V\le0$ 则每个子水平集 $\{V\le c\}$ 正向不变，若还紧且位于定义域内则解整体存在。对自治系统，若有界整体解，其
+\section{稳定性的定义 | Definitions of stability}
+\Loc{教材定位：马知恩、周义仓、李承治《常微分方程定性与稳定性方法》（第 2 版）§3.1，定义 3.1--3.5；重点见印刷页 pp.~47--48。}
+\APS{考虑 $\dot x=f(t,x)$，设 $f(t,0)=0$，记 $x(t;t_0,x_0)$ 为从 $x(t_0)=x_0$ 出发的解。以下在解存在唯一的条件下讨论零解，并要求定义中的相应解对未来时刻存在。非零平衡点可先平移到原点。}{Let $f(t,0)=0$ and write $x(t;t_0,x_0)$ for the solution starting at $x_0$. Assume existence and uniqueness, and require the relevant trajectories to be defined for the stated future times. A nonzero equilibrium can first be shifted to the origin.}
+\Topic{稳定：控制每一个未来时刻}
+\APS{固定 $t_0$，对任意 $\varepsilon>0$，存在 $\delta=\delta(\varepsilon,t_0)>0$，使
 \[
-\omega(x_0)=\{y:\ \exists\,t_k\to\infty\ \text{with}\ x(t_k;t_0,x_0)\to y\}
+\norm{x_0}<\delta\quad\Longrightarrow\quad
+\norm{x(t;t_0,x_0)}<\varepsilon\quad\text{对所有 }t\ge t_0.
 \]
-非空、闭、有界且不变，轨线当 $t\to\infty$ 时趋近它，它记录运动的最终归宿（平衡点、周期轨、极限环等）。例：极坐标 $\dot r=r(1-r^2),\dot\theta=1$ 的 $\omega$-极限集是单位圆；$\dot x=-x,\dot y=0$ 的轨线趋于 $(0,y_0)$。}{For an autonomous system with a bounded global solution, the displayed $\omega$-limit set is nonempty, closed, bounded and invariant; the trajectory approaches it as $t\to\infty$, so it records the ultimate destination (equilibria, periodic orbits, limit cycles). Examples: $\dot r=r(1-r^2),\dot\theta=1$ has the unit circle as $\omega$-limit set; $\dot x=-x,\dot y=0$ tends to $(0,y_0)$.}
+先给容许偏差 $\varepsilon$，再选初值半径 $\delta$。同一个 $\delta$ 要管住球内所有初值和所有未来时刻，并不要求 $\norm{x(t)}\to0$。若 $\delta$ 可与 $t_0$ 无关，则称一致稳定。}{For each tolerance $\varepsilon$, choose a radius $\delta$ that works for every sufficiently small initial state and all future time. Convergence is not part of stability. If the radius is independent of $t_0$, stability is uniform.}
+\Topic{吸引与渐近稳定：最后是否回到零点}
+\APS{固定 $t_0$，若存在原点的一个邻域，使其中每个初值的解满足 $\lim_{t\to\infty}x(t;t_0,x_0)=0$，则零解有吸引性。教材把\textbf{稳定且有吸引性}称为渐近稳定。吸引性只问最终会不会回来；稳定性还控制回去之前会不会跑得很远。}{Attractivity means convergence to zero for every initial state in a neighborhood. Asymptotic stability requires both stability and attractivity: one controls all intermediate times, and the other controls the limit.}
+\Topic{指数渐近稳定：给一个随时间缩小的上界}
+\APS{按教材定义，先固定某个 $\alpha>0$；任给 $\varepsilon>0$，对充分小的初值有 $\norm{x(t;t_0,x_0)}<\varepsilon e^{-\alpha(t-t_0)}$（$t\ge t_0$）。实算中常证更直接的估计 $\norm{x(t;t_0,x_0)}\le C e^{-\alpha(t-t_0)}\norm{x_0}$，其中 $C,\alpha>0$ 不依赖邻域内具体初值。取 $\delta\le\varepsilon/C$ 即可得到教材形式。指数稳定推出渐近稳定，反过来一般不成立。}{Fix a positive decay rate $\alpha$. A sufficiently small initial state stays below the envelope $\varepsilon e^{-\alpha(t-t_0)}$. The estimate with $C\|x_0\|$ is a useful sufficient bound. Exponential stability implies asymptotic stability, not conversely in general.}
+\Topic{用最简单的解区分三种结论}
+\noindent\begin{tabularx}{\linewidth}{@{}p{2.1cm}p{5.1cm}X@{}}
+\toprule
+方程 & 解（记 $\tau=t-t_0\ge0$） & 原点的结论及理由\\
+\midrule
+$\dot x=0$ & $x(t)=x_0$ & 稳定，取 $\delta=\varepsilon$；非零初值永远不趋于 0，故不渐近稳定。\\
+$\dot x=-x$ & $x(t)=x_0e^{-\tau}$ & 对任意初值按指数衰减；可取 $C=1,\alpha=1$。\\
+$\dot x=x$ & $x(t)=x_0e^\tau$ & 不稳定；任意小的非零初值最终越过固定偏差。\\
+\bottomrule
+\end{tabularx}\par
+\EN{For $\dot x=0$ every initial state remains where it starts, so the origin is stable but not attractive. For $\dot x=-x$ the multiplier is exponential decay; for $\dot x=x$ it is exponential growth, making the origin unstable.}
 
-\APS{不变集与 $\omega$-极限集的关系是 LaSalle 原理的核心：$\dot V\le0$ 时 $V$ 在 $\omega$-极限集上取常值且它含于 $\{\dot V=0\}$，加上不变性即得轨线进入零导数集合中最大的不变子集（第 4 节）。}{The relation between invariant sets and $\omega$-limit sets is the heart of LaSalle's principle: with $\dot V\le0$, $V$ is constant on the $\omega$-limit set and it lies in $\{\dot V=0\}$; invariance then gives that trajectories enter the largest invariant subset of the zero-derivative set (Section 4).}
+\section{劳斯判据 | The Routh criterion}
+\Loc{教材衔接：§3.5，定理 3.11 给出常系数线性系统的特征值判据。以下劳斯表是计算这个判据的方法，按控制课程资料补充；缺项例取自你粘贴的笔记并重新验算。}
+\APS{对 $\dot x=Ax$，若 $p(s)=\det(sI-A)$ 的根全满足 $\operatorname{Re}s<0$，则 $A$ 称 Hurwitz，原点全局指数稳定。只要有一个根实部 $>0$，原点就不稳定。若没有右半平面根，但出现零根或纯虚根，原点\textbf{不渐近稳定}；若还要分“稳定”与“不稳定”，需检查这些虚轴特征值的 Jordan 块是否都为一阶。劳斯表的首列变号数用来计数\textbf{开右半平面}根（含重数），不是直接在数虚轴根。}{Strictly negative real parts make $A$ Hurwitz; the origin is globally exponentially stable. Any positive real part implies instability. If there are no right-half-plane roots but roots on the imaginary axis, asymptotic stability fails and ordinary stability requires checking that the corresponding Jordan blocks have size one. Routh sign changes count roots strictly in the right half-plane, with multiplicity.}
 
-\ASK{为什么先讨论解的存在唯一性，再谈稳定性？}{Why discuss existence and uniqueness before stability?}{稳定性要对所有未来时刻作断言，必须先保证解向前存在；局部 Lipschitz 给出唯一解和连续依赖，紧正向不变集保证整体延拓。没有唯一性时“从初值出发的解”不唯一，没有整体存在时“始终不离开邻域”无从谈起；$\dot x=x^2$ 的有限时间爆破就是初值任意小仍离开任何界的例子。}{Stability asserts something for all future times, so forward existence must be guaranteed. A local Lipschitz condition gives a unique solution with continuous dependence, and a compact positively invariant set gives global continuation. Without uniqueness “the solution from an initial value” is ambiguous; without global existence “never leaving the neighborhood” is meaningless. Finite-time blow-up in $\dot x=x^2$ shows that arbitrarily small initial data can leave every bound.}
-
-\ASK{正向不变集和 $\omega$-极限集在稳定性分析中起什么作用？}{What roles do positively invariant sets and $\omega$-limit sets play?}{$V$ 的紧正向不变子水平集把轨线困在紧集中，保证整体存在并给出吸引域估计；$\omega$-极限集描述有界轨线的最终归宿，LaSalle 原理证明它落在 $\dot V=0$ 中最大的不变子集内。二者合起来把“函数不增”转化为“轨线趋近某个不变集”。}{A compact positively invariant sublevel set of $V$ traps trajectories, guaranteeing global existence and estimating the basin; the $\omega$-limit set describes the destination of a bounded trajectory, and LaSalle's principle proves it lies in the largest invariant subset of $\{\dot V=0\}$. Together they turn “the function does not increase” into “trajectories approach an invariant set.”}
-
-\section{稳定性的严格定义 | Precise definitions of stability}
-以下总设 $x^*=0$ 是平衡点，$x(t;t_0,x_0)$ 是 $\dot x=f(t,x)$、$x(t_0)=x_0$ 的解，并在讨论区间内存在；概念强弱链为：指数稳定 $\Rightarrow$ 渐近稳定 $\Rightarrow$ 稳定，渐近稳定 $=$ 稳定 $+$ 吸引，每条逆命题都有反例。
-
-\subsection{Lyapunov 稳定：定义与极限表述 | Lyapunov stability: definition and limit form}
-\APS{\textbf{零解的稳定性（教材定义 3.1）.} 固定初始时刻 $t_0$，方程的零解称为稳定的，若
-\FORMULA{Lyapunov 稳定的 $\varepsilon$-$\delta$ 定义}{the epsilon-delta definition of Lyapunov stability}
+\subsection{一般计算步骤：先按幂次填两行，再递推}
+\APS{写 $p(s)=a_ns^n+a_{n-1}s^{n-1}+\cdots+a_1s+a_0$，先保证 $a_n>0$（必要时整体乘 $-1$）。\textbf{任何缺项都在原位置填 $0$，不能把后续系数向左挪。}若 $a_0=0$，先提取 $s$ 的最高公共幂，记下零根；此时已经不是严格 Hurwitz，再按需要检查剩余因子。}{Normalize the leading coefficient to be positive. Insert a zero for each missing power without shifting the coefficients. If the constant coefficient vanishes, factor out the zero roots first; strict Hurwitz stability is already ruled out.}
+\FORMULA{劳斯表前两行及下一行}{First two Routh rows and the recurrence}
 \[
-\forall\varepsilon>0\ \ \exists\delta=\delta(\varepsilon,t_0)>0:\qquad
-\norm{x_0}<\delta\ \Longrightarrow\ \norm{x(t;t_0,x_0)}<\varepsilon\quad\text{for all }t\ge t_0 .
+\begin{array}{c|cccc}
+s^n & a_n & a_{n-2} & a_{n-4} & \cdots\\
+s^{n-1} & a_{n-1} & a_{n-3} & a_{n-5} & \cdots\\
+s^{n-2} & b_1 & b_2 & b_3 & \cdots
+\end{array}
+\qquad
+b_j=\frac{v_1u_{j+1}-u_1v_{j+1}}{v_1}.
 \]
-先给定允许偏差 $\varepsilon$，再找初值容差 $\delta$；$\delta$ 可依赖 $\varepsilon$（非自治时还可依赖 $t_0$），但不能依赖具体初值。}{\textbf{Definition.} The equilibrium $0$ is Lyapunov stable if the displayed quantifiers hold: for every allowed deviation $\varepsilon$ there is an initial tolerance $\delta$ such that every initial state within $\delta$ stays within $\varepsilon$ for all future times. $\delta$ may depend on $\varepsilon$ (and on $t_0$ in the nonautonomous case) but not on the particular initial state.}
-
-\APS{\textbf{极限表述。} 稳定等价于
+\APS{计算任意新一行时，$u=(u_1,u_2,\ldots)$ 指上面\textbf{较高}一行，$v=(v_1,v_2,\ldots)$ 指紧邻其上的一行；$v_1$ 是分母。例如 $b_1=(a_{n-1}a_{n-2}-a_n a_{n-3})/a_{n-1}$。表最右侧空格统一视为零。算到 $s^0$，从上往下只读第一列；不出现特殊零情况且首列全正，则为 Hurwitz。系数全正只是必要条件，不代替劳斯表。}{Take the higher of the previous two rows as $u$, the immediately preceding row as $v$, and use $v_1$ as pivot. Treat blank trailing entries as zero. Continue down to $s^0$ and count changes only in the first column. In the regular case an entirely positive first column gives strict Hurwitz stability. Positive coefficients alone are only a necessary condition.}
+\EX{普通三次：$p(s)=s^3+4s^2+5s+2$。先填 $(1,5)$、$(4,2)$；下一行首项是 $(4\cdot5-1\cdot2)/4=9/2$，最后行为常数项 $2$。
 \[
-\lim_{\delta\downarrow0}\ \sup_{\norm{x_0}<\delta}\ \sup_{t\ge t_0}\norm{x(t;t_0,x_0)}=0 :
+\begin{array}{c|cc}
+s^3&1&5\\ s^2&4&2\\ s^1&9/2&0\\ s^0&2&0
+\end{array}
 \]
-初值偏差越小，未来所有时刻的最坏偏差也越小。$\varepsilon$-$\delta$ 给出可计算半径，便于证明；极限形式把“关于初值和关于时间一致”的连续性压成一个对象，便于陈述一致稳定。$\sup_{t\ge t_0}$ 不能去掉：$\dot x=x$ 对每个固定 $t$ 都连续依赖初值，但原点不稳定。}{Stability is equivalent to the displayed limit: the smaller the initial deviation, the smaller the worst deviation over all future times. The $\varepsilon$--$\delta$ form gives computable radii; the limit form packages uniform continuity in the initial state, convenient for uniform statements. The supremum over $t\ge t_0$ cannot be dropped: $\dot x=x$ is continuous in initial data at each fixed $t$, yet the origin is unstable.}
+首列 $1,4,9/2,2$ 全正，零次变号，全部根在开左半平面。可用 $(s+1)^2(s+2)$ 复核。}{The first-column entries are $1,4,9/2,2$. There are no changes of sign or exceptional zeros; equivalently the factorization shows all roots are negative.}
 
-\EX{$\dot x=0$：解为常数，取 $\delta=\varepsilon$ 得稳定，但非零解不趋于零，故稳定不渐近。平面中心 $\dot x_1=x_2,\ \dot x_2=-x_1$：$x_1^2+x_2^2$ 为常数，取 $\delta=\varepsilon$ 得稳定；每条非零轨道是闭圆，不趋于原点，故不吸引。}{For $\dot x=0$ solutions are constant; $\delta=\varepsilon$ gives stability but nonzero solutions do not tend to zero. For the center $\dot x_1=x_2,\ \dot x_2=-x_1$, $x_1^2+x_2^2$ is constant and $\delta=\varepsilon$ gives stability; each nonzero orbit is a closed circle, not approaching the origin, so the origin is not attractive.}
-
-\subsection{吸引、渐近稳定与吸引域 | Attraction and asymptotic stability}
-\APS{若存在 $r>0$ 使 $\norm{x_0}<r$ 时解整体存在且 $\lim_{t\to\infty}x(t;t_0,x_0)=0$，称原点局部吸引；稳定加吸引称局部渐近稳定。吸引域
+\par\Needspace{10\baselineskip}
+\subsection{缺项、零主元和全零行：分开处理}
+\Topic{情况一：多项式缺项。只在对应的幂次位置补零}
+\APS{附件中的 $p(s)=s^4+3s+2$ 应写成 $s^4+0s^3+0s^2+3s+2$。所以首行是 $(1,0,2)$，第二行是 $(0,3,0)$。缺项处理完，再看劳斯表有无特殊情况；第二行虽以零开头，却还有一个 $3$，所以它\textbf{不是}全零行。}{The missing $s^3$ and $s^2$ terms produce zeros in their own slots. The second row contains $3$, so it is not an all-zero row.}
+\Topic{情况二：零主元。只换首项，保留同一行的其余数字}
+\APS{若一行第一项为 $0$、其余项有非零项，令这个首项暂为 $\varepsilon>0$，继续计算，最后读 $\varepsilon\to0^+$ 时各项的符号。仍以附件四次式为例：
 \[
-\mathcal B=\{x_0:\ x(t;t_0,x_0)\ \text{exists for all }t\ge t_0\ \text{and}\ \lim_{t\to\infty}x(t;t_0,x_0)=0\}
+\begin{array}{c|ccc}
+s^4 & 1 & 0 & 2\\
+s^3 & \varepsilon &3&0\\
+s^2 &-3/\varepsilon&2&0\\
+s^1 &3+2\varepsilon^2/3&0&0\\
+s^0 &2&0&0
+\end{array}
+\qquad
+\text{首列符号：}\quad +,\ +,\ -,\ +,\ + .
 \]
-若为 $\R^n$，称全局渐近稳定（此时原点必须稳定）。吸引只约束极限，稳定只约束全过程，两者独立。}{If for some $r>0$ every $\norm{x_0}<r$ gives a globally existing solution tending to zero, the origin is locally attractive; stability plus attractivity is local asymptotic stability. The basin is the displayed set; if it is all of $\R^n$, the origin is globally asymptotically stable (and must be stable). Attraction constrains only the limit, stability the whole transient; they are independent.}
-
-\EX{$\dot x=-x+x^2$：平衡点为 $0,1$，解为 $x(t)=\dfrac{x_0e^{-(t-t_0)}}{1-x_0+x_0e^{-(t-t_0)}}$。$x_0<1$ 时分母趋于 $1-x_0>0$，$x(t)\to0$；$x_0>1$ 时解有限时间爆破。故原点吸引域是 $(-\infty,1)$，被另一平衡点 $x=1$ 隔开：局部渐近稳定不能自动升级为全局。}{For $\dot x=-x+x^2$ the equilibria are $0,1$ and the solution is displayed. For $x_0<1$ the denominator tends to $1-x_0>0$ and $x(t)\to0$; for $x_0>1$ the solution blows up in finite time. Hence the basin is $(-\infty,1)$, separated by the other equilibrium at $x=1$: local asymptotic stability cannot be promoted to a global conclusion automatically.}
-
-\APS{吸引但不稳定也可能：Vinograd（1957）例子 $\dot x_1=x_1^2(x_2-x_1)+x_2^5,\ \dot x_2=x_2^2(x_2-2x_1)$ 的原点吸引却不稳定，存在任意接近原点的初值先离开固定邻域再返回。故“附近解都收敛”推不出“附近解始终在附近”，渐近稳定必须分别验证稳定与吸引（详见 Hahn/Vidyasagar）。}{Attraction without stability is possible: in Vinograd's (1957) example $\dot x_1=x_1^2(x_2-x_1)+x_2^5$, $\dot x_2=x_2^2(x_2-2x_1)$ the origin is attractive but not stable, since some nearby solutions first leave a fixed neighborhood and then return. Thus convergence of nearby solutions does not imply they stay nearby, and asymptotic stability requires checking both properties (see Hahn/Vidyasagar).}
-
-\subsection{指数稳定 | Exponential stability}
-\APS{若存在 $C\ge1$、$\lambda>0$、$r>0$ 使
-\FORMULA{指数稳定的衰减估计}{the exponential-decay estimate for exponential stability}
+$s^2$ 行首项是 $(\varepsilon\cdot0-1\cdot3)/\varepsilon$；$s^1$ 行首项是 $3-2\varepsilon/(-3/\varepsilon)$。两次变号，故有两个开右半平面根；如果它是系统特征多项式，系统不稳定。不能先令 $\varepsilon=0$ 再去除。}{Replace only the zero pivot by a small positive $\varepsilon$. The next pivots are $-3/\varepsilon$ and $3+2\varepsilon^2/3$. Read signs as $\varepsilon\to0^+$, without substituting zero into denominators. Two changes of sign give two right-half-plane roots.}
+\Topic{情况三：整行全零。用上一行造辅助多项式，再求导}
+\EX{取 $p(s)=s^3+2s^2+s+2$。最初 $s^3$ 行 $(1,1)$、$s^2$ 行 $(2,2)$，算得 $s^1$ 行 $(0,0)$。上一行标的是 $s^2$，故用同奇偶幂次写辅助多项式 $H(s)=2s^2+2$；求导 $H'(s)=4s$，用 $(4,0)$ 替换 $s^1$ 行：
 \[
-\norm{x(t;t_0,x_0)}\le C\norm{x_0}e^{-\lambda(t-t_0)},\qquad \forall\,t\ge t_0,\ \norm{x_0}<r,
+\begin{array}{c|cc}
+s^3&1&1\\s^2&2&2\\s^1&4&0\\s^0&2&0
+\end{array}
+\qquad
+p(s)=(s+2)(s^2+1).
 \]
-称原点指数稳定（$\lambda$ 为衰减率，$C$ 只影响常数）；对一切 $x_0$ 成立则全局。指数稳定蕴含渐近稳定并给出速度，反之不然。}{If the displayed estimate holds for some $C\ge1$, $\lambda>0$, $r>0$, the origin is exponentially stable ($\lambda$ is the decay rate, $C$ only affects the constant); if it holds for every $x_0$, the stability is global. Exponential stability implies asymptotic stability and gives a speed; the converse fails.}
-\READ{“The norm of x of t is bounded by C times the norm of x zero times e to the minus lambda times t minus t zero.”}
+此时首列没有变号，只说明没有右半平面根。\textbf{辅助多项式还有一对虚轴根 $\pm i$，所以不渐近稳定。}整行全零表示有关于原点对称的根组，不代表一定都是纯虚根；要另查辅助多项式。}{An all-zero row is replaced by the coefficients of the derivative of the auxiliary polynomial from the row above. Here $H(s)=2s^2+2$. Zero sign changes mean no right-half-plane roots, but the auxiliary polynomial has the imaginary pair $\pm i$; strict stability fails. An all-zero row indicates a symmetric root group, not necessarily imaginary roots only.}
+\ASK{为什么不能把缺掉的项直接删掉再排表？}{Why must a missing coefficient keep its position?}{劳斯表按幂次取系数，不是按非零系数的出现顺序取。挪位置会把别的幂次当成这一项，等于换了多项式。填好前两行之后，再判断是零主元还是整行全零。}{The array is indexed by powers, not by the order of nonzero terms. Shifting coefficients changes the polynomial. After filling the first two rows, check whether a zero pivot or an all-zero row occurs.}
 
-\APS{$\dot x=-x$ 取 $C=1,\lambda=1$ 得全局指数稳定。$\dot x=-x^3$ 的解为 $x_0/\sqrt{1+2x_0^2(t-t_0)}$，只有代数衰减；若它指数稳定，则 $1/\sqrt{1+2x_0^2\tau}\le Ce^{-\lambda\tau}$ 对一切小 $x_0>0$、$\tau\ge0$ 成立，固定 $\tau$ 令 $x_0\downarrow0$ 得 $1\le Ce^{-\lambda\tau}$，再令 $\tau\to\infty$ 矛盾。二维例子 $\dot x_1=-x_1^3,\ \dot x_2=-x_2$ 同样渐近但不指数（取 $x_2(0)=0$ 化归标量反例）。}{For $\dot x=-x$, $C=1,\lambda=1$ gives global exponential stability. For $\dot x=-x^3$, the solution $x_0/\sqrt{1+2x_0^2(t-t_0)}$ decays algebraically; if it were exponential, $1/\sqrt{1+2x_0^2\tau}\le Ce^{-\lambda\tau}$ for all small $x_0>0$ and $\tau\ge0$. Fixing $\tau$, letting $x_0\downarrow0$ gives $1\le Ce^{-\lambda\tau}$, and $\tau\to\infty$ is a contradiction. The planar example is analogous.}
+\section{李亚普诺夫方程 | The Lyapunov equation}
+\Loc{教材定位：§3.5，矩阵二次型与例 1，印刷页 pp.~74--77。教材记号为 $C=A^{\mathsf T}B+BA$；本文用 $B=P,C=-Q$，这样需要验证的是 $P>0,Q>0$。}
 
-\subsection{一致稳定与不一致渐近 | Uniform stability}
-\APS{对 $\dot x=f(t,x)$，若对每个 $\varepsilon>0$ 存在只依赖 $\varepsilon$（不依赖 $t_0$）的 $\delta$，使稳定定义对所有 $t_0$ 同时成立，称一致稳定；若还存在 $r>0$，使对每个 $\varepsilon>0$ 有统一 $T(\varepsilon)$，只要 $\norm{x_0}<r$ 就有 $\norm{x(t;t_0,x_0)}<\varepsilon$ 对一切 $t\ge t_0+T(\varepsilon)$、一切 $t_0$ 成立，称一致吸引；两者合称一致渐近稳定。指数估计中 $C,\lambda$ 不依赖 $t_0$ 时称一致指数稳定。自治系统的稳定自动一致，渐近自动一致渐近；“一致”主要对非自治系统有意义。}{For $\dot x=f(t,x)$, if for every $\varepsilon>0$ one $\delta(\varepsilon)$ works for all $t_0$, the origin is uniformly stable; a uniform $T(\varepsilon)$ for all $t_0$ and $\norm{x_0}<r$ gives uniform attractivity; together they give uniform asymptotic stability. If $C,\lambda$ are $t_0$-independent the stability is uniformly exponential. Autonomous systems are automatically uniform; “uniform” matters mainly for nonautonomous systems.}
-
-\EX{$\dot x=-x/(1+t)$，$t\ge0$：解为 $x(t_0)(1+t_0)/(1+t)$。因 $\abs{x(t)}\le\abs{x(t_0)}$，取 $\delta=\varepsilon$ 得一致稳定，且每个固定 $t_0$ 下 $x(t)\to0$；但固定时间 $T$ 后误差比例 $(1+t_0)/(1+t_0+T)\to1$（$t_0\to\infty$），无统一收敛时间，故渐近但不一致渐近。对比 $\dot x=-(1+\sin^2t)x$：$\abs{x(t)}\le\abs{x(t_0)}e^{-(t-t_0)}$，一致指数稳定。}{For $\dot x=-x/(1+t)$ the solution is $x(t_0)(1+t_0)/(1+t)$, so $\delta=\varepsilon$ gives uniform stability and $x(t)\to0$ for each fixed $t_0$. But after a fixed time $T$ the ratio $(1+t_0)/(1+t_0+T)\to1$ as $t_0\to\infty$, so no uniform convergence time exists. In contrast, $\dot x=-(1+\sin^2t)x$ gives $\abs{x(t)}\le\abs{x(t_0)}e^{-(t-t_0)}$: uniform exponential stability.}
-
-\subsection{不稳定与概念链 | Instability and the hierarchy}
-\APS{平衡点不稳定指它不是 Lyapunov 稳定，即
+\subsection{从二次型的导数得到矩阵方程}
+\APS{只讨论连续时间常系数实线性系统 $\dot x=Ax$。选择对称矩阵 $P$，设 $V(x)=x^{\mathsf T}Px$。对两个 $x$ 都求导，得到
 \[
-\exists\varepsilon_0>0:\quad\forall\delta>0\ \exists x_0,\ \norm{x_0}<\delta,\ \exists t\ge t_0,\ \norm{x(t;t_0,x_0)}\ge\varepsilon_0 .
+\dot V=(Ax)^{\mathsf T}Px+x^{\mathsf T}P(Ax)
+=x^{\mathsf T}(A^{\mathsf T}P+PA)x.
 \]
-无论初值多小，总有轨道最终离开某个固定邻域。不稳定不等于所有解发散：鞍点 $\dot x_1=x_1,\ \dot x_2=-x_2$ 中沿 $x_2$ 轴的解仍衰减，但原点不稳定；也不要求单调增长，可以是增幅振荡。}{\textbf{Instability.} An equilibrium is unstable if it is not Lyapunov stable, i.e. the displayed quantifiers hold: for some fixed $\varepsilon_0>0$ and every $\delta>0$, some initial state within $\delta$ eventually leaves the $\varepsilon_0$-neighborhood. Instability does not mean all solutions diverge: for the saddle $\dot x_1=x_1,\ \dot x_2=-x_2$ solutions on the $x_2$-axis still decay, yet the origin is unstable; nor is monotone growth required, since oscillations can grow.}
-
-\APS{概念链与反例：指数稳定 $\Rightarrow$ 渐近稳定 $\Rightarrow$ 稳定；稳定不渐近：$\dot x=0$、平面中心；渐近不指数：$\dot x=-x^3$；吸引不稳定：Vinograd 例子；渐近但不一致渐近：$\dot x=-x/(1+t)$。证明更强的结论必须付出额外条件。}{Chain and counterexamples: exponential $\Rightarrow$ asymptotic $\Rightarrow$ stable; stable not asymptotic: $\dot x=0$, planar center; asymptotic not exponential: $\dot x=-x^3$; attractive not stable: Vinograd; asymptotic not uniformly asymptotic: $\dot x=-x/(1+t)$. Stronger conclusions need extra hypotheses.}
-
-\APS{本节概念可整理成一张对照表（面试时按“条件—反例”快速复述）：}{The notions of this section can be summarized in a table, useful for quickly recalling “condition versus counterexample” in an interview:}
-\begin{center}\small
-\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.06}
-\begin{tabular}{p{2.5cm}p{8.4cm}p{4.8cm}}
-\hline
-\textbf{概念 Concept} & \textbf{关键条件 Condition} & \textbf{反例或说明 Note}\\
-\hline
-稳定 & 初值充分近则永远在 $\varepsilon$ 内；$V$ 正定、$\dot V\le0$ 可保证 & 中心：稳定但不收敛\\
-渐近稳定 & 稳定 $+$ 附近解收敛；$\dot V$ 负定或 LaSalle & Vinograd：吸引但不稳定\\
-指数稳定 & $c_1\norm{x}^2\le V\le c_2\norm{x}^2$、$\dot V\le-c_3\norm{x}^2$ & $\dot x=-x^3$：渐近但不指数\\
-一致渐近稳定 & $\delta$ 与收敛时间 $T$ 都不依赖初始时刻 $t_0$ & $\dot x=-x/(1+t)$：不一致渐近\\
-不稳定 & 存在 $\varepsilon_0$，任意小初值都能逃出 & 鞍点；$\dot x=x$；$\dot x=x^2$（爆破）\\
-\hline
-\end{tabular}
-\end{center}
-\EN{The table pairs each notion with its key condition and a counterexample: a center is stable but not attractive; Vinograd's example is attractive but not stable; $\dot x=-x^3$ is asymptotically but not exponentially stable; $\dot x=-x/(1+t)$ is asymptotically but not uniformly asymptotically stable; saddles, $\dot x=x$ and finite-time blow-up in $\dot x=x^2$ are unstable.}
-
-
-\ASK{稳定、渐近稳定和指数稳定有什么区别？}{What is the difference between stability, asymptotic stability and exponential stability?}{稳定只要求初值足够近时解始终留在任意给定的 $\varepsilon$ 邻域内；渐近稳定再加“附近的解趋于平衡点”；指数稳定进一步要求误差按 $Ce^{-\lambda(t-t_0)}$ 衰减。链为指数 $\Rightarrow$ 渐近 $\Rightarrow$ 稳定，逆命题分别由 $\dot x=-x^3$、中心、Vinograd 例子否定。}{Stability requires nearby solutions to stay inside any given $\varepsilon$-neighborhood; asymptotic stability adds convergence to the equilibrium; exponential stability further requires decay like $Ce^{-\lambda(t-t_0)}$. The chain is exponential $\Rightarrow$ asymptotic $\Rightarrow$ stable, with converses refuted by $\dot x=-x^3$, a center, and the Vinograd example.}
-
-\section{Lyapunov 直接法 | Lyapunov's direct method}
-\noindent\textbf{思路。} 稳定性通常无法靠显式解判断。Lyapunov 直接法找一个标量函数 $V(x)$ 充当“广义能量”，衡量偏离平衡点的程度，并计算它沿轨迹的变化率：若 $V$ 随距离增加、沿解不增加，状态就爬不出相应的子水平集。$V$ 不必是真实能量，但正定性与导数符号必须逐项验证。\par\noindent{\textbf{Idea.} Stability is usually not decided by explicit solutions. Lyapunov's direct method chooses a scalar $V(x)$ as a generalized energy measuring deviation from equilibrium and computes its rate of change along trajectories: if $V$ grows with distance but not in time, the state cannot escape the corresponding sublevel set. $V$ need not be physical energy, but definiteness and derivative signs must be verified.}
-
-\APS{若 $V(0)=0$ 且邻域内 $x\ne0$ 时 $V(x)>0$，称 $V$ 局部正定（全空间成立则全局正定）。半正定只要求 $V\ge0$；负定、半负定对 $-V$ 定义。若 $V(x)\to\infty$ 随 $\norm{x}\to\infty$，称径向无界，它保证有界子水平集不向无穷延伸。比较函数：连续严格递增且 $\alpha(0)=0$ 的 $\alpha$ 属于 $\mathcal K$ 类；若 $\alpha(r)\to\infty$（$r\to\infty$），属于 $\mathcal K_\infty$。基本引理：存在 $\alpha_1,\alpha_2\in\mathcal K$，使连续正定 $V$ 满足 $\alpha_1(\norm{x})\le V(x)\le\alpha_2(\norm{x})$；全局正定且径向无界时可取 $\mathcal K_\infty$ 函数并在全空间成立。这把“正定”转化为可用 $\norm{x}$ 运算的不等式，是严格证明的通用语言。}{If $V(0)=0$ and $V(x)>0$ for nonzero nearby $x$, $V$ is locally positive definite (globally if on all of $\R^n$); positive semidefinite only requires $V\ge0$; negative definite and semidefinite are defined for $-V$. If $V(x)\to\infty$ as $\norm{x}\to\infty$, $V$ is radially unbounded, keeping bounded sublevel sets bounded. Continuous strictly increasing $\alpha$ with $\alpha(0)=0$ is of class $\mathcal K$; if $\alpha(r)\to\infty$ as $r\to\infty$, it is of class $\mathcal K_\infty$. For a continuous positive-definite $V$ there exist $\alpha_1,\alpha_2\in\mathcal K$ with $\alpha_1(\norm{x})\le V(x)\le\alpha_2(\norm{x})$; if globally positive definite and radially unbounded, class $\mathcal K_\infty$ functions work globally. This converts definiteness into inequalities in $\norm{x}$.}
-
-\APS{沿轨线的导数由链式法则给出：
-\FORMULA{自治系统中 Lyapunov 函数的沿轨线导数}{derivative of a Lyapunov function along an autonomous trajectory}
+因此先选实对称正定 $Q$（初学可取 $I$），再要求改变率恰为 $-x^{\mathsf T}Qx$：
 \[
-\dot V(x)=\nabla V(x)^{\mathsf T}f(x).
+\boxed{A^{\mathsf T}P+PA=-Q.}
 \]
-几何上 $\dot V<0$ 表示轨线由外向内穿过等值面 $V=c$ 时 $V$ 减小，$\dot V=0$ 表示相切；因此“$V$ 正定、$\dot V\le0$”把轨线限制在 $\{V\le V(x_0)\}$ 内。$\dot V$ 依赖于系统：同一个 $V$ 换一个方程就有不同的 $\dot V$。}{\textbf{Orbital derivative.} The derivative along trajectories is the displayed chain rule. Geometrically, $\dot V<0$ means $V$ decreases as the orbit crosses a level set $V=c$ from outside to inside, and $\dot V=0$ means tangency; hence $V$ positive definite with $\dot V\le0$ confines orbits to $\{V\le V(x_0)\}$. $\dot V$ depends on the system: the same $V$ has a different derivative for a different equation.}
+这里 $P>0$ 指 $x^{\mathsf T}Px>0$ 对所有 $x\ne0$ 成立，不是说 $P$ 的元素全都大于零。}{For $\dot x=Ax$, differentiating $V=x^{\mathsf T}Px$ gives $x^{\mathsf T}(A^{\mathsf T}P+PA)x$. Prescribing this as $-x^{\mathsf T}Qx$ yields the Lyapunov equation. Start with a positive definite $Q$, often the identity, and verify that the resulting symmetric $P$ is positive definite as a quadratic form.}
+\APS{\textbf{判据。} $A$ 是 Hurwitz，当且仅当对每个对称 $Q>0$，方程有唯一对称正定解 $P$。验证时，找到\textbf{一对} $Q>0$、$P>0$ 满足等式就够了。若 $P,Q>0$，记 $\mu=\lambda_{\min}(Q)/\lambda_{\max}(P)>0$，则 $\dot V\le-\mu V$，所以 $V(t)\le V(0)e^{-\mu t}$；再用 $V$ 与 $\norm{x}^2$ 的上下界得到全局指数稳定。反方向可取 $P=\int_0^\infty e^{A^{\mathsf T}t}Qe^{At}\,dt$，Hurwitz 保证积分收敛。}{A Hurwitz matrix gives a unique symmetric positive definite solution for each symmetric positive definite $Q$. For certification, one such pair is enough. The inequality $\dot V\le-\mu V$ yields exponential decay and comparison with $\|x\|^2$ gives global exponential stability. The convergent integral displayed above provides the converse construction.}
 
-\EX{$V=x_1^2+x_2^2$ 全局正定、径向无界；$V=x_1^2-x_2^2$ 不定号；$V=x_1^2$ 半正定且在 $x_1=0$ 上为零。中心 $\dot x_1=x_2,\dot x_2=-x_1$ 取 $V=x_1^2+x_2^2$ 得 $\dot V=0$，沿圆轨道 $V$ 为常数。}{$V=x_1^2+x_2^2$ is globally positive definite and radially unbounded; $V=x_1^2-x_2^2$ is indefinite; $V=x_1^2$ is positive semidefinite and vanishes on $x_1=0$. For the center $\dot x_1=x_2,\dot x_2=-x_1$, $V=x_1^2+x_2^2$ gives $\dot V=0$, constant on circular orbits.}
-
-\subsection{稳定性定理、渐近性与指数判据 | Stability, asymptotic and exponential criteria}
-\APS{\textbf{定理（稳定）。} 设 $f$ 在原点邻域 $D$ 内局部 Lipschitz、$f(0)=0$。若 $C^1$ 函数 $V$ 满足 $V(0)=0$、$V$ 在 $D$ 内正定、沿轨线 $\dot V\le0$，则原点是 Lyapunov 稳定的。}{\textbf{Theorem (stability).} Let $f$ be locally Lipschitz near the origin with $f(0)=0$. If a $C^1$ function $V$ satisfies $V(0)=0$, is positive definite on $D$, and $\dot V\le0$ along trajectories, then the origin is Lyapunov stable.}
-
-\APS{\textbf{证明。} 取 $\varepsilon>0$ 使闭球 $\bar B_\varepsilon\subset D$。$V$ 在紧集 $\{\norm{x}=\varepsilon\}$ 上正且连续，故 $m=\min_{\norm{x}=\varepsilon}V(x)>0$。由连续性存在 $\delta>0$ 使 $\norm{x_0}<\delta$ 时 $V(x_0)<m$。此时只要解存在就有 $V(x(t))\le V(x_0)<m$；若某时刻 $\norm{x(t)}=\varepsilon$ 则 $V(x(t))\ge m$，矛盾，故 $\norm{x(t)}<\varepsilon$。子水平集 $\{V\le V(x_0)\}$ 为 $D$ 内紧集且正向不变，解可延拓到所有 $t\ge t_0$。}{Take $\varepsilon>0$ with $\bar B_\varepsilon\subset D$. Since $V$ is positive and continuous on the compact set $\{\norm{x}=\varepsilon\}$, $m=\min V>0$ there; by continuity, $\norm{x_0}<\delta$ gives $V(x_0)<m$. Then $V(x(t))\le V(x_0)<m$ while the solution exists; if $\norm{x(t)}=\varepsilon$ then $V\ge m$, a contradiction. Hence $\norm{x(t)}<\varepsilon$; the compact positively invariant sublevel set gives global continuation.}
-
-\APS{\textbf{定理（渐近稳定）。} 在稳定性定理条件下，若进一步 $\dot V$ 在 $D$ 内负定（$x\ne0$ 时 $\dot V(x)<0$），则原点局部渐近稳定。证明思路：稳定性由前一定理；$V(x(t))$ 单调不增非负，趋于 $c\ge0$。若 $c>0$，$V$ 连续且 $V(0)=0$ 使轨线不能进入原点附近，于是存在 $a>0$ 使 $\norm{x(t)}\ge a$；又 $\norm{x(t)}<\varepsilon$，轨线留在紧环域内，其上 $\dot V\le-b<0$，迫使 $V\to-\infty$，与 $V\ge0$ 矛盾。故 $c=0$，由正定性得 $x(t)\to0$。}{Under the stability hypotheses, if $\dot V$ is negative definite on $D$ the origin is locally asymptotically stable. The nonincreasing nonnegative $V(x(t))$ tends to $c\ge0$; if $c>0$ the trajectory stays in a compact annulus where $\dot V\le-b<0$, forcing $V\to-\infty$, a contradiction. Hence $c=0$ and positive definiteness gives $x(t)\to0$.}
-
-\APS{\textbf{指数判据。} 若存在 $c_1,c_2,c_3>0$ 使 $c_1\norm{x}^2\le V(x)\le c_2\norm{x}^2$、$\dot V(x)\le-c_3\norm{x}^2$，则原点指数稳定，且
+\subsection{算例：选 \texorpdfstring{$Q=I$}{Q=I}，按矩阵对应位置列式}
+\EX{教材例 1 的矩阵是 $A=\begin{pmatrix}-1&1\\2&-3\end{pmatrix}$。设 $P=\begin{pmatrix}p&r\\r&q\end{pmatrix}$；选 $Q=I$，避免把已知矩阵与待求矩阵混在一起。先乘矩阵，再逐项对比：
 \[
-\norm{x(t)}\le\sqrt{\frac{c_2}{c_1}}\,\norm{x_0}\exp\Bigl(-\frac{c_3}{2c_2}(t-t_0)\Bigr).
-\]
-推导：$\dot V\le-\frac{c_3}{c_2}V$ 给出 $V(t)\le V(x_0)e^{-(c_3/c_2)(t-t_0)}$，再用 $c_1\norm{x}^2\le V$。这是线性系统与局部线性化最常用的形式。}{\textbf{Exponential criterion.} If positive $c_1,c_2,c_3$ satisfy the displayed quadratic bounds and $\dot V\le-c_3\norm{x}^2$, the origin is exponentially stable with the displayed estimate. Derivation: $\dot V\le-\frac{c_3}{c_2}V$ gives $V(t)\le V(x_0)e^{-(c_3/c_2)(t-t_0)}$, then $c_1\norm{x}^2\le V$ gives the norm bound. This is the form most used for linear systems and local linearization.}
-
-\EX{课件二维系统 $\dot x_1=-x_1+x_1x_2^2$、$\dot x_2=-2x_1^2x_2-x_2$：取 $V=(x_1^2+x_2^2)/2$（全局正定、径向无界），
-\[
-\dot V=-x_1^2-x_2^2-x_1^2x_2^2\le-(x_1^2+x_2^2)=-2V,
-\]
-故 $\norm{x(t)}\le e^{-(t-t_0)}\norm{x(t_0)}$：原点全局指数稳定。}{The lecture planar system $\dot x_1=-x_1+x_1x_2^2$, $\dot x_2=-2x_1^2x_2-x_2$ with $V=(x_1^2+x_2^2)/2$ (globally positive definite and radially unbounded) gives $\dot V\le-2V$, hence $\norm{x(t)}\le e^{-(t-t_0)}\norm{x(t_0)}$: the origin is globally exponentially stable.}
-
-\EX{$\dot x=-x-x^3$：$V=x^2/2$ 给出 $\dot V=-x^2-x^4\le-x^2=-2V$，全局指数稳定，衰减率至少 $1$。对比 $\dot x=-x^3$ 只有 $\dot V=-2V^2$，控制不住线性项，只能得到代数衰减。}{For $\dot x=-x-x^3$, $V=x^2/2$ gives $\dot V=-x^2-x^4\le-x^2=-2V$: globally exponentially stable with rate at least $1$. In contrast $\dot x=-x^3$ gives only $\dot V=-2V^2$, so the decay is algebraic.}
-
-\APS{\textbf{全局定理。} 若 $V:\R^n\to\R$ 连续可微、全局正定、径向无界，且 $\dot V<0$ 对一切 $x\ne0$ 成立，则原点全局渐近稳定。证明：对任意 $x_0$，子水平集 $\Omega=\{V\le V(x_0)\}$ 有界闭、正向不变，解整体存在并留在 $\Omega$ 内；$V$ 单调下降趋于 $c\ge0$。若 $c>0$，轨线留在紧环域内，$\dot V$ 有上界 $-b<0$，迫使 $V\to-\infty$，矛盾；故 $c=0$，再由正定性得 $x(t)\to0$。径向无界性不是装饰：$V=x_1^2/(1+x_1^2)+x_2^2$ 正定但不径向无界，子水平集可能在 $x_1$ 方向延伸到无穷，“$V\le V(x_0)$”就给不出 $\norm{x}$ 的一致界，证明断裂。}{If $V$ is $C^1$, globally positive definite and radially unbounded, with $\dot V<0$ for $x\ne0$, the origin is globally asymptotically stable. For any $x_0$ the sublevel set is compact and invariant, so the solution exists globally; $V$ decreases to $c\ge0$. If $c>0$ the trajectory stays in a compact annulus where $\dot V\le-b<0$, forcing $V\to-\infty$, a contradiction; hence $c=0$ and $x(t)\to0$. Radial unboundedness is essential: $V=x_1^2/(1+x_1^2)+x_2^2$ has unbounded sublevel sets, so $V\le V(x_0)$ gives no uniform bound and the proof breaks.}
-
-\EX{$\dot x=-x^3$：$V=x^2/2$ 全局正定、径向无界，$\dot V=-x^4<0$（$x\ne0$），故全局渐近稳定，但不指数稳定（第 2 节）：吸引域大小与收敛速度是两个独立维度。}{For $\dot x=-x^3$, $V=x^2/2$ is globally positive definite and radially unbounded with $\dot V=-x^4<0$ for $x\ne0$, so the origin is globally asymptotically stable but not exponentially stable (Section 2): the size of the basin and the speed of convergence are independent.}
-
-\subsection{不稳定性判据与构造技巧 | Instability criteria and construction}
-\APS{\textbf{判据一（指数增长）。} 设 $V(0)=0$ 且在原点任意小邻域内都有 $V>0$ 的点；若沿轨线 $\dot V\ge\lambda V$（$\lambda>0$），则从这些点出发 $V(x(t))\ge V(x_0)e^{\lambda(t-t_0)}$。若原点稳定，近处解应留在 $V$ 有界的小邻域内，指数增长与有界性矛盾，故不稳定。}{\textbf{Criterion 1 (exponential growth).} Let $V(0)=0$ and suppose every neighborhood of the origin contains points with $V>0$. If $\dot V\ge\lambda V$ with $\lambda>0$, then $V(x(t))\ge V(x_0)e^{\lambda(t-t_0)}$ from such points. If the origin were stable, nearby solutions would stay where $V$ is bounded; exponential growth contradicts this, so the origin is unstable.}
-
-\APS{\textbf{判据二（Chetaev）。} 设 $V(0)=0$ 且原点任意小邻域内有 $V>0$ 的点；若在 $U=\{V>0\}$ 上沿轨线恒有 $\dot V>0$，则原点不稳定。证明：若稳定，从 $V>0$ 的小初值出发的轨线留在小邻域和 $U$ 内，$V$ 有界递增收敛到 $L>0$；其 $\omega$-极限集不变且 $V\equiv L$，但 $\dot V>0$ 迫使 $V$ 沿该不变集增加，矛盾。注意 $V$ 不必正定，与稳定性定理假设相反。}{\textbf{Criterion 2 (Chetaev).} Let $V(0)=0$ and suppose every neighborhood of the origin contains points with $V>0$. If $\dot V>0$ along trajectories on $U=\{V>0\}$, the origin is unstable. Proof: if it were stable, a trajectory from a small point with $V>0$ would stay in a small neighborhood and in $U$, so the bounded increasing $V$ would converge to $L>0$; its $\omega$-limit set is invariant with $V\equiv L$, but $\dot V>0$ forces $V$ to increase along it, a contradiction. Note $V$ need not be positive definite, the opposite of the stability theorem.}
-
-\EX{课件系统 $\dot x_1=x_1+2x_2+x_1x_2^2$、$\dot x_2=2x_1+x_2-x_1^2x_2$，取不定号 $V=x_1^2-x_2^2$（$V>0$ 的点如 $(x_1,0)$ 任意接近原点），则 $\dot V=2V+4x_1^2x_2^2\ge2V$，由判据一（$\lambda=2$）原点不稳定。鞍点 $\dot x_1=x_1,\dot x_2=-x_2$ 取 $V=x_1^2-x_2^2$ 得 $\dot V=2x_1^2+2x_2^2>0$（非零点），由 Chetaev 判据原点不稳定。这说明 $V$ 不定号但 $\dot V>0$ 可证不稳定；$V$ 不定号且 $\dot V<0$ 则什么也证明不了。}{The lecture system $\dot x_1=x_1+2x_2+x_1x_2^2$, $\dot x_2=2x_1+x_2-x_1^2x_2$ with the indefinite $V=x_1^2-x_2^2$ gives $\dot V=2V+4x_1^2x_2^2\ge2V$, so Criterion 1 with $\lambda=2$ proves instability. For the saddle $\dot x_1=x_1,\dot x_2=-x_2$ with $V=x_1^2-x_2^2$, $\dot V=2x_1^2+2x_2^2>0$ at nonzero points, so Chetaev's criterion proves instability. Thus indefinite $V$ with $\dot V>0$ can prove instability, while indefinite $V$ with $\dot V<0$ proves nothing.}
-
-\APS{\textbf{构造技巧。} 线性系统先试二次型 $V=x^{\mathsf T}Px$，$P$ 由 Lyapunov 方程定（第 5 节）；力学/电路系统试能量；方程按坐标拆分时取 $V=\sum_i\phi_i(x_i)$ 或 $V=\int_0^{x_1}f(u)\,du+x_2^2/2$，选 $\phi_i$ 抵消交叉项；变量梯度法先设 $\nabla V=g(x)$，用可积条件 $\partial g_i/\partial x_j=\partial g_j/\partial x_i$ 再调参数使 $\dot V=g^{\mathsf T}f$ 负定；Barbashin 公式 $P=\int_0^\infty e^{A^{\mathsf T}t}Qe^{At}dt$ 给出 Hurwitz 情形的正定解。找到候选函数后必须检查正定性（或 Chetaev 条件）、$\dot V$ 符号、子水平集紧性与正向不变性、结论局部还是全局、非自治时有无与 $t$ 无关的上下界。只看“像能量”不构成证明。}{Try $V=x^{\mathsf T}Px$ for linear systems, with $P$ from the Lyapunov equation; energy for mechanical and circuit systems; $V=\sum_i\phi_i(x_i)$ or $\int_0^{x_1}f(u)du+x_2^2/2$ for separable equations, choosing $\phi_i$ to cancel cross terms; the variable-gradient method with integrability conditions; Barbashin's formula. Then check definiteness (or Chetaev), the sign of $\dot V$, compactness and invariance of sublevel sets, local versus global, and uniform bounds in the nonautonomous case.}
-
-\subsection{逐步例子与常见错误 | Worked example and common pitfalls}
-\APS{$\dot x=-x+x^2$ 的平衡点为 $0,1$。取 $V=x^2/2$，$\dot V=-x^2+x^3$。当 $\abs{x}\le1/2$ 时 $\abs{x^3}\le\frac12x^2$，故 $\dot V\le-\frac12x^2=-V$。区间 $[-\frac12,\frac12]$ 正向不变：$x=\frac12$ 处 $\dot x<0$、$x=-\frac12$ 处 $\dot x>0$，均指向内部。由比较引理 $V(t)\le V(0)e^{-t}$，即 $\abs{x(t)}\le\abs{x(0)}e^{-t/2}$：原点局部指数稳定，$[-\frac12,\frac12]$ 是吸引域内估计（真实吸引域 $(-\infty,1)$，Lyapunov 估计偏保守）。}{\textbf{Worked example.} For $\dot x=-x+x^2$ the equilibria are $0,1$. With $V=x^2/2$, $\dot V=-x^2+x^3$. For $\abs{x}\le1/2$, $\abs{x^3}\le\frac12x^2$, hence $\dot V\le-\frac12x^2=-V$. The interval $[-\frac12,\frac12]$ is positively invariant ($\dot x<0$ at $x=\frac12$, $\dot x>0$ at $x=-\frac12$). The comparison lemma gives $V(t)\le V(0)e^{-t}$, i.e. $\abs{x(t)}\le\abs{x(0)}e^{-t/2}$: the origin is locally exponentially stable and $[-\frac12,\frac12]$ is an inner estimate of the basin (the true basin is $(-\infty,1)$; Lyapunov estimates are conservative).}
-
-\APS{\textbf{常见错误。} 第一，$\dot V\le0$ 只证明稳定不证明收敛（中心）；第二，$\dot V<0$ 但 $V$ 不正定不能证明稳定（Chetaev 例子）；第三，$\dot V$ 负定只在子集上成立时只能得较弱结论，通常用 LaSalle；第四，非自治时必须检查 $V$ 有无与 $t$ 无关的上下界，且求导不能漏 $\partial V/\partial t$；第五，Lyapunov 定理是充分条件，系统渐近稳定并不保证所选的简单 $V$ 满足条件，逆定理（Massera 等）只保证存在某个 Lyapunov 函数，通常非构造。}{First, $\dot V\le0$ proves stability but not convergence (center). Second, $\dot V<0$ with $V$ not positive definite proves no stability (Chetaev). Third, negative definiteness only on a subset gives weaker conclusions, usually via LaSalle. Fourth, in nonautonomous systems check time-independent bounds and do not omit $\partial V/\partial t$. Fifth, Lyapunov theorems are sufficient; converse theorems (Massera) are usually nonconstructive.}
-
-\ASK{Lyapunov 直接法的核心是什么？}{What is the main idea of Lyapunov's direct method?}{不必求显式解，而是构造类似能量的正定函数并考察它沿解的变化：$V$ 不增表示解受控；$\dot V$ 负定给出渐近稳定；若 $V$ 还能被 $\norm{x}^2$ 上下夹住，则给出指数稳定。}{One does not need explicit solutions. Construct a positive-definite energy-like function and study its change along trajectories: nonincreasing $V$ controls the motion; negative-definite $\dot V$ gives asymptotic stability; if $V$ is sandwiched by multiples of $\norm{x}^2$, exponential stability follows.}
-
-\ASK{若 $\dot V$ 只是半负定，能否推出渐近稳定？}{Does a negative-semidefinite $\dot V$ imply asymptotic stability?}{不能直接推出。半负定只说明 $V$ 不增加，轨迹可能停在 $\dot V=0$ 的非零集合里（中心、阻尼振子的 $p=0$ 直线），需要 LaSalle 原理或其他条件证明收敛。反之，$\dot V$ 负定但 $V$ 不正定也不能用稳定性定理。}{Not directly. Negative semidefiniteness only says that $V$ does not increase; trajectories may remain in a nonzero subset of $\{\dot V=0\}$ (a center, or the line $p=0$ for a damped oscillator), and LaSalle's principle or another argument is needed. Conversely, negative-definite $\dot V$ with $V$ not positive definite does not allow the stability theorem either.}
-
-\section{LaSalle 不变性原理 | LaSalle's invariance principle}
-\APS{\textbf{定理。} 设 $\Omega\subset D$ 是自治系统 $\dot x=f(x)$ 的紧正向不变集，$V:D\to\R$ 连续可微且沿轨线在 $\Omega$ 上 $\dot V\le0$。令 $E=\{x\in\Omega:\dot V(x)=0\}$，$M$ 为 $E$ 中最大的正向不变集，则从 $\Omega$ 出发的每个解满足 $\operatorname{dist}(x(t),M)\to0$。说明：$V$ 不必正定；$\Omega$ 紧保证解整体存在且有界；$M$ 不是 $E$ 本身，而是 $E$ 中能容纳整条轨线的最大子集。}{Let $\Omega\subset D$ be compact and positively invariant for $\dot x=f(x)$, and let $V$ be continuously differentiable with $\dot V\le0$ on $\Omega$. Set $E=\{x\in\Omega:\dot V(x)=0\}$ and let $M$ be the largest positively invariant set in $E$. Then every solution starting in $\Omega$ satisfies $\operatorname{dist}(x(t),M)\to0$. Remarks: $V$ need not be positive definite; compactness gives global bounded solutions; $M$ is the largest subset of $E$ that can contain a whole trajectory.}
-
-\APS{\textbf{证明思路。} 解留在紧集 $\Omega$ 内，$V(x(t))$ 单调不增有下界，故 $V\to V_\infty$。若 $y\in\omega(x_0)$，沿某 $t_k\to\infty$ 有 $x(t_k)\to y$，故 $V(y)=V_\infty$；$\omega$-极限集不变，其上的轨线 $V\equiv V_\infty$，于是 $\dot V\equiv0$，$y\in E$，即 $\omega(x_0)\subset M$。若 $\operatorname{dist}(x(t),M)$ 不趋于零，则由紧性可得 $\omega$-极限点 $y\notin M$，矛盾。}{\textbf{Proof idea.} The solution stays in the compact set $\Omega$, and the nonincreasing bounded-below $V(x(t))$ tends to some $V_\infty$. For $y\in\omega(x_0)$ with $x(t_k)\to y$, continuity gives $V(y)=V_\infty$; the $\omega$-limit set is invariant and $V\equiv V_\infty$ on its trajectories, hence $\dot V\equiv0$ and $y\in E$, so $\omega(x_0)\subset M$. If $\operatorname{dist}(x(t),M)$ did not tend to zero, compactness would give an $\omega$-limit point outside $M$, a contradiction.}
-
-\APS{\textbf{推论与吸引域估计。} 若 $V$ 正定、$\dot V\le0$，且存在 $c>0$ 使 $\Omega_c=\{V\le c\}$ 紧、含于定义域、其中 $E$ 的最大不变集只有原点，则 $\Omega_c$ 含于吸引域；若 $V$ 径向无界，则对每个 $c$ 成立，得全局渐近稳定。步骤：找 $V$ 使 $\dot V\le0$；选 $c$ 使 $\Omega_c$ 紧；求 $E$；在 $E$ 上补充“轨迹不能离开 $E$”求 $M$；若 $M=\{0\}$ 则 $\Omega_c\subset\mathcal B$。常见错误是把 $E$ 当作 $M$：阻尼振子的 $E=\{p=0\}$ 是整条直线，还需 $\dot p=0$ 才缩到原点。}{If $V$ is positive definite, $\dot V\le0$, and for some $c>0$ the set $\Omega_c=\{V\le c\}$ is compact, inside the domain, and its largest invariant subset of $E$ is the origin, then $\Omega_c$ lies in the basin; if $V$ is radially unbounded this holds for every $c$, giving global asymptotic stability. Procedure: find $V$; choose $c$ making $\Omega_c$ compact; compute $E$; add the condition that trajectories cannot leave $E$; if $M=\{0\}$ then $\Omega_c$ is in the basin. A common mistake is to identify $E$ with $M$: for the oscillator $E=\{p=0\}$ is a line and one also needs $\dot p=0$.}
-
-\EX{阻尼质量块 $\dot q=v$，$m\dot v=-kq-cv$（$m,k,c>0$），能量 $V=(kq^2+mv^2)/2$ 正定、径向无界，
-\[
-\dot V=kqv+v(-kq-cv)=-cv^2\le0 .
-\]
-$E=\{v=0\}$；留在其中还需 $\dot v=-kq/m=0$，故 $M=\{0\}$，LaSalle 给出原点全局渐近稳定。因系统线性，全局渐近稳定与全局指数稳定等价（第 5 节）。力学上就是“能量不增、阻尼耗散”。}{For the damped mass $\dot q=v$, $m\dot v=-kq-cv$ ($m,k,c>0$), the energy $V=(kq^2+mv^2)/2$ is positive definite and radially unbounded, with $\dot V=-cv^2\le0$. $E=\{v=0\}$; staying there requires $\dot v=-kq/m=0$, so $M=\{0\}$ and LaSalle gives global asymptotic stability. Since the system is linear, this is equivalent to global exponential stability (Section 5). Mechanically, energy does not increase and damping dissipates it.}
-
-\APS{\textbf{阻尼单摆。} 归一化方程 $\dot\theta=\omega$、$\dot\omega=-\sin\theta-\gamma\omega$（$\gamma>0$），能量 $H=\frac12\omega^2+(1-\cos\theta)$ 正定、径向无界，$\dot H=-\gamma\omega^2\le0$。$E=\{\omega=0\}$；留在 $E$ 中需 $\dot\theta=0$（$\theta$ 常数）且 $\dot\omega=-\sin\theta=0$，故 $\theta=k\pi$，$M=\{(k\pi,0)\}$，每条轨线收敛到某个平衡点。偶数 $k$ 为稳定焦点（Jacobian $\begin{pmatrix}0&1\\-1&-\gamma\end{pmatrix}$，$\lambda^2+\gamma\lambda+1=0$，实部 $-\gamma/2<0$），奇数 $k$ 为鞍点（$\lambda^2+\gamma\lambda-1=0$，一正一负）。能量面 $H=2$ 通过 $(\pm\pi,0)$，是分界线；$H<2$ 的紧子水平集内只有 $(0,0)$，故
-\[
-\{(\theta,\omega):\ \tfrac12\omega^2+1-\cos\theta<2\}\cap\{-\pi<\theta<\pi\}
-\]
-是 $(0,0)$ 吸引域的内估计，实际上就是吸引域（分界线为边界）。}{The energy surface $H=2$ through $(\pm\pi,0)$ is the separatrix; since the compact sublevel set $H<2$ contains only $(0,0)$, the displayed region with $-\pi<\theta<\pi$ is an inner estimate of the basin of $(0,0)$, in fact equal to it with the separatrix as boundary. For the normalized pendulum the energy is positive definite and radially unbounded, $E=\{\omega=0\}$ forces $\theta=k\pi$, so every trajectory converges to an equilibrium: even $k$ a stable focus (Jacobian $\begin{pmatrix}0&1\\-1&-\gamma\end{pmatrix}$, real parts $-\gamma/2$), odd $k$ a saddle. The separatrix is $H=2$.}
-
-\EX{半稳定线性系统 $\dot x_1=0,\ \dot x_2=-x_2$：$V=x_1^2+x_2^2$ 给出 $\dot V=-2x_2^2\le0$；$E=\{x_2=0\}$ 且 $E$ 上 $\dot x_2=0$，故 $M=E$。LaSalle 只给出收敛到某个 $(x_1(0),0)$，不是原点；原点稳定但不渐近稳定。这说明 $M$ 不是单点时不能升级为渐近稳定。}{For the semistable linear system $\dot x_1=0,\ \dot x_2=-x_2$, $V=x_1^2+x_2^2$ gives $\dot V=-2x_2^2\le0$; $E=\{x_2=0\}$ and $\dot x_2=0$ on $E$, so $M=E$. LaSalle only gives convergence to some $(x_1(0),0)$, not the origin; the origin is stable but not asymptotically stable. When $M$ is not a single point, LaSalle cannot be upgraded to asymptotic stability.}
-
-\APS{为什么不能直接用渐近稳定性定理？因为该定理要求 $\dot V$ 负定，而阻尼振子和单摆的 $\dot V=-cv^2$（或 $-\gamma\omega^2$）在速度为零的整条线上取零，不是负定的。LaSalle 的补救是不要求逐点严格负，而承认轨迹可能进入 $E$，再用系统方程判断 $E$ 内是否允许运动：振子中迫使 $q=0$，单摆中迫使 $\theta=k\pi$。}{Why not apply the asymptotic stability theorem directly? It requires negative-definite $\dot V$, but for the oscillator and pendulum $\dot V=-cv^2$ (or $-\gamma\omega^2$) vanishes on a whole line, so it is not negative definite. LaSalle admits that trajectories may enter $E$ and uses the system equations to decide whether motion in $E$ is possible: the oscillator forces $q=0$, the pendulum $\theta=k\pi$.}
-
-\ASK{LaSalle 不变性原理解决了什么问题？}{What problem does LaSalle's invariance principle address?}{它处理 $\dot V$ 半负定但不严格为负的情况：找出 $E=\{\dot V=0\}$ 中最大的不变集 $M$，证明轨迹收敛到 $M$。$M$ 只有原点时得渐近稳定；$M$ 更大时（如半稳定线性系统的整条直线）只能得较弱结论。它需要紧正向不变集保证解有界。}{It handles negative-semidefinite but not strictly negative $\dot V$: find the largest invariant set $M$ in $E=\{\dot V=0\}$ and prove convergence to $M$. If $M$ is just the origin, asymptotic stability follows; if $M$ is larger (e.g. a line for a semistable linear system), only a weaker conclusion holds. A compact positively invariant set is needed for boundedness.}
-
-\ASK{怎样用 LaSalle 原理估计吸引域？}{How do you estimate a basin with LaSalle's principle?}{取正定 $V$、$\dot V\le0$，选 $c>0$ 使 $\{V\le c\}$ 紧且位于定义域内；求其中 $E=\{\dot V=0\}$ 的最大不变集 $M$。若 $M=\{0\}$，则 $\{V\le c\}$ 含于吸引域；$c$ 越大估计越好但要保证紧性。阻尼单摆中 $H<2$ 给出 $(0,0)$ 的吸引域，分界线 $H=2$ 为边界。}{Take positive-definite $V$ with $\dot V\le0$ and choose $c>0$ so that $\{V\le c\}$ is compact inside the domain; find the largest invariant set $M$ of $E=\{\dot V=0\}$ in it. If $M=\{0\}$, the sublevel set lies in the basin; larger $c$ gives a better estimate provided compactness holds. For the damped pendulum, $H<2$ gives the basin of $(0,0)$ with the separatrix $H=2$ as boundary.}
-
-\section{线性系统、线性化与 Lyapunov 方程 | Linear systems, linearization and the Lyapunov equation}
-\APS{对 $\dot x=Ax$，解为 $x(t)=e^{A(t-t_0)}x_0$。记谱横坐标 $\alpha=\max\operatorname{Re}\lambda_i$：若 $\alpha<0$（$A$ 为 Hurwitz 矩阵），原点全局指数稳定；若 $\alpha>0$，不稳定；若 $\alpha=0$，看虚轴上特征值的 Jordan 结构——全部半单（块为 $1\times1$）时稳定但不渐近，存在非平凡块时不稳定。原因是每个 Jordan 块给 $e^{\lambda t}$ 乘以多项式 $t^k$：$\operatorname{Re}\lambda<0$ 时指数衰减压过多项式增长；$\operatorname{Re}\lambda=0$ 时 $t^k$ 破坏有界性，除非 $k=0$。}{For $\dot x=Ax$, $x(t)=e^{A(t-t_0)}x_0$. With $\alpha=\max\operatorname{Re}\lambda_i$: $\alpha<0$ ($A$ Hurwitz) gives global exponential stability; $\alpha>0$ gives instability; $\alpha=0$ requires the Jordan structure on the imaginary axis — all semisimple gives stability without asymptotic stability, a nontrivial block gives instability. Each Jordan block contributes $e^{\lambda t}$ times $t^k$: exponential decay dominates polynomial growth for $\operatorname{Re}\lambda<0$, while for $\operatorname{Re}\lambda=0$ the factor $t^k$ destroys boundedness unless $k=0$.}
-
-\EX{$A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$：解为旋转，$\norm{x(t)}=\norm{x(0)}$，稳定不渐近。$A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$：$x_2(t)=x_2(0)$、$x_1(t)=x_1(0)+tx_2(0)$，任意小非零 $x_2(0)$ 引起无界漂移，故不稳定（非平凡 Jordan 块）。$A=\begin{pmatrix}-1&1\\0&-1\end{pmatrix}$：$e^{At}=e^{-t}\begin{pmatrix}1&t\\0&1\end{pmatrix}$ 含 $te^{-t}$，仍趋于零，故渐近（指数）稳定；负实部的非平凡块只影响瞬态。}{For $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ solutions rotate with constant norm: stable, not asymptotically. For $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, $x_1(t)=x_1(0)+tx_2(0)$, so arbitrarily small nonzero $x_2(0)$ causes unbounded drift: unstable (nontrivial Jordan block). For $A=\begin{pmatrix}-1&1\\0&-1\end{pmatrix}$, $e^{At}=e^{-t}\begin{pmatrix}1&t\\0&1\end{pmatrix}$ still tends to zero: asymptotically stable; a nontrivial block with negative real part affects only transients.}
-
-\APS{\textbf{Routh--Hurwitz 判据。} 设 $p(\lambda)=\det(\lambda I-A)=\lambda^n+a_1\lambda^{n-1}+\cdots+a_n$。所有根实部为负当且仅当 Hurwitz 矩阵
-\[
-H=\begin{pmatrix}
-a_1&a_3&a_5&\cdots\\
-1&a_2&a_4&\cdots\\
-0&a_1&a_3&\cdots\\
-0&1&a_2&\cdots\\
-\vdots&&&\ddots
+A^{\mathsf T}P+PA=
+\begin{pmatrix}
+ -2p+4r & p-4r+2q\\
+ p-4r+2q & 2r-6q
 \end{pmatrix}
+=
+\begin{pmatrix}-1&0\\0&-1\end{pmatrix}.
 \]
-的所有顺序主子式 $\Delta_1,\ldots,\Delta_n$ 为正。低阶情形：$n=2$ 时 $p=\lambda^2+a_1\lambda+a_2$，条件为 $a_1>0,a_2>0$；$n=3$ 时 $p=\lambda^3+a_1\lambda^2+a_2\lambda+a_3$，条件为 $a_1>0,a_3>0,a_1a_2>a_3$。系数全正只是必要条件：$\lambda^3+\lambda^2+\lambda+1=(\lambda+1)(\lambda^2+1)$ 系数全正，但根含 $\pm i$，故不是 Hurwitz 矩阵。}{All roots have negative real parts if and only if all leading principal minors $\Delta_1,\ldots,\Delta_n$ of the displayed Hurwitz matrix are positive. Low-order cases: $n=2$ requires $a_1>0,a_2>0$; $n=3$ requires $a_1>0,a_3>0$, $a_1a_2>a_3$. Positive coefficients are only necessary: $\lambda^3+\lambda^2+\lambda+1=(\lambda+1)(\lambda^2+1)$ has positive coefficients but roots including $\pm i$, so it is not Hurwitz.}
+左上角给 $p=\tfrac12+2r$，右下角给 $q=\tfrac16+\tfrac r3$。代入非对角式 $p-4r+2q=0$，得 $r=5/8$，于是 $p=7/4,\ q=3/8$。检验 $p>0,\ \det P=pq-r^2=17/64>0$，故 $P$ 正定。最后再说 $\dot V=-x_1^2-x_2^2<0$（$x\ne0$），所以原点全局指数稳定。也可用特征多项式 $s^2+4s+1$ 的劳斯首列 $(1,4,1)$ 核对稳定性。}{With $Q=I$, matching the three independent matrix entries gives $p=7/4$, $r=5/8$, and $q=3/8$. The leading principal minors are $7/4$ and $17/64$, both positive. Thus $V$ is positive definite and $\dot V=-x_1^2-x_2^2$, giving exponential stability. The Routh array for $s^2+4s+1$ gives the same verdict.}
+\ASK{只解出 $P$ 就能下结论吗？}{Is it enough simply to find a solution $P$?}{不能，还要证 $P$ 对称正定。例如不稳定的一维系统 $\dot x=x$ 取 $Q=1$，也能解出 $2P=-1$，但 $P=-1/2$，不能证明稳定。}{No. Verify symmetry and positive definiteness. For $\dot x=x$ and $Q=1$ the equation has the solution $P=-1/2$, which is not a stability certificate.}
 
-\EX{$A=\begin{pmatrix}0&1\\-2&-3\end{pmatrix}$ 的 $p=\lambda^2+3\lambda+2$：$a_1=3>0,a_2=2>0$，故 Hurwitz，特征值为 $-1,-2$。$A=\begin{pmatrix}0&1\\-1&-1\end{pmatrix}$ 的 $p=\lambda^2+\lambda+1$：系数全正，特征值为 $(-1\pm i\sqrt3)/2$，实部 $-1/2<0$。}{For $A=\begin{pmatrix}0&1\\-2&-3\end{pmatrix}$, $p=\lambda^2+3\lambda+2$ has $a_1=3>0,a_2=2>0$, so $A$ is Hurwitz with eigenvalues $-1,-2$. For $A=\begin{pmatrix}0&1\\-1&-1\end{pmatrix}$, $p=\lambda^2+\lambda+1$ has positive coefficients and eigenvalues $(-1\pm i\sqrt3)/2$ with real part $-1/2<0$.}
-
-\EX{三阶例子：$A=\begin{pmatrix}0&1&0\\0&0&1\\-1&-3&-2\end{pmatrix}$ 的特征多项式为 $p(\lambda)=\lambda^3+2\lambda^2+3\lambda+1$（$a_1=2,a_2=3,a_3=1$）。判据要求 $a_1>0$、$a_3>0$、$a_1a_2-a_3=5>0$，全部满足，故 $A$ 是 Hurwitz 矩阵。若换成 $p=\lambda^3+\lambda^2+\lambda+1$，则 $a_1a_2-a_3=0$，判据不成立（根含 $\pm i$）。Hurwitz 行列式依次为 $\Delta_1=a_1$、$\Delta_2=a_1a_2-a_3$、$\Delta_3=a_3\Delta_2$。}{A third-order example: $A=\begin{pmatrix}0&1&0\\0&0&1\\-1&-3&-2\end{pmatrix}$ has $p(\lambda)=\lambda^3+2\lambda^2+3\lambda+1$ with $a_1=2,a_2=3,a_3=1$. The criterion requires $a_1>0$, $a_3>0$ and $a_1a_2-a_3=5>0$, all satisfied, so $A$ is Hurwitz. For $p=\lambda^3+\lambda^2+\lambda+1$, $a_1a_2-a_3=0$ and the test fails (roots include $\pm i$). The Hurwitz determinants are $\Delta_1=a_1$, $\Delta_2=a_1a_2-a_3$, $\Delta_3=a_3\Delta_2$.}
-
-\APS{\textbf{Lyapunov 方程。} $A$ 是 Hurwitz 矩阵，当且仅当对任意正定 $Q$，存在唯一的正定 $P$ 满足
-\FORMULA{连续 Lyapunov 矩阵方程}{continuous Lyapunov matrix equation}
-\[
-A^{\mathsf T}P+PA=-Q .
-\]
-此时 $V=x^{\mathsf T}Px$ 是 Lyapunov 函数：$\dot V=x^{\mathsf T}(A^{\mathsf T}P+PA)x=-x^{\mathsf T}Qx<0$（$x\ne0$）。存在性构造：$P=\int_0^\infty e^{A^{\mathsf T}t}Qe^{At}dt$（Barbashin 公式），它收敛、正定，且求导得 $A^{\mathsf T}P+PA=-Q$。}{\textbf{The Lyapunov equation.} $A$ is Hurwitz if and only if for every positive-definite $Q$ there is a unique positive-definite $P$ solving the displayed equation. Then $V=x^{\mathsf T}Px$ is a Lyapunov function: $\dot V=-x^{\mathsf T}Qx<0$ for $x\ne0$. Existence: $P=\int_0^\infty e^{A^{\mathsf T}t}Qe^{At}dt$ (Barbashin's formula) converges, is positive definite, and differentiating gives $A^{\mathsf T}P+PA=-Q$.}
-
-\EX{取 $A=\begin{pmatrix}0&1\\-2&-3\end{pmatrix}$、$Q=I$，设 $P=\begin{pmatrix}p&q\\q&r\end{pmatrix}$，方程化为
-\[
-\begin{pmatrix}-4q&p-3q-2r\\p-3q-2r&2q-6r\end{pmatrix}
-=\begin{pmatrix}-1&0\\0&-1\end{pmatrix},
-\]
-解得 $q=r=\frac14$、$p=\frac54$，故 $P=\frac14\begin{pmatrix}5&1\\1&1\end{pmatrix}$ 正定（$5/4>0$，$\det P=1/4>0$），$\dot V=-x_1^2-x_2^2$。$P$ 的特征值为 $(3\pm\sqrt5)/4$，于是
-\[
-\norm{x(t)}\le\sqrt{\frac{\lambda_{\max}(P)}{\lambda_{\min}(P)}}\norm{x_0}e^{-\frac{t-t_0}{2\lambda_{\max}(P)}}
-\approx2.618\norm{x_0}e^{-0.382(t-t_0)},
-\]
-比真实最慢模态 $e^{-t}$ 保守，但完全由矩阵量给出。}{Take $A=\begin{pmatrix}0&1\\-2&-3\end{pmatrix}$, $Q=I$ and $P=\begin{pmatrix}p&q\\q&r\end{pmatrix}$. The equation becomes the displayed system, giving $q=r=\frac14$, $p=\frac54$, hence $P=\frac14\begin{pmatrix}5&1\\1&1\end{pmatrix}$, positive definite ($5/4>0$, $\det P=1/4>0$), with $\dot V=-x_1^2-x_2^2$. The eigenvalues of $P$ are $(3\pm\sqrt5)/4$, so the displayed estimate holds with prefactor about $2.618$ and rate about $0.382$; it is conservative compared with the true slowest mode $e^{-t}$ but uses only matrix quantities.}
-
-\APS{若对某个 $Q>0$ 找到正定解 $P$，则 $A$ 必为 Hurwitz（由指数判据与线性判据）；唯一性来自算子 $P\mapsto A^{\mathsf T}P+PA$ 在 $A$ 为 Hurwitz 时可逆，若 $A$ 有特征值满足 $\lambda_i+\lambda_j=0$ 则算子奇异。数值上可用 \texttt{lyap(A,Q)}、\texttt{scipy.linalg.solve\_continuous\_lyapunov} 或 \texttt{numpy.linalg.eig}；特征值实部接近零时用残差 $\norm{A^{\mathsf T}P+PA+Q}$ 与 $P$ 的最小特征值复核，尺度差异大时先缩放。}{If a positive-definite $P$ is found for some $Q>0$, then $A$ is Hurwitz (by the exponential and linear criteria); uniqueness follows because $P\mapsto A^{\mathsf T}P+PA$ is invertible for Hurwitz $A$, while $\lambda_i+\lambda_j=0$ makes it singular. Numerically use \texttt{lyap(A,Q)}, \texttt{scipy.linalg.solve\_continuous\_lyapunov} or \texttt{numpy.linalg.eig}; when eigenvalue real parts are near zero, cross-check with the residual $\norm{A^{\mathsf T}P+PA+Q}$ and the smallest eigenvalue of $P$, and rescale when scales differ widely.}
-
-\APS{\textbf{线性化与 Hartman--Grobman 定理。} 设 $f$ 在原点附近 $C^1$、$f(0)=0$，写成 $\dot x=Ax+r(x)$，$A=Df(0)$、$r(x)=o(\norm{x})$。若 $A$ 全部特征值实部为负，原点局部指数稳定；有正实部则不稳定；只有零实部时线性化不能决定（Lyapunov 第一近似）。Hartman--Grobman 定理：若 $A$ 双曲（无零实部特征值），则非线性系统的流与 $\dot y=Ay$ 的流在原点某邻域内拓扑共轭，故相图与线性化相同；但拓扑共轭不保持距离和 Lyapunov 函数，不能把指数常数直接搬过来。}{Assume $f$ is $C^1$ near the origin with $f(0)=0$ and write $\dot x=Ax+r(x)$, $A=Df(0)$, $r(x)=o(\norm{x})$. All negative real parts give local exponential stability; a positive real part gives instability; only zero real parts make linearization inconclusive. Hartman--Grobman: for hyperbolic $A$ the nonlinear flow is topologically conjugate to $\dot y=Ay$ near the origin, so the phase portrait matches its linearization; but conjugacy preserves neither distances nor Lyapunov functions, so exponential constants cannot be transferred.}
-
-\APS{\textbf{定量估计。} $A$ 为 Hurwitz 时取 $P>0$ 解 $A^{\mathsf T}P+PA=-Q$，$V=x^{\mathsf T}Px$，则
-\[
-\dot V=-x^{\mathsf T}Qx+2x^{\mathsf T}Pr(x)
-\le-\lambda_{\min}(Q)\norm{x}^2+2\norm{P}\norm{r(x)}\norm{x}.
-\]
-由 $r(x)=o(\norm{x})$，对任意 $\eta>0$ 存在 $\delta>0$ 使 $\norm{x}<\delta$ 时 $\norm{r(x)}\le\eta\norm{x}$；取 $\eta=\lambda_{\min}(Q)/(4\norm{P})$ 得 $\dot V\le-\frac12\lambda_{\min}(Q)\norm{x}^2$。故原点局部指数稳定，$\delta$ 就是可计算的稳定半径。}{Since $r(x)=o(\norm{x})$, for every $\eta>0$ there is $\delta>0$ with $\norm{r(x)}\le\eta\norm{x}$ when $\norm{x}<\delta$; taking $\eta=\lambda_{\min}(Q)/(4\norm{P})$ gives $\dot V\le-\frac12\lambda_{\min}(Q)\norm{x}^2$. Hence the origin is locally exponentially stable and $\delta$ is a computable stability radius.}
-
-\APS{\textbf{非双曲反例。} $\dot x=-x^3$ 与 $\dot x=x^3$ 在原点的线性化都是 $\dot x=0$，线性化无法区分；前者渐近稳定（代数衰减），后者不稳定（有限时间爆破）。中心情形同样：线性中心 $\dot x_1=x_2,\dot x_2=-x_1$ 加非线性项后可渐近稳定或不稳定。极坐标 $\dot r=-r^3,\dot\theta=1$ 的原点渐近但不指数（$r=r_0/\sqrt{1+2r_0^2t}$）；$\dot r=r^3,\dot\theta=1$ 的原点不稳定，解有限时间爆破。零实部时高阶项决定命运。}{\textbf{Nonhyperbolic counterexamples.} Both $\dot x=-x^3$ and $\dot x=x^3$ linearize to $\dot x=0$ at the origin, so linearization cannot distinguish them; the first origin is asymptotically stable (algebraic decay), the second unstable (finite-time blow-up). Similarly, the linear center $\dot x_1=x_2,\dot x_2=-x_1$ can become asymptotically stable or unstable after adding nonlinear terms. In polar coordinates, $\dot r=-r^3,\dot\theta=1$ gives an asymptotically but not exponentially stable origin ($r=r_0/\sqrt{1+2r_0^2t}$), while $\dot r=r^3,\dot\theta=1$ gives an unstable origin with finite-time blow-up. With zero real parts the higher-order terms decide.}
-
-\APS{\textbf{极坐标验证。} 对 $\dot r=-r^3,\ \dot\theta=1$，由 $d(r^{-2})/dt=-2r^{-3}\dot r=2$ 得 $r(t)^{-2}=r_0^{-2}+2t$，即 $r(t)=r_0/\sqrt{1+2r_0^2t}$：原点渐近稳定，但只有 $t^{-1/2}$ 衰减（非指数）。对 $\dot r=+r^3$，同样积分得 $r(t)^{-2}=r_0^{-2}-2t$，解在 $t=1/(2r_0^2)$ 爆破，原点不稳定。两系统的线性化都是中心（特征值 $\pm i$），稳定性完全由三次项决定。}{\textbf{Polar verification.} For $\dot r=-r^3,\ \dot\theta=1$, $d(r^{-2})/dt=-2r^{-3}\dot r=2$ gives $r(t)^{-2}=r_0^{-2}+2t$, i.e. $r(t)=r_0/\sqrt{1+2r_0^2t}$: the origin is asymptotically stable with $t^{-1/2}$ decay (not exponential). For $\dot r=+r^3$ the same integration gives $r(t)^{-2}=r_0^{-2}-2t$ and blow-up at $t=1/(2r_0^2)$: the origin is unstable. Both linearizations are centers (eigenvalues $\pm i$), so the cubic terms decide stability.}
-
-\ASK{Hurwitz 矩阵与稳定性有什么关系？}{How is a Hurwitz matrix related to stability?}{Hurwitz 矩阵的所有特征值实部为负；对 $\dot x=Ax$，这等价于原点指数渐近稳定，也等价于对任意 $Q>0$ 存在正定 $P$ 解 $A^{\mathsf T}P+PA=-Q$。正实部特征值导致不稳定；只有零实部时要看 Jordan 块：半单则稳定不渐近，非平凡块则不稳定。}{A Hurwitz matrix has all eigenvalues with negative real parts. For $\dot x=Ax$ this is equivalent to exponential asymptotic stability of the origin and to the existence of positive-definite $P$ solving $A^{\mathsf T}P+PA=-Q$ for every $Q>0$. A positive real part gives instability; with only zero real parts the Jordan structure decides: semisimple gives stability without asymptotic stability, a nontrivial block gives instability.}
-
-\ASK{特征值实部为零时应该怎么做？}{What should you do when a linearized eigenvalue has zero real part?}{先检查其他特征值：存在正实部即可判不稳定。若其余实部均非正，则线性化不能决定非线性系统的稳定性；应检查高阶项、构造 Lyapunov 函数或使用中心流形等方法。$\dot x=-x^3$ 与 $\dot x=x^3$ 有相同的零线性化却稳定性相反。}{Check the other eigenvalues first: any positive real part already implies instability. If all other real parts are nonpositive, linearization is inconclusive; examine higher-order terms, construct a Lyapunov function, or use a method such as center-manifold reduction. The systems $\dot x=-x^3$ and $\dot x=x^3$ have the same zero linearization but opposite stability.}
-
-\section{非自治系统与扰动 | Nonautonomous systems and perturbations}
-\subsection{非自治线性系统与 Floquet 理论 | Nonautonomous linear systems}
-\APS{对 $\dot x=A(t)x$，解为 $x(t)=\Phi(t,t_0)x_0$，状态转移矩阵满足 $\frac{\partial}{\partial t}\Phi=A(t)\Phi$、$\Phi(t_0,t_0)=I$。原点稳定当且仅当 $\sup_{t\ge t_0}\norm{\Phi(t,t_0)}<\infty$，渐近稳定当且仅当还有 $\norm{\Phi(t,t_0)}\to0$。若 $A(t+T)=A(t)$，Floquet 理论给出 $\Phi(t,0)=Q(t)e^{Rt}$（$Q$ 为 $T$-周期矩阵）；$e^{RT}$ 的特征值 $\mu_i$（Floquet 乘子）满足：渐近稳定当且仅当所有 $\abs{\mu_i}<1$，稳定当且仅当 $\abs{\mu_i}\le1$ 且 $\abs{\mu_i}=1$ 的乘子半单。}{\textbf{Nonautonomous linear systems.} For $\dot x=A(t)x$ the solution is $x(t)=\Phi(t,t_0)x_0$, where the state-transition matrix satisfies $\frac{\partial}{\partial t}\Phi=A(t)\Phi$ and $\Phi(t_0,t_0)=I$. The origin is stable exactly when $\sup_{t\ge t_0}\norm{\Phi(t,t_0)}<\infty$ and asymptotically stable when in addition $\norm{\Phi(t,t_0)}\to0$. If $A(t+T)=A(t)$, Floquet theory gives $\Phi(t,0)=Q(t)e^{Rt}$ with $Q$ $T$-periodic; the Floquet multipliers $\mu_i$ (eigenvalues of $e^{RT}$) give asymptotic stability exactly when all $\abs{\mu_i}<1$, and stability exactly when all $\abs{\mu_i}\le1$ and the multipliers with $\abs{\mu_i}=1$ are semisimple.}
-
-\EX{瞬时特征值的陷阱：取
-\[
-A(t)=\begin{pmatrix}
--1+\frac32\cos^2t & 1-\frac32\sin t\cos t\\[1pt]
--1-\frac32\sin t\cos t & -1+\frac32\sin^2t
-\end{pmatrix}.
-\]
-则 $\operatorname{tr}A(t)=-\frac12$、$\det A(t)=\frac12$，每点特征值为 $-\frac14\pm i\frac{\sqrt7}{4}$，实部为负；但 $x(t)=e^{t/2}(\cos t,-\sin t)^{\mathsf T}$ 是解，按 $e^{t/2}$ 增长，原点不稳定。故非自治系统的瞬时特征值不能决定稳定性。}{\textbf{An instantaneous-eigenvalue trap:} take the displayed periodic $A(t)$. Then $\operatorname{tr}A(t)=-\frac12$ and $\det A(t)=\frac12$, so the eigenvalues at each instant are $-\frac14\pm i\frac{\sqrt7}{4}$, with negative real parts; however $x(t)=e^{t/2}(\cos t,-\sin t)^{\mathsf T}$ is a solution growing like $e^{t/2}$, so the origin is unstable. Instantaneous eigenvalues do not determine stability in the nonautonomous case.}
-
-\subsection{含时 Lyapunov 函数与一致稳定性 | Time-dependent Lyapunov functions}
-\APS{含时 $V(t,x)$ 的沿轨线导数为
-\FORMULA{非自治系统中 Lyapunov 函数的全导数}{total derivative of a Lyapunov function in a nonautonomous system}
-\[
-\dot V(t,x)=\frac{\partial V}{\partial t}+\nabla_xV^{\mathsf T}f(t,x),
-\]
-漏掉 $\partial V/\partial t$ 会算错。$V$ 正定指 $V(t,x)\ge\alpha_1(\norm{x})$，decrescent 指 $V(t,x)\le\alpha_2(\norm{x})$，$\alpha_1,\alpha_2\in\mathcal K$（与 $t$ 无关）。}{\textbf{Time-dependent Lyapunov functions.} The orbital derivative of $V(t,x)$ is displayed; omitting $\partial V/\partial t$ gives a wrong result. $V$ is positive definite if $V(t,x)\ge\alpha_1(\norm{x})$ and decrescent if $V(t,x)\le\alpha_2(\norm{x})$, with $\alpha_1,\alpha_2\in\mathcal K$ independent of $t$.}
-
-\APS{\textbf{定理。} 若存在 $\alpha_1,\alpha_2,\alpha_3\in\mathcal K$ 使 $\alpha_1(\norm{x})\le V(t,x)\le\alpha_2(\norm{x})$、$\dot V(t,x)\le-\alpha_3(\norm{x})$，则原点一致渐近稳定；若 $\dot V\le0$ 则一致稳定；若还存在 $c_1,c_2,p,\lambda>0$ 使 $c_1\norm{x}^p\le V\le c_2\norm{x}^p$ 且 $\dot V\le-\lambda V$，则 $\norm{x(t)}\le(c_2/c_1)^{1/p}e^{-\lambda(t-t_0)/p}\norm{x_0}$，从而一致指数稳定；若一致渐近稳定的各条件对所有状态成立，且 $\alpha_1,\alpha_2\in\mathcal K_\infty$，则为全局一致渐近稳定。指数估计在幂次界与微分不等式均全局成立时为全局估计。证明用比较引理把 $V(t,x(t))$ 与标量方程比较。}{\textbf{Theorem.} If $\alpha_1(\norm{x})\le V(t,x)\le\alpha_2(\norm{x})$ and $\dot V(t,x)\le-\alpha_3(\norm{x})$ with $\alpha_1,\alpha_2,\alpha_3\in\mathcal K$, the origin is uniformly asymptotically stable; $\dot V\le0$ gives uniform stability; with the additional bounds $c_1\|x\|^p\le V\le c_2\|x\|^p$ for positive $c_1,c_2,p$, the inequality $\dot V\le-\lambda V$ gives uniform exponential stability; if $\alpha_1,\alpha_2\in\mathcal K_\infty$ globally, the conclusion is global. The proof compares $V(t,x(t))$ with a scalar equation via a comparison lemma.}
-
-\EX{$\dot x=-x/(1+t)$：$V=x^2/2$ 给出 $\dot V=-x^2/(1+t)\le0$，上下界与 $t$ 无关，故一致稳定；但衰减系数随 $t$ 退化，且没有统一收敛时间，故不一致渐近。对比 $\dot x=-(1+\sin^2t)x$：$\dot V\le-x^2=-2V$，一致指数稳定。}{For $\dot x=-x/(1+t)$, $V=x^2/2$ gives $\dot V=-x^2/(1+t)\le0$ with bounds independent of $t$: uniform stability. But the decay coefficient degenerates in $t$ and there is no uniform convergence time, so the stability is not uniformly asymptotic. In contrast, $\dot x=-(1+\sin^2t)x$ gives $\dot V\le-x^2=-2V$: uniform exponential stability.}
-
-\subsection{Barbalat 引理 | Barbalat's lemma}
-\APS{\textbf{引理。} 若 $f:[0,\infty)\to\R$ 一致连续且 $\int_0^\infty f(s)\,ds$ 收敛，则 $f(t)\to0$。证明：否则存在 $\varepsilon>0$ 与 $t_k\to\infty$ 使 $\abs{f(t_k)}\ge\varepsilon$；由一致连续性，每个 $t_k$ 附近固定长度区间上 $\abs{f}\ge\varepsilon/2$，这些区间上的积分增量有统一下界，与积分收敛矛盾。}{\textbf{Lemma.} If $f:[0,\infty)\to\R$ is uniformly continuous and $\int_0^\infty f(s)\,ds$ converges, then $f(t)\to0$. Proof: otherwise there are $\varepsilon>0$ and $t_k\to\infty$ with $\abs{f(t_k)}\ge\varepsilon$; uniform continuity gives $\abs{f}\ge\varepsilon/2$ on fixed-length intervals around the $t_k$, whose integral increments have a uniform positive lower bound, contradicting convergence.}
-
-\APS{\textbf{用法。} 若 $V\ge0$、$\dot V\le0$，则 $V$ 收敛、$\int\dot V$ 有限；若 $\dot V$ 一致连续（例如 $\dot x$ 有界使 $W(x(t))$ 一致连续），则 $\dot V\to0$。对 $\dot x=-x^3$：$V=x^2/2$，$\dot V=-x^4$，$x$ 有界使 $\frac{d}{dt}(-x^4)=4x^6$ 有界，故 $\dot V$ 一致连续，Barbalat 给出 $x\to0$。这里不需要 LaSalle 或 $\dot V$ 负定，但一致连续性不能省：$\sin(t^2)$ 的 Fresnel 积分收敛而函数不趋于零，因为它不一致连续。}{\textbf{Use.} If $V\ge0$ and $\dot V\le0$, then $V$ converges and $\int\dot V$ is finite; if $\dot V$ is uniformly continuous (for instance bounded $\dot x$ makes $W(x(t))$ uniformly continuous), then $\dot V\to0$. For $\dot x=-x^3$: $V=x^2/2$, $\dot V=-x^4$; bounded $x$ makes $\frac{d}{dt}(-x^4)=4x^6$ bounded, so $\dot V$ is uniformly continuous and Barbalat gives $x\to0$. No LaSalle argument or negative definiteness is needed, but uniform continuity cannot be dropped: the Fresnel integral of $\sin(t^2)$ converges while the function does not tend to zero, because it is not uniformly continuous.}
-
-\subsection{扰动、最终有界与 ISS | Perturbations, ultimate boundedness and ISS}
-\APS{\textbf{消失扰动。} 对 $\dot x=Ax+g(t,x)$，$A$ 为 Hurwitz，$\norm{g(t,x)}\le\gamma\norm{x}$；取 $V=x^{\mathsf T}Px$ 解 $A^{\mathsf T}P+PA=-Q$，得
-\[
-\dot V\le-\bigl(\lambda_{\min}(Q)-2\gamma\norm{P}\bigr)\norm{x}^2 .
-\]
-只要 $\gamma<\frac{\lambda_{\min}(Q)}{2\norm{P}}$，原点仍局部指数稳定。}{\textbf{Vanishing perturbations.} For $\dot x=Ax+g(t,x)$ with $A$ Hurwitz and $\norm{g(t,x)}\le\gamma\norm{x}$, the choice $V=x^{\mathsf T}Px$ with $A^{\mathsf T}P+PA=-Q$ gives the displayed bound; if $\gamma<\frac{\lambda_{\min}(Q)}{2\norm{P}}$, the origin remains locally exponentially stable.}
-
-\APS{\textbf{持续扰动。} 对 $\dot x=Ax+d(t)$、$\norm{d(t)}\le M$，$\dot V\le-\lambda_{\min}(Q)\norm{x}^2+2M\norm{P}\norm{x}$；当 $\norm{x}\ge R=4\norm{P}M/\lambda_{\min}(Q)$ 时 $\dot V<0$，故 $\{V\le\lambda_{\max}(P)R^2\}$ 正向不变，轨线最终进入其中，最终界约为 $\sqrt{\lambda_{\max}(P)/\lambda_{\min}(P)}\,R$。所以持续扰动下一般只有最终有界（practical stability），不能收敛到原平衡点；对耗散系统，“解保持有界”就是稳定性的弱化形式。}{\textbf{Persistent disturbances.} For $\dot x=Ax+d(t)$ with $\norm{d(t)}\le M$, $\dot V\le-\lambda_{\min}(Q)\norm{x}^2+2M\norm{P}\norm{x}$. When $\norm{x}\ge R=4\norm{P}M/\lambda_{\min}(Q)$, $\dot V<0$, so $\{V\le\lambda_{\max}(P)R^2\}$ is positively invariant and trajectories eventually enter it, with ultimate bound of order $\sqrt{\lambda_{\max}(P)/\lambda_{\min}(P)}\,R$. Persistent disturbances generally give only ultimate boundedness (practical stability), not convergence to the original equilibrium; for dissipative systems, boundedness is a weakened form of stability.}
-
-\APS{\textbf{ISS（简介）。} 系统 $\dot x=f(t,x,u)$ 输入-状态稳定，若存在 $\beta\in\mathcal{KL}$、$\gamma\in\mathcal K$ 使 $\norm{x(t)}\le\beta(\norm{x(t_0)},t-t_0)+\gamma(\sup_{s\ge t_0}\norm{u(s)})$：初始状态的影响随时间衰减，输入的影响由增益 $\gamma$ 控制。ISS 的 Lyapunov 判别法：正定 $V$ 满足 $\dot V\le-\alpha_3(\norm{x})+\sigma(\norm{u})$，$\alpha_3\in\mathcal K_\infty$、$\sigma\in\mathcal K$。线性系统 $\dot x=Ax+Bu$ 是 ISS 当且仅当 $A$ 为 Hurwitz。}{\textbf{ISS (brief).} The system $\dot x=f(t,x,u)$ is input-to-state stable if there are $\beta\in\mathcal{KL}$ and $\gamma\in\mathcal K$ with the displayed bound: initial-state effects decay in time and input effects are bounded by a gain $\gamma$. The ISS-Lyapunov criterion requires a positive-definite $V$ with $\dot V\le-\alpha_3(\norm{x})+\sigma(\norm{u})$, $\alpha_3\in\mathcal K_\infty$, $\sigma\in\mathcal K$. The linear system $\dot x=Ax+Bu$ is ISS exactly when $A$ is Hurwitz.}
-
-\ASK{为什么非自治系统特别强调一致稳定？}{Why is uniform stability emphasized for nonautonomous systems?}{非自治系统的 $\delta$ 可能随初始时刻变化，收敛时间也可能被无限推迟。一致稳定要求同一个 $\delta$ 适用于所有 $t_0$，一致渐近稳定还要求收敛时间可统一控制。$\dot x=-x/(1+t)$ 一致稳定但非一致渐近，$\dot x=-(1+\sin^2t)x$ 则一致指数稳定。}{For nonautonomous systems $\delta$ may depend on the initial time and the convergence time may be postponed indefinitely. Uniform stability requires one $\delta$ for all $t_0$, and uniform asymptotic stability also requires a uniformly controlled convergence time. $\dot x=-x/(1+t)$ is uniformly stable but not uniformly asymptotically stable, while $\dot x=-(1+\sin^2t)x$ is uniformly exponentially stable.}
-
-\ASK{Barbalat 引理的条件和用法是什么？}{What are the hypotheses and uses of Barbalat's lemma?}{条件：$f$ 一致连续且 $\int_0^\infty f$ 收敛；结论：$f(t)\to0$。用法：$V\ge0$、$\dot V\le0$ 时 $V$ 收敛，若 $\dot V$ 一致连续则 $\dot V\to0$，再由 $\dot V=-W(x)$ 得 $W(x(t))\to0$。$\dot x=-x^3$ 是标准例子；一致连续性不能省，$\sin(t^2)$ 的积分收敛但不趋于零。}{Hypotheses: $f$ is uniformly continuous and $\int_0^\infty f$ converges; conclusion: $f(t)\to0$. Use: if $V\ge0$ and $\dot V\le0$, $V$ converges; if $\dot V$ is uniformly continuous then $\dot V\to0$, and $\dot V=-W(x)$ gives $W(x(t))\to0$. $\dot x=-x^3$ is the standard example; uniform continuity cannot be dropped, as the integral of $\sin(t^2)$ converges but the function does not tend to zero.}
-
-\section{应用专题 | Applications}
-\subsection{Hopfield 神经网络与能量函数 | Hopfield networks and energy}
-\APS{连续时间 Hopfield 网络是稳定性理论最典型的应用。课件中的一般形式为
-\FORMULA{连续时间 Hopfield 网络状态方程}{state equation of a continuous-time Hopfield network}
-\[
-\dot x=-Dx+W\phi(x)+I,
-\]
-$D=\operatorname{diag}(d_i)>0$ 为泄漏项，$W$ 为连接矩阵，$\phi$ 为逐分量激活函数（Sigmoid、分段线性或切换型），$I$ 为外部输入；平衡点满足 $x^*=D^{-1}(W\phi(x^*)+I)$。多稳态表示存在多个渐近稳定平衡点，其吸引域对应不同记忆：初值落在哪个吸引域，网络就“回忆”出哪个模式。}{\textbf{Hopfield networks.} The continuous-time Hopfield network is the most typical application. The general form used in the course slides is displayed, where $D=\operatorname{diag}(d_i)>0$ describes leakage, $W$ is the connection matrix, $\phi$ is a componentwise activation (sigmoid, piecewise linear or switching type) and $I$ is an external input; equilibria satisfy $x^*=D^{-1}(W\phi(x^*)+I)$. Multistability means several asymptotically stable equilibria whose basins correspond to different memories: the initial state selects the recalled pattern.}
-
-\APS{\textbf{能量函数。} 在经典对称情形（$W=W^{\mathsf T}$；电位形式 $C_i\dot u_i=-u_i/R_i+\sum_jT_{ij}V_j+I_i$，$V_i=g_i(u_i)$，$T_{ij}=T_{ji}$，$g_i$ 严格递增），能量
-\[
-E(u)=-\frac12\sum_{i,j}T_{ij}g_i(u_i)g_j(u_j)-\sum_iI_ig_i(u_i)
-+\sum_i\frac1{R_i}\int_0^{g_i(u_i)}g_i^{-1}(s)\,ds
-\]
-满足 $\frac{dE}{dt}=-\sum_iC_ig_i'(u_i)\dot u_i^2\le0$，且 $\dot E=0$ 当且仅当 $\dot u_i=0$，即平衡点。由 LaSalle 原理，所有轨线收敛到平衡点集；平衡点孤立时收敛到某个平衡点。这就是 Hopfield 网络“按能量下降”实现联想记忆的数学解释。}{\textbf{Energy function.} In the classical symmetric case ($W=W^{\mathsf T}$; potential form $C_i\dot u_i=-u_i/R_i+\sum_jT_{ij}V_j+I_i$, $V_i=g_i(u_i)$, $T_{ij}=T_{ji}$, $g_i$ strictly increasing), the displayed energy satisfies $\frac{dE}{dt}=-\sum_iC_ig_i'(u_i)\dot u_i^2\le0$, with $\dot E=0$ exactly at equilibria (where $\dot u_i=0$). LaSalle's principle gives convergence to the equilibrium set, and to a single equilibrium when they are isolated. This is the mathematical explanation of content-addressable memory in Hopfield networks.}
-
-\APS{\textbf{局部稳定性与多稳态。} 在可微点，状态形式的 Jacobian 为 $J=-D+W\operatorname{diag}(\phi'(x^*))$（电位形式类似）。全部特征值实部为负则局部渐近稳定，有正实部则不稳定。课件针对 Sigmoid、分段线性和切换激活函数，用上下界函数研究平衡点共存性，用正向不变集分区，再逐区分析局部稳定性，得到多稳态的严格判据。多稳态指存在多个渐近稳定平衡点，吸引域互不相交且覆盖部分状态空间；单靠 Lyapunov 稳定不能保证吸引。局限：能量函数依赖对称性，非对称网络可能没有能量函数，甚至出现周期振荡或混沌；不可微或切换激活函数时需配合分区分析或非光滑 Lyapunov 方法。}{At differentiable points the state-form Jacobian is $J=-D+W\operatorname{diag}(\phi'(x^*))$. Negative real parts of all eigenvalues give local asymptotic stability, a positive real part gives instability. For sigmoid, piecewise-linear and switching activations the slides combine upper/lower bound functions, positive invariant sets and region-by-region local analysis. Multistability means several asymptotically stable equilibria with disjoint basins covering part of the state space; Lyapunov stability alone does not imply attraction. Limitation: the energy function relies on symmetry, nonsymmetric networks may lack it and even oscillate or become chaotic, and nonsmooth activations need region-based or nonsmooth Lyapunov analysis.}
-
-\subsection{反馈控制、种群与化学反应、机械系统 | Control, populations, chemistry and mechanics}
-\APS{\textbf{反馈控制。} 误差 $e=x-x_d$ 满足 $\dot e=f(x)+g(x)u-\dot x_d$，设计 $u=k(x)$ 使闭环误差系统原点渐近稳定。Lyapunov 设计先选 $V(e)$，再选 $u$ 使 $\dot V\le-\alpha(\norm{e})$；线性系统 $\dot x=Ax+Bu$ 取 $u=-Kx$，闭环 $\dot x=(A-BK)x$，用 Hurwitz 判据或 Lyapunov 方程检验。控制 Lyapunov 函数（CLF）把这一思想推广到非线性：若正定 $V$ 使每个 $x\ne0$ 都有某个 $u$ 满足 $\dot V<0$，就可构造镇定控制器。}{The error $e=x-x_d$ satisfies $\dot e=f(x)+g(x)u-\dot x_d$; design $u=k(x)$ so that the closed-loop error system has an asymptotically stable origin. Lyapunov design chooses $V(e)$ and then $u$ with $\dot V\le-\alpha(\norm{e})$; for $\dot x=Ax+Bu$, $u=-Kx$ gives $\dot x=(A-BK)x$, checked by the Hurwitz criterion or a Lyapunov equation. Control Lyapunov functions extend this to nonlinear systems.}
-
-\APS{\textbf{Logistic 种群模型。} $\dot N=rN(1-N/K)$（$r,K>0$），平衡点 $N=0,K$。在 $N>0$ 上取 $V=(N-K)^2/2$，得 $\dot V=-\frac{rN}{K}(N-K)^2\le0$；从 $N_0>0$ 出发的解停留在紧区间 $[\min(N_0,K),\max(N_0,K)]$ 内，$E=\{N=K\}\cup\{N=0\}$ 且 $N=0$ 不可达，故 $M=\{K\}$。由 LaSalle 原理所有正初值收敛到承载量 $K$；$N=0$ 不稳定（$f'(0)=r>0$）。小扰动后种群恢复，灭绝平衡点不稳定。}{\textbf{Logistic population model.} $\dot N=rN(1-N/K)$ ($r,K>0$) has equilibria $N=0,K$. On $N>0$, $V=(N-K)^2/2$ gives $\dot V=-\frac{rN}{K}(N-K)^2\le0$; solutions from $N_0>0$ stay in the compact interval $[\min(N_0,K),\max(N_0,K)]$, where $E=\{N=K\}\cup\{N=0\}$ and $N=0$ is unreachable, so $M=\{K\}$. LaSalle's principle gives convergence of every positive initial state to the carrying capacity $K$; $N=0$ is unstable since $f'(0)=r>0$. Small disturbances are corrected and the extinction equilibrium is unstable.}
-
-\APS{\textbf{一级可逆反应。} $A\rightleftharpoons B$，$\dot a=-k_1a+k_{-1}b$、$\dot b=k_1a-k_{-1}b$，$a+b=s$ 守恒，平衡值 $a^*=\frac{k_{-1}}{k_1+k_{-1}}s$。令 $\delta=a-a^*$，则 $\dot\delta=-(k_1+k_{-1})\delta$，取 $V=\delta^2/2$ 得 $\dot V=-2(k_1+k_{-1})V$，以速率 $k_1+k_{-1}$ 指数趋于平衡。数值 $k_1=2,k_{-1}=1,s=1$ 给出 $a^*=1/3$、$\delta(t)=\delta(0)e^{-3t}$，弛豫时间 $1/(k_1+k_{-1})$。Lotka--Volterra 模型 $\dot x=x(a-by)$、$\dot y=y(-c+dx)$（$a,b,c,d>0$）有正平衡点 $(c/d,a/b)$ 与首次积分 $H=d(x-x^*\ln x)+b(y-y^*\ln y)$；$H$ 在平衡点取严格极小，等值线是闭曲线，故平衡点 Lyapunov 稳定但不渐近稳定，轨道周期振荡（生态上“共存但不收敛”）。}{$\textbf{First-order reversible reaction.}$ For $A\rightleftharpoons B$, $\dot a=-k_1a+k_{-1}b$ and $\dot b=k_1a-k_{-1}b$ with $a+b=s$ conserved and equilibrium $a^*=\frac{k_{-1}}{k_1+k_{-1}}s$. With $\delta=a-a^*$, $\dot\delta=-(k_1+k_{-1})\delta$, and $V=\delta^2/2$ gives $\dot V=-2(k_1+k_{-1})V$: exponential convergence at rate $k_1+k_{-1}$. Numerically $k_1=2,k_{-1}=1,s=1$ give $a^*=1/3$ and $\delta=\delta(0)e^{-3t}$, with relaxation time $1/(k_1+k_{-1})$. The Lotka--Volterra model $\dot x=x(a-by)$, $\dot y=y(-c+dx)$ ($a,b,c,d>0$) has the positive equilibrium $(c/d,a/b)$ and first integral $H=d(x-x^*\ln x)+b(y-y^*\ln y)$; $H$ has a strict minimum there and its level sets are closed curves, so the equilibrium is Lyapunov stable but not asymptotically stable: coexistence without convergence.}
-
-\APS{\textbf{机械系统的能量法。} 机械系统总能量 $V=T+U$（动能加势能）通常正定，阻尼力做负功使 $\dot V\le0$，于是 Lyapunov/LaSalle 方法就是“能量不增 + 不变集分析”；阻尼质量块和阻尼单摆是标准例子。更一般地，耗散机械系统的能量函数是 Lyapunov 函数最自然的来源；若有外力，要区分外力注入能量与阻尼耗散，稳定性判据也要相应修改。}{The total energy $V=T+U$ of a mechanical system is usually positive definite, and damping does negative work so that $\dot V\le0$; Lyapunov/LaSalle analysis then becomes energy nonincrease plus invariant-set analysis, with the damped mass and pendulum as examples. With external forcing one must distinguish energy injection from damping dissipation.}
-
-\APS{\textbf{综合算例。} 考虑 $\dot x_1=x_2$，$\dot x_2=-x_1-x_2-x_2^3$。平衡点满足 $x_2=0$、$x_1=0$，故只有原点。线性化矩阵 $A=\begin{pmatrix}0&1\\-1&-1\end{pmatrix}$，特征值 $(-1\pm i\sqrt3)/2$，实部 $-1/2<0$，故原点局部指数稳定。再取 $V=\frac12(x_1^2+x_2^2)$，则
-\[
-\dot V=x_1x_2+x_2(-x_1-x_2-x_2^3)=-x_2^2(1+x_2^2)\le0 .
-\]
-$V$ 正定且径向无界；$E=\{x_2=0\}$，轨迹若留在 $E$ 内则 $\dot x_2=-x_1=0$，故 $x_1=0$，最大不变集是原点。由 LaSalle 原理，原点全局渐近稳定，吸引域是整个平面。这个例子把“求平衡点—线性化判局部指数稳定—构造 $V$—LaSalle 判全局稳定”四步完整串起来，是面试中最适合复述的二维算例。}{\textbf{A complete worked example.} Consider $\dot x_1=x_2$, $\dot x_2=-x_1-x_2-x_2^3$. The equilibria satisfy $x_2=0$ and $x_1=0$, so only the origin. The linearization matrix $A=\begin{pmatrix}0&1\\-1&-1\end{pmatrix}$ has eigenvalues $(-1\pm i\sqrt3)/2$ with real part $-1/2<0$, so the origin is locally exponentially stable. With $V=\frac12(x_1^2+x_2^2)$,
-\[
-\dot V=-x_2^2(1+x_2^2)\le0 .
-\]
-$V$ is positive definite and radially unbounded; $E=\{x_2=0\}$, and a trajectory staying there must have $\dot x_2=-x_1=0$, hence $x_1=0$, so the largest invariant set is the origin. LaSalle's principle gives global asymptotic stability with the whole plane as basin. The example chains the four interview steps: find equilibria, linearize for local exponential stability, construct $V$, and use LaSalle for global stability.}
-
-\ASK{Hopfield 网络中的多稳态是什么意思？}{What does multistability mean in a Hopfield network?}{多稳态指同一网络有多个渐近稳定平衡点，每个有非空吸引域；初值落入哪个吸引域，轨道就收敛到对应的记忆模式。吸引域互不相交，但不一定覆盖整个状态空间；只有 Lyapunov 稳定而没有吸引，不足以表示“能回忆出模式”。}{Multistability means that the same network has several asymptotically stable equilibria, each with a nonempty basin; the initial state selects the basin and hence the stored memory pattern. The basins are disjoint but need not cover the whole state space; Lyapunov stability without attraction is not enough to represent recall.}
-
-\ASK{稳定性理论在实际工程中有什么作用？}{What role does stability theory play in engineering?}{对阻尼机械系统，稳定性保证小的位移和速度误差不持续放大；对反馈控制，它验证闭环状态能否回到期望平衡点；对 Hopfield 网络，它解释能量下降与联想记忆；对种群和化学反应，它判断平衡态在小扰动后能否恢复。分析通常从方程和线性化开始，再用特征值或 Lyapunov 函数证明，并说明结论是局部还是全局。}{For damped mechanical systems stability ensures that small position and velocity errors do not keep growing; for feedback control it checks return to the desired equilibrium; for Hopfield networks it explains energy descent and associative memory; for populations and reactions it decides recovery after small disturbances. The analysis starts from the equation and linearization, then uses eigenvalues or a Lyapunov function, stating whether the conclusion is local or global.}
-
-\section*{口试表达 | Oral response structure}
-\APS{面试回答具体系统时按四步展开：第一，写出方程、平衡点和平移后的原点，说明讨论哪个平衡点；第二，说明要证的是稳定、渐近稳定还是指数稳定，是局部还是全局；第三，给出 Lyapunov 函数，逐项验证正定性、沿轨线导数并写出关键不等式；第四，说明结论和适用条件，若用 LaSalle 则明确指出 $\{\dot V=0\}$、其中最大不变集和子水平集是否紧。常见追问：“稳定是否等于收敛？”——不等于，中心稳定不收敛，Vinograd 例子吸引不稳定；“$\dot V\le0$ 为什么不够？”——只说明 $V$ 不增，轨迹可能停在零导数集合的非零部分；“全局结论需要什么额外条件？”——$V$ 径向无界、$\dot V$ 全局负定、解不有限时间逃逸。}{Answer in four steps: (i) write the equation, equilibria and shifted origin; (ii) state whether stability, asymptotic or exponential stability is claimed, local or global; (iii) give the Lyapunov function, verify definiteness and the orbital derivative, write the key inequality; (iv) state the conclusion and hypotheses, and if LaSalle is used identify $\{\dot V=0\}$ and its largest invariant subset. Follow-ups: stability is not convergence (a center is stable without convergence; Vinograd is attractive without stability); negative-semidefinite $\dot V$ is not enough; a global conclusion needs radial unboundedness, global negative definiteness and no finite-time escape.}
-
-\section*{中英术语表 | Glossary}
-\begingroup\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.06}
-\begin{tabular}{p{3.2cm}p{4.1cm}p{3.2cm}p{4.1cm}}
-\hline
-\textbf{中文} & \textbf{English} & \textbf{中文} & \textbf{English}\\
-\hline
-自治系统 & autonomous system & 非自治系统 & nonautonomous system\\
-平衡点 & equilibrium & 初值问题 & initial-value problem\\
-Lipschitz 条件 & Lipschitz condition & 存在唯一性 & existence and uniqueness\\
-正向不变集 & positively invariant set & 不变集 & invariant set\\
-$\omega$-极限集 & omega-limit set & 吸引域 & basin of attraction\\
-Lyapunov 稳定 & Lyapunov stability & 渐近稳定 & asymptotic stability\\
-指数稳定 & exponential stability & 一致稳定 & uniform stability\\
-一致渐近稳定 & uniform asymptotic stability & 不稳定 & instability\\
-正定函数 & positive-definite function & 半负定 & negative semidefinite\\
-径向无界 & radially unbounded & 沿轨线导数 & derivative along trajectories\\
-LaSalle 原理 & LaSalle's invariance principle & 极限环 & limit cycle\\
-Hurwitz 矩阵 & Hurwitz matrix & Routh--Hurwitz 判据 & Routh--Hurwitz criterion\\
-Lyapunov 方程 & Lyapunov equation & 双曲平衡点 & hyperbolic equilibrium\\
-线性化 & linearization & Hartman--Grobman 定理 & Hartman--Grobman theorem\\
-非双曲 & nonhyperbolic & Barbalat 引理 & Barbalat's lemma\\
-输入-状态稳定 & input-to-state stability (ISS) & 最终有界 & ultimate boundedness\\
-多稳态 & multistability & 能量函数 & energy function\\
-\hline
-\end{tabular}
-\endgroup
-
-\section*{参考文献 | References}
-\APS{马知恩、周义仓、李承治，《常微分方程定性与稳定性方法》（第 2 版），科学出版社：稳定性定义、Lyapunov 直接法、LaSalle 不变集、吸引域、线性系统与扰动、Lyapunov 函数构造、比较方法等按相关章节核对，只作章节级对照，不引用页码。廖晓昕，《稳定性的理论、方法和应用》，华中科技大学出版社（课程课件列出的参考书），用于核对不稳定性判据与 Lyapunov 函数构造的术语和例题。}{Ma Zhien, Zhou Yicang and Li Chengzhi, \emph{Qualitative and Stability Methods for Ordinary Differential Equations} (2nd edition), Science Press: definitions, Lyapunov's direct method, LaSalle invariance, basins, linear systems and perturbations, construction of Lyapunov functions and comparison methods were checked against the relevant chapters, without page citations. Liao Xiaoxin, \emph{Theory, Methods and Applications of Stability}, Huazhong University of Science and Technology Press (listed in the slides), used for terminology and examples of instability criteria and Lyapunov-function construction.}
-\APS{课程课件：“稳定性理论\_0427.pdf”、“常微分稳定性 0413.pdf”、第 1--6 节 PPT、“10-13.pptx”，以及 Hopfield 神经网络专题（第二节-1、第三节-1、第四节）。二维系统、不稳定性例子、Lyapunov 函数构造思路与 HNN 多稳态分析来自这些材料；数值与推导由笔者重新计算核对。}{Course slides: “Stability Theory\_0427.pdf,” “Ordinary Differential Stability 0413.pdf,” the slide decks for Sections 1--6, “10-13.pptx,” and the Hopfield topic decks (Section 2-1, 3-1 and 4). The planar systems, instability examples, construction ideas and HNN multistability discussion come from these materials; numerical values and derivations were recomputed and checked.}
-\APS{M. Vidyasagar, \emph{Nonlinear Systems Analysis}, 2nd edition, SIAM, 2002：Lyapunov 稳定性、逆定理、不变性原理、线性系统与扰动等章节；H. K. Khalil, \emph{Nonlinear Systems}, 3rd edition, Prentice Hall：第 3--4 章与第 9 章。J. J. Hopfield, “Neurons with graded response have collective computational properties like those of two-state neurons,” \emph{PNAS} 81 (1984), 3088--3092；I. Barbalat, “Syst\`emes d'\'equations diff\'erentielles d'oscillations non lin\'eaires,” \emph{Rev. Math. Pures Appl.} 4 (1959), 267--270。}{M. Vidyasagar, \emph{Nonlinear Systems Analysis}, 2nd edition, SIAM, 2002: chapters on Lyapunov stability, converse theorems, invariance principles, linear systems and perturbations; H. K. Khalil, \emph{Nonlinear Systems}, 3rd edition, Prentice Hall: Chapters 3--4 and 9. J. J. Hopfield, “Neurons with graded response have collective computational properties like those of two-state neurons,” \emph{PNAS} 81 (1984), 3088--3092; I. Barbalat, “Syst\`emes d'\'equations diff\'erentielles d'oscillations non lin\'eaires,” \emph{Rev. Math. Pures Appl.} 4 (1959), 267--270.}
-
-\section*{范围与复习说明 | Scope note}
-\APS{本讲义依据“稳定性”文件夹中的 Lyapunov 稳定性课件（4 月 13、26 日）、常微分稳定性课件和 4 月 27 日 Hopfield 专题，并以马知恩、周义仓《常微分方程定性与稳定性方法》（第 2 版）相关章节核对。核心范围：状态方程、平衡点与存在唯一性、稳定性定义、Lyapunov 直接法、LaSalle 原理、线性化与 Hurwitz 判据、Lyapunov 方程、非自治系统与扰动。Routh--Hurwitz 判据、Floquet 理论、Hartman--Grobman 定理、Barbalat 引理、ISS 与部分应用例子是按标准教材补充的拓展内容，面试时应说明它们是标准结论而非课堂逐页讲过。所有判据都须满足文中列出的光滑性、正定性、紧性、一致有界性等条件；例题数值均可由解析计算复核。复习优先级：定义的条件与量词顺序、定理的假设与结论、一个反例、一个完整算例、一句实际意义。}{This handout follows the Lyapunov stability slides (April 13 and 26), the stability slides and the April 27 Hopfield topic, checked against Ma Zhien and Zhou Yicang (2nd edition). Core scope: state equations, equilibria and existence, stability definitions, Lyapunov's direct method, LaSalle's principle, linearization and the Hurwitz criterion, the Lyapunov equation, nonautonomous systems and perturbations. Routh--Hurwitz, Floquet theory, Hartman--Grobman, Barbalat's lemma, ISS and some applications are supplementary standard-textbook material to be presented as such. Every criterion requires the stated smoothness, definiteness, compactness and boundedness hypotheses; numerical examples are checkable by direct calculation. Review priorities: hypotheses and quantifier order, assumptions and conclusions, one counterexample, one worked example, one sentence on practical meaning.}
-
-
-\section*{复习路线与自测 | Review plan and self-check}
-\APS{建议按三步复习。第一步（定义与反例）：能脱口说出稳定、渐近、指数、一致稳定的 $\varepsilon$-$\delta$ 或量化定义，并各举一个反例（中心、Vinograd、$\dot x=-x^3$、$\dot x=-x/(1+t)$）。第二步（定理）：对 Lyapunov 稳定性/渐近性定理、指数判据、Chetaev 判据、LaSalle 原理，能说出全部假设、结论的强弱和一个“去掉假设就失效”的例子。第三步（算例）：完整复述阻尼振子、阻尼单摆、二维线性系统与 Lyapunov 方程数值例、Hopfield 能量函数；每个算例都按“平衡点—线性化—构造 $V$—验证—结论局部/全局”组织。自测问题：$\dot V\le0$ 为什么不够？全局结论缺什么条件？非双曲时线性化为什么失效？非自治系统为什么要一致条件？}{A three-step review is recommended. Step 1 (definitions and counterexamples): state the $\varepsilon$--$\delta$ or quantitative definitions of stability, asymptotic, exponential and uniform stability, each with a counterexample (a center, Vinograd, $\dot x=-x^3$, $\dot x=-x/(1+t)$). Step 2 (theorems): for the Lyapunov stability/asymptotic theorems, the exponential criterion, Chetaev's criterion and LaSalle's principle, state all hypotheses, the strength of the conclusion, and one example showing that dropping a hypothesis fails. Step 3 (worked examples): reproduce the damped oscillator, damped pendulum, planar linear systems and the numerical Lyapunov-equation example, and the Hopfield energy function, organizing each as “equilibrium—linearization—construct $V$—verify—local or global conclusion.” Self-check: why is $\dot V\le0$ not enough? What is missing for a global conclusion? Why does linearization fail at nonhyperbolic points? Why do nonautonomous systems need uniform conditions?}
-
+\section*{参考资料 | References}
+\noindent 马知恩、周义仓、李承治，《常微分方程定性与稳定性方法》（第 2 版），§3.1、§3.5；课程稳定性第 1、4 节课件。采用教材的零解定义与矩阵方程记号对照。\par
+\noindent James K. Roberge, \emph{Operational Amplifiers: Theory and Practice}, §4.2（The Routh Criterion）；Xu Chen, University of Washington, \href{https://faculty.washington.edu/chx/teaching/fbintro/lec10-routh-hurwitz-stability/}{Lecture 10: Stability Analysis, the Routh--Hurwitz Approach}。用于核对劳斯表及两类零行处理；附件仅用作选题，计算重新验证。\par
 \end{document}
-
