@@ -119,15 +119,11 @@
     "groupLabel": "分析",
     "scope": "流形、切空间、切丛、李群与李代数（双语详解版）",
     "pages": 11,
-    "summary": "从坐标卡、切空间和切丛出发，讲李群与李代数、指数映射和双向转换，再对照典型实、复矩阵群。另保留原指定章节的 32 页完整版。",
+    "summary": "从坐标卡、切空间和切丛出发，讲李群与李代数、指数映射和双向转换，再对照典型实、复矩阵群。",
     "pdf": "materials/advanced-geometry/advanced-geometry-focus-aps.pdf",
     "tex": "materials/advanced-geometry/source-focus.tex",
     "cover": "materials/advanced-geometry/cover-focus.png",
-    "keywords": "高等几何选讲 微分流形初步 陈维桓 张量 外代数 切空间 子流形 浸入 嵌入 定向 切丛 切向量场 流 Frobenius Maurer-Cartan 李群 李代数 齐性空间 APS",
-    "fullVersion": {
-      "pdf": "materials/advanced-geometry/advanced-geometry-aps.pdf",
-      "label": "指定章节完整版（32 页）"
-    }
+    "keywords": "高等几何选讲 微分流形初步 陈维桓 张量 外代数 切空间 子流形 浸入 嵌入 定向 切丛 切向量场 流 Frobenius Maurer-Cartan 李群 李代数 齐性空间 APS"
   },
   {
     "id": "analytic-geometry",
