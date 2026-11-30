@@ -103,13 +103,13 @@
     "subtitle": "Differential Geometry",
     "group": "analysis",
     "groupLabel": "分析",
-    "scope": "陈维桓《微分流形初步》（第 2 版）相关章节：流形、切空间、切丛与李群",
-    "pages": 11,
-    "summary": "双语详解版。开头由课程概述串起光滑流形、切空间、切丛、李群与李代数；区分指数映射的局部性质与群同态的整体积分。最后按「写矩阵约束、在单位元求导、用指数验证」比较典型实、复矩阵群及酉群。无单独目录。",
+    "scope": "陈维桓《微分几何》第 1–6 章",
+    "pages": 28,
+    "summary": "从标架与向量函数讲起，系统整理曲线论（弧长、曲率、挠率、Frenet 标架与曲线论基本定理）与曲面论（第一/第二基本形式、法曲率、主曲率、Gauss 曲率与平均曲率、Gauss–Codazzi 方程与绝妙定理），再讲测地曲率、测地线、平行移动与 Gauss–Bonnet 公式；配完整计算与应用。",
     "pdf": "materials/differential-geometry/differential-geometry-aps.pdf",
     "tex": "materials/differential-geometry/source.tex",
     "cover": "materials/differential-geometry/cover.png",
-    "keywords": "微分几何 流形 坐标卡 光滑图册 切空间 切向量 切映射 切丛 李群 李代数 指数映射 单参数子群 单连通 实矩阵群 复矩阵群 特殊线性群 正交群 酉群 APS"
+    "keywords": "微分几何 曲线 弧长 曲率 挠率 Frenet 标架 Frenet 公式 第一基本形式 第二基本形式 法曲率 Weingarten 映射 主曲率 Gauss 曲率 平均曲率 Gauss-Codazzi 方程 绝妙定理 测地线 平行移动 Gauss-Bonnet"
   },
   {
     "id": "advanced-geometry",
@@ -117,13 +117,17 @@
     "subtitle": "Selected Topics in Advanced Geometry",
     "group": "analysis",
     "groupLabel": "分析",
-    "scope": "陈维桓《微分流形初步》（第 2 版）：第 1 章全章；第 2 章 §1–§4、§6；第 3 章 §1–§4；第 6 章 §1、§2、§5",
-    "pages": 32,
-    "summary": "双语统一版。按教材整理坐标与张量、光滑流形与切空间、浸入与嵌入、定向与边界、切向量场与流、Frobenius 定理、Maurer–Cartan 结构方程、李群作用与齐性空间。先讲定义、定理条件和证明思路，再用例题演示方法；附公式英文读法和中英问答。",
-    "pdf": "materials/advanced-geometry/advanced-geometry-aps.pdf",
-    "tex": "materials/advanced-geometry/source.tex",
-    "cover": "materials/advanced-geometry/cover.png",
-    "keywords": "高等几何选讲 微分流形初步 陈维桓 张量 外代数 切空间 子流形 浸入 嵌入 定向 切丛 切向量场 流 Frobenius Maurer-Cartan 李群 李代数 齐性空间 APS"
+    "scope": "流形、切空间、切丛、李群与李代数（双语详解版）",
+    "pages": 11,
+    "summary": "从坐标卡、切空间和切丛出发，讲李群与李代数、指数映射和双向转换，再对照典型实、复矩阵群。另保留原指定章节的 32 页完整版。",
+    "pdf": "materials/advanced-geometry/advanced-geometry-focus-aps.pdf",
+    "tex": "materials/advanced-geometry/source-focus.tex",
+    "cover": "materials/advanced-geometry/cover-focus.png",
+    "keywords": "高等几何选讲 微分流形初步 陈维桓 张量 外代数 切空间 子流形 浸入 嵌入 定向 切丛 切向量场 流 Frobenius Maurer-Cartan 李群 李代数 齐性空间 APS",
+    "fullVersion": {
+      "pdf": "materials/advanced-geometry/advanced-geometry-aps.pdf",
+      "label": "指定章节完整版（32 页）"
+    }
   },
   {
     "id": "analytic-geometry",

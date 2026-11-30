@@ -37,6 +37,7 @@ function courseCard(course) {
         <div class="course-actions">
           <button class="action-button action-primary" type="button" data-read="${escapeHtml(course.id)}">阅读 PDF</button>
           <a class="action-button action-secondary" href="./${escapeHtml(course.tex)}" download>TeX 源文件</a>
+          ${course.fullVersion ? `<a class="action-button action-secondary" href="./${escapeHtml(course.fullVersion.pdf)}">${escapeHtml(course.fullVersion.label)}</a>` : ""}
         </div>
       </div>
     </article>`;
