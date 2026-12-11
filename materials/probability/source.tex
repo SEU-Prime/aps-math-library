@@ -166,6 +166,14 @@ P(A_j\mid B)=\frac{P(B\mid A_j)P(A_j)}{\sum_iP(B\mid A_i)P(A_i)}.
 
 \ASK{独立和互斥有什么区别？}{What is the difference between independence and disjointness?}{独立表示一个事件不改变另一个事件的概率；互斥表示两者不能同时发生。正概率的互斥事件不独立。}{Independence means that one event does not change the probability of the other. Disjointness means they cannot occur together. Disjoint events with positive probabilities are not independent.}
 
+\subsection{从两两独立到相互独立：逐项检验 | Pairwise versus mutual independence}
+\APS{独立抛两次公平硬币，把四个等可能结果写成 $\{HH,HT,TH,TT\}$。令 $A$ 为第一次正面，$B$ 为第二次正面，$C$ 为两次结果相同。三个事件的概率都是 $1/2$。不要把两次抛掷独立，直接套到这三个由抛掷定义的事件上。}{Toss two fair coins independently. The four outcomes $HH,HT,TH,TT$ are equally likely. Let $A$ be heads on the first toss, $B$ heads on the second, and $C$ agreement between the tosses. Each event has probability $1/2$. Independence of the tosses does not automatically imply independence of these three events.}
+\[
+ A\cap B=A\cap C=B\cap C=\{HH\},\qquad
+ A\cap B\cap C=\{HH\}.
+\]
+\APS{先验每一对：交集概率为 $1/4=(1/2)^2$，所以两两独立。再验三个事件的交集：实际是 $1/4$，乘积却是 $1/8$，所以不相互独立。也可以用条件概率说同一件事：一旦已知 $A\cap B$，就已知两次都为正面，故 $P(C\mid A\cap B)=1$，不是 $P(C)=1/2$。}{Check the pairs first: each intersection has probability $1/4=(1/2)^2$, so the events are pairwise independent. The triple intersection still has probability $1/4$, but the product is $1/8$; therefore the events are not mutually independent. Equivalently, conditioning on $A\cap B$ tells us that both tosses are heads, so $P(C\mid A\cap B)=1$, not $P(C)=1/2$.}
+
 \section{随机变量与常见分布 | Random variables and common distributions}
 \subsection{随机变量不是任意映射 | Measurability and distribution functions}
 \APS{按课程讲义《Main-Prob-2024-All 5》随机变量部分的定义 2.3，若 $X:\Omega\to\mathbb R$ 对每个 Borel 集 $B$ 都满足 $X^{-1}(B)\in\mathcal F$，就称 $X$ 为可测函数或随机变量。定义 2.4 的等价判据是对每个 $x\in\mathbb R$ 有 $\{X\le x\}\in\mathcal F$，也可用 $\{X<x\}$。半直线生成 Borel $\sigma$-代数，取原像与可数集合运算相容。分布函数 $F_X(x)=P(X\le x)$ 单调、右连续，左右无穷极限分别为 $0,1$。点质量为 $P(X=a)=F_X(a)-F_X(a-)$，所以分布函数可有跳跃；有密度只是某类分布，不能覆盖所有随机变量。}{A real random variable is a measurable map $X:(\Omega,\mathcal F)\to(\mathbb R,\mathcal B(\mathbb R))$. Equivalently, $\{X\le x\}\in\mathcal F$ for every $x$, making its probability defined. Its CDF is nondecreasing, right-continuous and tends to zero and one at the two infinities. Point mass is $P(X=a)=F_X(a)-F_X(a-)$. Densities describe only some distributions; jumps and mixed laws are also possible.}

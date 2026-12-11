@@ -461,6 +461,11 @@ $f_n\le g\in L^1$ & 反向 Fatou & $\limsup\int f_n\le\int\limsup f_n$\\
 \hline
 \end{tabular}
 \end{center}
+\subsection{同样逐点趋零，为什么积分结果不同？ | Pointwise convergence with different integral limits}
+\APS{先把两个序列放在同一个空间 $(0,\infty)$ 上：$f_n=\mathbf{1}_{(n,n+1)}$ 和 $g_n=\mathbf{1}_{(0,1/n)}$。固定任意 $x>0$，两个区间最终都不含 $x$，所以两列都逐点趋于零。接着算积分：$\int f_n=1$，而 $\int g_n=1/n\to0$。因此只知道逐点极限，还不能决定积分的极限。}{Work on the same space $(0,\infty)$ with $f_n=\mathbf{1}_{(n,n+1)}$ and $g_n=\mathbf{1}_{(0,1/n)}$. Each fixed $x>0$ eventually lies in neither interval, so both sequences converge pointwise to zero. But $\int f_n=1$ and $\int g_n=1/n\to0$. Pointwise convergence alone does not determine the limit of the integrals.}
+\APS{再核对控制函数这个假设。$g_n$ 由可积函数 $\mathbf{1}_{(0,1)}$ 统一控制，所以可以使用控制收敛定理。若一个非负函数 $h$ 能几乎处处同时控制所有 $f_n$，则在每个 $(n,n+1)$ 上 $h\ge1$ 几乎处处。对任意 $M$，积分至少为 $M$，所以这样的 $h$ 不可积。常数 $1$ 虽然控制了 $f_n$，在整个空间上也不可积。}{Now check domination. All $g_n$ are bounded by the integrable function $\mathbf{1}_{(0,1)}$, so dominated convergence applies. If a nonnegative $h$ dominates all $f_n$ almost everywhere, then $h\ge1$ almost everywhere on every $(n,n+1)$. Integrating over the first $M$ disjoint intervals gives at least $M$, so $h$ cannot be integrable. The constant function $1$ is a bound but is not integrable on this space.}
+\APS{最后核对 Fatou 引理：对 $f_n$ 它只给出 $0\le1$，并没有矛盾。口试时先说清楚用的是等式还是不等式，再指出例子中哪条假设成立、哪条失败。}{Finally, Fatou's lemma gives only $0\le1$ for $f_n$, so there is no contradiction. In an oral answer, say whether the theorem gives an equality or an inequality, then identify exactly which hypotheses hold and which fail.}
+
 \subsection{Riemann 积分与 Lebesgue 积分的关系 | Riemann versus Lebesgue integrals}
 \noindent 有界函数在闭区间上 Riemann 可积，则它 Lebesgue 可积且两者相等。证明用上下和夹逼：阶梯函数是简单函数，Darboux 上下和的积分给出上下界，分割加细后两边逼近同一个值。因此 Lebesgue 积分是 Riemann 积分的真推广，而不是另一套无关的积分。
 \EN{If a bounded function on a closed interval is Riemann integrable, then it is Lebesgue integrable and the two integrals agree. The proof squeezes the function between step functions, which are simple functions: the integrals of the Darboux upper and lower sums bound it from above and below, and refining the partition makes the two bounds approach the same value. The Lebesgue integral is thus a genuine extension of the Riemann integral, not an unrelated construction.}
