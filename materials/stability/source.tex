@@ -62,7 +62,7 @@ $\dot x=x$ & $x(t)=x_0e^\tau$ & 不稳定；任意小的非零初值最终越过
 \Loc{教材衔接：§3.5，定理 3.11 给出常系数线性系统的特征值判据。以下劳斯表是计算这个判据的方法，按控制课程资料补充；缺项例取自你粘贴的笔记并重新验算。}
 \APS{对 $\dot x=Ax$，若 $p(s)=\det(sI-A)$ 的根全满足 $\operatorname{Re}s<0$，则 $A$ 称 Hurwitz，原点全局指数稳定。只要有一个根实部 $>0$，原点就不稳定。若没有右半平面根，但出现零根或纯虚根，原点\textbf{不渐近稳定}；若还要分“稳定”与“不稳定”，需检查这些虚轴特征值的 Jordan 块是否都为一阶。劳斯表的首列变号数用来计数\textbf{开右半平面}根（含重数），不是直接在数虚轴根。}{Strictly negative real parts make $A$ Hurwitz; the origin is globally exponentially stable. Any positive real part implies instability. If there are no right-half-plane roots but roots on the imaginary axis, asymptotic stability fails and ordinary stability requires checking that the corresponding Jordan blocks have size one. Routh sign changes count roots strictly in the right half-plane, with multiplicity.}
 
-\subsection{一般计算步骤：先按幂次填两行，再递推}
+\subsection{一般计算步骤：先按幂次填两行，再递推 | Routh table: fill the first two rows and apply the recurrence}
 \APS{写 $p(s)=a_ns^n+a_{n-1}s^{n-1}+\cdots+a_1s+a_0$，先保证 $a_n>0$（必要时整体乘 $-1$）。\textbf{任何缺项都在原位置填 $0$，不能把后续系数向左挪。}若 $a_0=0$，先提取 $s$ 的最高公共幂，记下零根；此时已经不是严格 Hurwitz，再按需要检查剩余因子。}{Normalize the leading coefficient to be positive. Insert a zero for each missing power without shifting the coefficients. If the constant coefficient vanishes, factor out the zero roots first; strict Hurwitz stability is already ruled out.}
 \FORMULA{劳斯表前两行及下一行}{First two Routh rows and the recurrence}
 \[
@@ -84,7 +84,7 @@ s^3&1&5\\ s^2&4&2\\ s^1&9/2&0\\ s^0&2&0
 首列 $1,4,9/2,2$ 全正，零次变号，全部根在开左半平面。可用 $(s+1)^2(s+2)$ 复核。}{The first-column entries are $1,4,9/2,2$. There are no changes of sign or exceptional zeros; equivalently the factorization shows all roots are negative.}
 
 \par\Needspace{10\baselineskip}
-\subsection{缺项、零主元和全零行：分开处理}
+\subsection{缺项、零主元和全零行：分开处理 | Missing coefficients, zero pivots, and rows of zeros}
 \Topic{情况一：多项式缺项。只在对应的幂次位置补零}
 \APS{附件中的 $p(s)=s^4+3s+2$ 应写成 $s^4+0s^3+0s^2+3s+2$。所以首行是 $(1,0,2)$，第二行是 $(0,3,0)$。缺项处理完，再看劳斯表有无特殊情况；第二行虽以零开头，却还有一个 $3$，所以它\textbf{不是}全零行。}{The missing $s^3$ and $s^2$ terms produce zeros in their own slots. The second row contains $3$, so it is not an all-zero row.}
 \Topic{情况二：零主元。只换首项，保留同一行的其余数字}
@@ -116,7 +116,7 @@ p(s)=(s+2)(s^2+1).
 \section{李亚普诺夫方程 | The Lyapunov equation}
 \Loc{教材定位：§3.5，矩阵二次型与例 1，印刷页 pp.~74--77。教材记号为 $C=A^{\mathsf T}B+BA$；本文用 $B=P,C=-Q$，这样需要验证的是 $P>0,Q>0$。}
 
-\subsection{从二次型的导数得到矩阵方程}
+\subsection{从二次型的导数得到矩阵方程 | From the derivative of a quadratic form to a matrix equation}
 \APS{只讨论连续时间常系数实线性系统 $\dot x=Ax$。选择对称矩阵 $P$，设 $V(x)=x^{\mathsf T}Px$。对两个 $x$ 都求导，得到
 \[
 \dot V=(Ax)^{\mathsf T}Px+x^{\mathsf T}P(Ax)
@@ -129,7 +129,7 @@ p(s)=(s+2)(s^2+1).
 这里 $P>0$ 指 $x^{\mathsf T}Px>0$ 对所有 $x\ne0$ 成立，不是说 $P$ 的元素全都大于零。}{For $\dot x=Ax$, differentiating $V=x^{\mathsf T}Px$ gives $x^{\mathsf T}(A^{\mathsf T}P+PA)x$. Prescribing this as $-x^{\mathsf T}Qx$ yields the Lyapunov equation. Start with a positive definite $Q$, often the identity, and verify that the resulting symmetric $P$ is positive definite as a quadratic form.}
 \APS{\textbf{判据。} $A$ 是 Hurwitz，当且仅当对每个对称 $Q>0$，方程有唯一对称正定解 $P$。验证时，找到\textbf{一对} $Q>0$、$P>0$ 满足等式就够了。若 $P,Q>0$，记 $\mu=\lambda_{\min}(Q)/\lambda_{\max}(P)>0$，则 $\dot V\le-\mu V$，所以 $V(t)\le V(0)e^{-\mu t}$；再用 $V$ 与 $\norm{x}^2$ 的上下界得到全局指数稳定。反方向可取 $P=\int_0^\infty e^{A^{\mathsf T}t}Qe^{At}\,dt$，Hurwitz 保证积分收敛。}{A Hurwitz matrix gives a unique symmetric positive definite solution for each symmetric positive definite $Q$. For certification, one such pair is enough. The inequality $\dot V\le-\mu V$ yields exponential decay and comparison with $\|x\|^2$ gives global exponential stability. The convergent integral displayed above provides the converse construction.}
 
-\subsection{算例：选 \texorpdfstring{$Q=I$}{Q=I}，按矩阵对应位置列式}
+\subsection{算例：选 \texorpdfstring{$Q=I$}{Q=I}，按矩阵对应位置列式 | Worked example: set Q equal to I and match matrix entries}
 \EX{教材例 1 的矩阵是 $A=\begin{pmatrix}-1&1\\2&-3\end{pmatrix}$。设 $P=\begin{pmatrix}p&r\\r&q\end{pmatrix}$；选 $Q=I$，避免把已知矩阵与待求矩阵混在一起。先乘矩阵，再逐项对比：
 \[
 A^{\mathsf T}P+PA=

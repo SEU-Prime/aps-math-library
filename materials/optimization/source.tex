@@ -26,7 +26,7 @@
 \noindent\textbf{记号说明：}除原讲义明确写作极大化的例题外，本版统一用教材极小化标准形式和判别数 $z_j-c_j$。每道新增练习都按同一符号系统核算。\par
 
 \clearpage
-\section*{图解一：为什么单纯形法沿边换基？}
+\section*{图解一：为什么单纯形法沿边换基？ | Diagram 1: Why simplex pivots move along edges}
 \label{opt:graphs}
 \pdfbookmark[0]{理论与算法图解}{opt-graphs}
 \noindent\textit{教材第 2.1、2.2 节及第 3.1 节；第二讲《凸规划》PPT 幻灯片 17--21。图按讲义工厂模型重绘。}
@@ -62,7 +62,7 @@
 \EN{An entering variable specifies a candidate direction. The ratio test identifies the first basic variable to reach zero. The final objective line supports the feasible polygon.}
 
 \clearpage
-\section*{图解二：什么时候用原始、两阶段或对偶单纯形？}
+\section*{图解二：什么时候用原始、两阶段或对偶单纯形？ | Diagram 2: When to use primal, two-phase, or dual simplex}
 \noindent\textit{教材第 3.1、3.2.1、4.2 节。下图和手算专章统一采用 $d=z-c$ 的极小化记号。}
 \begin{center}
 \begin{tikzpicture}[>=Latex,
@@ -104,7 +104,7 @@ box/.style={draw=blue!55!black,rounded corners=2pt,align=center,inner sep=5pt,te
 \textbf{口试对照。} 原始法先问“哪个变量进入有利”，才问“走到多远会撞到可行边界”。对偶法先修一条负右端，从允许修复该行的列里挑一个还能保住对偶可行的主元。第一阶段则只问能不能找到原问题的可行点。
 
 \clearpage
-\section*{图解三：方向导数、梯度与乘子怎么读？}
+\section*{图解三：方向导数、梯度与乘子怎么读？ | Diagram 3: Reading directional derivatives, gradients, and multipliers}
 \noindent\textit{教材第 7.2 节和第 10.1--10.2 节。图中的模型和数值见后文“非线性最优性补充”。}
 \begin{center}
 \begin{tikzpicture}[>=Latex,x=2.25cm,y=1.75cm,every node/.style={font=\small}]
@@ -144,12 +144,12 @@ box/.style={draw=blue!55!black,rounded corners=2pt,align=center,inner sep=5pt,te
 \end{center}
 椭圆对应 $f(x)=\tfrac12(x_1^2+4x_2^2)$ 的水平线。红线方向只用当前梯度，最优步长取沿红线的切点；绿线方向解 $Qd=-\nabla f$，把两个坐标方向的曲率区别考虑进去。这里一步到极小点是二次模型刚好等于原函数，并非一般非线性问题的结论。
 \clearpage
-\section*{单纯形表手算专章}
+\section*{单纯形表手算专章 | Hand calculations with simplex tableaux}
 \label{opt:tableau}
 \pdfbookmark[0]{单纯形表手算专章}{opt-tableau}
 \noindent\textit{本专章以陈宝林《最优化理论与算法》（第 2 版）第 2.1、2.2 节和第 3.1--3.4 节为依据。页码按教材印刷页码。除另有说明，一律采用教材的极小化标准形式及判别数 $z_j-c_j$。数字题用来演练同一套规则。}
 
-\subsection*{一、标准形式与基：从原题到第一张表}
+\subsection*{一、标准形式与基：从原题到第一张表 | 1. Standard form, a basis, and the first tableau}
 \noindent\textit{教材第 26--35、37--40 页。}
 \[
   \min f=cx,\qquad Ax=b,\quad x\ge0.
@@ -176,7 +176,7 @@ box/.style={draw=blue!55!black,rounded corners=2pt,align=center,inner sep=5pt,te
 \EN{A basis is a choice of independent columns. It gives a basic feasible solution only when $B^{-1}b$ is componentwise nonnegative.}
 
 \clearpage
-\subsection*{二、每一格从哪里来：先推公式，再填表}
+\subsection*{二、每一格从哪里来：先推公式，再填表 | 2. Deriving the entries of the tableau}
 \noindent\textit{教材第 3.1.1--3.1.4 节，尤其是第 44--46 页表 3.1.1、表 3.1.2。}
 约束变为
 \[
@@ -217,7 +217,7 @@ f&&0&0&-3&-13
 \EN{The objective row reads $f+\sum_j d_jx_j=f_0$. Under this sign convention, a positive criterion number identifies a candidate for improving a minimization objective.}
 
 \clearpage
-\subsection*{三、每轮统一做五步：一张纸上怎么写}
+\subsection*{三、每轮统一做五步：一张纸上怎么写 | 3. Five steps for each iteration by hand}
 \noindent\textit{教材第 3.1.2--3.1.4 节。}
 \begin{enumerate}
 \item \textbf{看判别数。} 先确认约束右端全非负。对极小化，若所有非基判别数 $d_j\le0$，停止。否则常按教材表算选最大正判别数 $d_k$，把 $x_k$ 的列框出来。
@@ -252,7 +252,7 @@ f&&d_1&d_2&\cdots&d_n&f_0&
 \EN{Choose the entering column, write the valid ratios, normalize the pivot row, eliminate the entering column, and check the new basic solution.}
 
 \clearpage
-\subsection*{四、三轮手算（上）：从建表到第一次换基}
+\subsection*{四、三轮手算（上）：从建表到第一次换基 | 4. Three iterations, part I: setup and the first pivot}
 \noindent 练习模型：$\max g=15x_1+7x_2+3x_3$，满足
 \[
 x_1\le4,\qquad 2x_1+x_2\le12,\qquad 2x_1+2x_2+x_3\le20,\qquad x\ge0.
@@ -292,7 +292,7 @@ f&&0&7&3&-15&0&0&-60
 \end{enumerate}
 
 \clearpage
-\subsection*{五、三轮手算（下）：完成迭代并做独立核验}
+\subsection*{五、三轮手算（下）：完成迭代并做独立核验 | 5. Three iterations, part II: completion and independent check}
 \paragraph{第二轮：$x_2$ 进基，$s_2$ 离基。}
 上一表底行 $d_{x_2}=7$。 $x_2$ 列为 $(0,1,2)^{\mathsf T}$，比值写成“跳过、$4/1=4$、$12/2=6$”。主元为第 2 行的 $1$：
 \[
@@ -327,7 +327,7 @@ f&&0&0&0&-7&-1&-3&-100
 \EN{At the last tableau, every nonbasic criterion number is nonpositive. The basic solution attains an independent upper bound of $100$ for the original maximization problem.}
 
 \clearpage
-\subsection*{六、终点判读：无界、其他最优解、退化和反循环}
+\subsection*{六、终点判读：无界、其他最优解、退化和反循环 | 6. Unboundedness, alternative optima, degeneracy, and anti-cycling}
 \noindent\textit{教材第 2.2 节、第 3.1.4 节、第 3.3 节（第 66--73 页）。}
 \paragraph{无界：写出射线作为证据。}
 对当前可行基，若 $d_k>0$ 且 $y_k\le0$，取 $x_k=\theta\ge0$、其余非基变量为零。方向 $q$ 的基分量为 $-y_k$，第 $k$ 个分量为 $1$，其余为 $0$。于是 $Aq=0$、$q\ge0$、$cq=-d_k<0$。例如 $\min(-x_2)$，$x_1-x_2=1$，$x\ge0$：令 $(x_1,x_2)=(1,0)+\theta(1,1)$ 就使目标趋于 $-\infty$。对照 $\min x_2$ 使用同一可行域：目标有限，最优值为 $0$。可行域无界和目标无界必须分别判断。
@@ -347,7 +347,7 @@ f&&0&0&0&-7&-1&-3&-100
 \EN{Unboundedness requires an improving feasible ray. A zero criterion number can yield another optimum if a positive feasible move exists. Degeneracy alone does not imply multiple optima.}
 
 \clearpage
-\subsection*{七、两阶段法：人为造基，怎样切回原目标}
+\subsection*{七、两阶段法：人为造基，怎样切回原目标 | 7. Two-phase simplex: an artificial basis and return to the original objective}
 \noindent\textit{教材第 3.2.1 节，第 50--52 页。后面原讲义保留了带混合约束的两阶段完整算例。}
 先使等式右端非负。原列中找不到合适的单位基列时，在相应行加入人工变量 $a_i\ge0$，最小化 $W=\sum a_i$。用人工列与已可用的原列组成第一阶段的基。目标行用 $W$ 的系数和第一阶段的 $c_B$ 计算，不能搬用原问题的判别数。
 \begin{itemize}
@@ -372,7 +372,7 @@ $x=2$ 与 $x+s=1$ 不可能同时成立。加 $a$ 后有 $x+a=2$ 以及 $x+s=1$�
 \EN{A zero Phase I optimum proves feasibility. Remove zero-valued basic artificial variables by pivoting or by deleting redundant rows before rebuilding the original objective row.}
 
 \clearpage
-\subsection*{八、对偶单纯形法：旧最优表右端变负时怎样算}
+\subsection*{八、对偶单纯形法：旧最优表右端变负时怎样算 | 8. Dual simplex: when an optimal tableau's right-hand side becomes negative}
 \noindent\textit{教材第 4.2 节，第 133--136 页。仍用 $\min f=cx$ 和底行 $d=z-c$。}
 普通单纯形法从 $\bar b\ge0$ 出发，逐轮寻求 $d\le0$。对偶单纯形法从 $d\le0$ 出发，逐轮保持这个符号，直到右端也非负。
 \begin{enumerate}
@@ -407,7 +407,7 @@ f&&-1&0&-2&0&-2
 令非基 $x_1=s_1=0$，得 $x_2=1,s_2=2$，故原利润为 $2$。直接检验：$3x_1+2x_2\le2(2x_1+x_2)\le2$，所以 $2$ 确为最优值。
 \EN{Dual simplex keeps dual feasibility and repairs primal feasibility. Choose a row with negative right-hand side before choosing the entering column.}
 \clearpage
-\subsection*{两种进一步的表法：大 $M$ 法与修正单纯形法}
+\subsection*{两种进一步的表法：大 $M$ 法与修正单纯形法 | Two further methods: Big M and revised simplex}
 \noindent\textit{教材第 3.2.2、3.4.1 节。两者解决的问题不同：前者处理人工变量，后者改变每轮计算和存储的方式。}
 \paragraph{大 $M$ 法怎样填表？}
 在极小化中，把原目标和人工变量惩罚写在同一行，$F=cx+M\sum_i a_i$。$M$ 是形式上的充分大的正量。先把每个目标系数写成 $\alpha M+\beta$，按表身 $d_j=c_By_j-c_j$ 计算底行。比较两项时先比 $M$ 的系数 $\alpha$，相同才比常数 $\beta$。主列、比值和行消去照原始单纯形法做，比值仍由约束行计算。实际手算用系数对，避免随意取一个巨大浮点数。
@@ -773,10 +773,10 @@ x_1=\frac{4+2(-1)}3=\frac23,\qquad x_2=\frac{4-(-1)}3=\frac53,
 \ASK{如何用一句话解释对偶？}{How would you explain duality in one sentence?}{原问题直接选择方案获得利润，对偶问题给资源定价并寻找所有利润的最小上界；在线性规划满足有限最优条件时，这个上界正好等于最大利润。}{The primal chooses activities to obtain profit, while the dual prices resources and finds the smallest valid upper bound on that profit; under finite optimality, the bound equals the maximum profit.}
 
 \clearpage
-\section*{对偶、灵敏度与非线性最优性补充}
+\section*{对偶、灵敏度与非线性最优性补充 | Further topics in duality, sensitivity, and nonlinear optimality}
 \label{opt:theory}
 \pdfbookmark[0]{对偶、灵敏度与非线性最优性补充}{opt-theory}
-\subsection*{九、对偶是怎样从标准形式推出的？}
+\subsection*{九、对偶是怎样从标准形式推出的？ | 9. Deriving the dual from standard form}
 \noindent\textit{教材第 4.1 节，第 122--132 页。统一用极小化方向。}
 对 $\min cx$，$Ax=b$、$x\ge0$，任取行向量 $w$ 满足 $wA\le c$。因为 $x\ge0$，
 \[
@@ -803,7 +803,7 @@ x_1=\frac{4+2(-1)}3=\frac23,\qquad x_2=\frac{4-(-1)}3=\frac53,
 \EN{For the minimization standard form, $wA\le c$ gives the lower bound $wb$. The objective gap is a sum of nonnegative products. At an optimal basis, $w=c_BB^{-1}$ makes the gap zero.}
 
 \clearpage
-\subsection*{十、灵敏度：哪些数据变，表上哪一块要重算？}
+\subsection*{十、灵敏度：哪些数据变，表上哪一块要重算？ | 10. Sensitivity: what to recompute when the data change}
 \noindent\textit{教材第 4.4 节，第 149--156 页。以下均按极小化。}
 \[
 \text{当前基仍最优的检查：}\qquad B^{-1}b\ge0,qquad c_BB^{-1}p_j-c_j\le0\quad (j\in J_N).
@@ -826,7 +826,7 @@ x_1=\frac{4+2(-1)}3=\frac23,\qquad x_2=\frac{4-(-1)}3=\frac53,
 \EN{Changing the right-hand side tests primal feasibility. Changing costs tests the criterion numbers. A new column can be priced without rebuilding the basis.}
 
 \clearpage
-\subsection*{十一、凸性与最优性条件：从线性规划过渡到凸规划}
+\subsection*{十一、凸性与最优性条件：从线性规划过渡到凸规划 | 11. Convexity and optimality: from linear to convex optimization}
 \noindent\textit{教材第 1.4、7.1--7.2 节；对照第二讲主理队 1《凸规划》PPT，幻灯片 3、9--17。}
 \paragraph{定义与判别。}
 集合 $S$ 为凸集，是指任取 $x,y\in S$、$0\le\lambda\le1$，凸组合 $(1-\lambda)x+\lambda y$ 都属于 $S$。定义在凸集上的函数 $f$ 为凸函数，是指
@@ -854,7 +854,7 @@ f((1-\lambda)x+\lambda y)\le(1-\lambda)f(x)+\lambda f(y).
 \EN{For a convex minimization problem, every local optimum is global. Strict convexity implies uniqueness if an optimum exists. At a constrained optimum, the gradient need not vanish.}
 
 \clearpage
-\subsection*{十二、约束最优性：按教材符号写 K--T 条件}
+\subsection*{十二、约束最优性：按教材符号写 K--T 条件 | 12. Constrained optimality: K--T conditions in the textbook's notation}
 \noindent\textit{教材第 7.2 节，尤其是第 216、220--222 页。K--T 条件也称 KKT 条件。}
 教材写成 $\min f(x)$，$g_i(x)\ge0$，$h_j(x)=0$。在可行点 $\bar x$，满足 $g_i(\bar x)=0$ 的是不等式\textbf{起作用约束}，其余不等式不在该点限制局部的一阶移动。若起作用的不等式约束梯度与所有等式约束梯度线性无关，则该点是教材所称的正则点。在相应可微性条件下，正则局部最优点必须满足以下条件。取
 \[
@@ -879,7 +879,7 @@ f((1-\lambda)x+\lambda y)\le(1-\lambda)f(x)+\lambda f(y).
 \EN{With inequalities written as $g_i\ge0$, the textbook subtracts $w_i g_i$ in the Lagrangian and requires $w_i\ge0$. Convexity makes these conditions sufficient for global optimality.}
 
 \clearpage
-\subsection*{十三、无约束算法：最速下降法与牛顿法}
+\subsection*{十三、无约束算法：最速下降法与牛顿法 | 13. Unconstrained methods: steepest descent and Newton's method}
 \noindent\textit{教材第 9.1 节及第 10.1--10.2 节，第 254--255、281--288 页。}
 \paragraph{一般迭代格式。}
 给定当前点 $x^{(k)}$，先找下降方向 $d_k$（满足 $\nabla f(x^{(k)})^{\mathsf T}d_k<0$），再沿该方向确定步长 $\alpha_k>0$，更新 $x^{(k+1)}=x^{(k)}+\alpha_k d_k$。准确一维搜索是在半直线上选使 $f(x^{(k)}+\alpha d_k)$ 最小的步长；实际也可只要求适当下降。方向与步长是两个不同的选择。
@@ -901,7 +901,7 @@ f((1-\lambda)x+\lambda y)\le(1-\lambda)f(x)+\lambda f(y).
 \EN{Steepest descent uses the negative gradient in the Euclidean norm. Newton's direction is computed from a linear system involving the Hessian.}
 
 \clearpage
-\subsection*{进阶方法：一维搜索、共轭梯度与拟牛顿}
+\subsection*{进阶方法：一维搜索、共轭梯度与拟牛顿 | Advanced methods: line search, conjugate gradients, and quasi-Newton methods}
 \noindent\textit{教材第 9.2.1、10.3、10.4.1 节。下列方法分别处理步长、搜索方向、曲率近似。}
 \paragraph{黄金分割法（0.618 法）：已知含极小点的单峰区间。}
 令 $\tau=(\sqrt5-1)/2$，在 $[a,b]$ 中取 $u=b-\tau(b-a)$、$v=a+\tau(b-a)$。若 $\phi(u)>\phi(v)$，丢掉 $[a,u)$；若 $\phi(u)<\phi(v)$，丢掉 $(v,b]$。严格单峰时两值相等可保留 $[u,v]$。通常删除一侧后区间长度缩成原来的 $\tau$，旧试点之一按同一比例留在新区间，只需新算一个值。迭代到区间长度小于给定容差，再用中点作为近似步长。它不需要导数，但需要合适的单峰包围区间。
@@ -924,7 +924,7 @@ $\beta_k=d_k^{\mathsf T}Qg_{k+1}/(d_k^{\mathsf T}Qd_k)$。在标准正定二次�
 把 $y_k$ 代入可直接核对拟牛顿条件。若 $G_k$ 正定且曲率条件成立，新矩阵也正定，下一轮仍可产生下降方向。它保存的是由过去步长和梯度差积累的曲率信息，和只用当前梯度的最速下降不同。
 \EN{Golden-section search reduces a unimodal interval. Conjugate gradient controls the relation between directions. Quasi-Newton methods update an approximate inverse Hessian.}
 \clearpage
-\subsection*{十四、APS 自测与自测答案}
+\subsection*{十四、APS 自测与自测答案 | 14. APS practice questions and answers}
 \noindent 先遮住下半页。每道题写出判断依据，不能只报答案。
 \begin{enumerate}
 \item \textbf{极小化表。} $\min(-3x_1-2x_2)$，$x_1+x_2+s_1=3$，$2x_1+x_2+s_2=4$，所有变量非负。以 $(s_1,s_2)$ 为基，写初表，做第一轮，再继续到最优。
@@ -934,7 +934,7 @@ $\beta_k=d_k^{\mathsf T}Qg_{k+1}/(d_k^{\mathsf T}Qd_k)$。在标准正定二次�
 \item \textbf{口试。} 用英文解释正的判别数与最小比值的分工。再说明退化时哪一句必须加上条件。
 \end{enumerate}
 
-\subsubsection*{自测答案}
+\subsubsection*{自测答案 | Answers to the practice questions}
 \begin{enumerate}
 \item 以 $(x_1,x_2,s_1,s_2\mid\bar b)$ 排列，约束行初始为 $(1,1,1,0\mid3)$、$(2,1,0,1\mid4)$，目标行 $(3,2,0,0\mid0)$。$x_1$ 进基，比值 $3,2$，$s_2$ 离基。消元得
 \[

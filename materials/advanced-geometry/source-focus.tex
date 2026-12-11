@@ -76,13 +76,13 @@
 \section{光滑流形的定义 | Smooth manifolds}\label{f:m}
 \BOOK{陈维桓《微分流形初步》（第 2 版），第二章 §1--§2，p.~54 起}
 
-\subsection{坐标卡、坐标变换与微分结构}
+\subsection{坐标卡、坐标变换与微分结构 | Charts, transition maps, and smooth structures}
 \DEF{一个 \(n\) 维拓扑流形局部同胚于 \(\RR^n\) 的开集，并要求空间满足 Hausdorff 分离性。陈书定义 1.1 在此不列第二可数公理，使用它的定理另作假设；常见现代约定把第二可数性直接列入定义。本讲义的例子均满足它。坐标卡 \((U,\varphi)\) 由开邻域 \(U\subset M\) 与同胚 \(\varphi:U\to\varphi(U)\subset\RR^n\) 组成。}{An \(n\)-manifold is Hausdorff and locally homeomorphic to open subsets of \(\RR^n\). Chen's Definition 1.1 does not include second countability, while many modern definitions do; all examples here satisfy it. A chart consists of an open set \(U\) and its coordinate homeomorphism.}
 \DEF{两张卡 \((U,\varphi),(V,\psi)\) 有交叠时，若坐标变换 \(\psi\circ\varphi^{-1}:\varphi(U\cap V)\to\psi(U\cap V)\) 和逆向变换都光滑，称二者光滑相容。一族两两光滑相容、覆盖 \(M\) 的坐标卡给出光滑图册；把与原图册各卡相容的卡全部加入，得到唯一的极大图册，称为光滑结构。}{Two charts are compatible when the transition between their overlap coordinates and its inverse are smooth. A covering family of compatible charts generates a unique maximal atlas, the smooth structure.}
 \PROOF{为什么可以只检查一组覆盖卡？给两张新加入的卡，在它们交集的任一点找一张原图册中的卡经过该点。新卡之间的过渡在这个点附近可写成两段已知光滑过渡的复合。}{At every point of the overlap of two added charts, their transition factors locally through a chart of the original covering atlas. Both factors are smooth.}
 \DEF{对映射 \(F:M\to N\)，分别在 \(p,F(p)\) 取坐标 \(\varphi,\psi\)，把 \(F\) 写成 \(\psi\circ F\circ\varphi^{-1}\)。它在各点附近都光滑，则 \(F\) 光滑。用图册过渡公式可知不依赖坐标选择；若 \(F\) 双射且 \(F,F^{-1}\) 都光滑，则称光滑同胚。}{A map is smooth if it has smooth local coordinate representatives. Transition maps make this chart-independent. A diffeomorphism is a bijective smooth map with smooth inverse.}
 
-\subsection{例：怎样用局部坐标验证球面是流形}
+\subsection{例：怎样用局部坐标验证球面是流形 | Example: verifying that a sphere is a manifold}
 \EX{取 \(S^2=\{(x,y,z):x^2+y^2+z^2=1\}\)。在 \(z>0\) 的开半球，投影 \((x,y,z)\mapsto(x,y)\) 是到开单位圆盘的坐标卡，逆为 \((u,v)\mapsto(u,v,\sqrt{1-u^2-v^2})\)。对 \(z<0\) 取负根；对 \(x,y\) 分别也做正负半球，共六张卡，覆盖球面。两张卡重叠时，过渡是在一张卡中重建三个分量，再取另一张卡要的两个分量；平方根的被开方数在定义域内严格为正，故过渡和逆都光滑。结论是 \(S^2\) 为二维，不是因为它所在的空间是三维。}{Project an open hemisphere to its two free coordinates. Its inverse recovers the third coordinate by the smooth positive or negative square root. The six hemispheres cover the sphere; transitions reconstruct three coordinates and project to the next two. Thus \(S^2\) is two-dimensional.}
 \PROOF{\textbf{把一处过渡真正写出来。} 在 \(z>0\) 的卡中令 \(u=x,\ v=y\)；在 \(x>0\) 的卡中取 \(s=y,\ w=z\)。重叠区在第一张卡中的条件是 \(u>0,\ u^2+v^2<1\)，因此
 \[
@@ -102,12 +102,12 @@
 \section{切向量与切空间 | Tangent vectors and tangent spaces}\label{f:t}
 \BOOK{同书第二章 §3，p.~69 起}
 
-\subsection{从曲线的速度到点上的导子}
+\subsection{从曲线的速度到点上的导子 | From curve velocities to derivations at a point}
 \DEF{固定 \(p\in M\)。把在 \(p\) 的某邻域内相等的光滑函数视为同一函数芽，记这些芽为 \(C_p^\infty\)。切向量 \(v\in T_pM\) 是线性映射 \(v:C_p^\infty\to\RR\)，满足点上的 Leibniz 法则：\(v(fg)=f(p)v(g)+g(p)v(f)\)。一条通过 \(p\) 的光滑曲线 \(\gamma(0)=p\) 给出导子 \(\gamma'(0)(f)=(f\circ\gamma)'(0)\)。这就把“速度”定义在抽象流形上，不用从两个点相减。}{A tangent vector at \(p\) is a derivation on germs of smooth functions, obeying the Leibniz rule at \(p\). A curve through \(p\) gives a derivation by differentiating the composition with a test function at zero. No subtraction of two manifold points is needed.}
 \THM{取 \(p\) 附近坐标 \(x=(x^1,\ldots,x^n)\)，则 \(\partial_{x^1}|_p,\ldots,\partial_{x^n}|_p\) 构成 \(T_pM\) 的一组基，而且 \(v=\sum_i v(x^i)\partial_{x^i}|_p\)。任意切向量都是一条过 \(p\) 的曲线在零时刻的速度。}{The coordinate derivations form a basis. The coefficients of \(v\) are \(v(x^i)\). Every tangent vector is realized by a curve through \(p\).}
 \PROOF{令 \(a=x(p)\)。在小坐标球内，由微积分基本定理写 \(f(x)=f(a)+\sum_i(x^i-a^i)f_i(x)\)，其中 \(f_i(x)=\int_0^1\partial_i f(a+t(x-a))\,\dd t\)，故 \(f_i(a)=\partial_i f(a)\)。导子杀掉常数；对每项用 Leibniz 法则只剩 \(v(x^i)f_i(a)\)。把等式作用在 \(x^j\) 上得分量唯一。坐标里取 \(\gamma(t)=x^{-1}(a+t(v(x^1),\ldots,v(x^n)))\)，便实现所求速度。}{Express \(f-f(a)\) as coordinate differences times smooth coefficients by integrating along a line segment. The derivation kills constants and retains only the first derivatives at \(a\). Testing coordinate functions proves uniqueness. A straight line in coordinates realizes any given coefficients.}
 
-\subsection{切映射：追踪基点、方向和矩阵}
+\subsection{切映射：追踪基点、方向和矩阵 | Tangent maps: base points, directions, and matrices}
 \FORMULA{切映射}{Differential / tangent map}
 \[
   F_{*p}:T_pM\longrightarrow T_{F(p)}N,\qquad
@@ -134,12 +134,12 @@ Jacobi 矩阵随底点光滑变化且可逆，逆向变换由 \(\Phi^{-1}\) 给�
 \chapterbreak
 \section{李群与李代数 | Lie groups and Lie algebras}\label{f:g}
 \BOOK{同书第六章 §1，p.~266 起；向量场括号的定义见第三章 §2}
-\subsection{光滑群运算与左移动}
+\subsection{光滑群运算与左移动 | Smooth group operations and left translation}
 \DEF{李群 \(G\) 同时是群和光滑流形，且 \((g,h)\mapsto gh^{-1}\) 光滑。这等价于乘法 \(G\times G\to G\) 和取逆 \(G\to G\) 都光滑。若流形为复流形、群运算全纯，则称复李群。复李群忘掉复结构后是实李群，实维为原复维的两倍。}{A Lie group is a smooth manifold and a group for which \((g,h)\mapsto gh^{-1}\) is smooth, equivalently multiplication and inversion are smooth. A complex Lie group has holomorphic operations on a complex manifold. Its underlying real Lie group has twice the dimension.}
 \APS{左移动 \(L_g(h)=gh\) 是光滑同胚，逆是 \(L_{g^{-1}}\)。所以 \((L_g)_{*e}:T_eG\to T_gG\) 为线性同构。任取 \(X\in T_eG\)，令 \(X^L(g)=(L_g)_{*e}X\)，就得到唯一在 \(e\) 取值为 \(X\) 的左不变场：\(L_h\circ L_g=L_{hg}\) 给出左不变性，反过来令出发点为 \(e\) 又得到该定义。分量由对光滑乘法求偏导而来，所以随 \(g\) 光滑。}{Left translation is a diffeomorphism, so its differential identifies \(T_eG\) with \(T_gG\). Transporting \(X\) by these maps gives the unique left-invariant field with value \(X\) at \(e\). Left invariance follows from the multiplication law for translations, and smoothness from differentiating smooth multiplication.}
 \PROP{这也给切丛的一个特殊结论：\(G\times T_eG\to TG,\ (g,X)\mapsto(g,(L_g)_{*e}X)\) 是光滑同胚，逆用 \(L_{g^{-1}}\) 的切映射。这是\textbf{李群}的切丛总能整体平凡化的理由。}{Left translation trivializes \(TG\) globally. Translate back by \(g^{-1}\) for the inverse. The argument uses the group structure, not just local coordinates.}
 
-\subsection{先延拓、再取括号、最后回到单位元}
+\subsection{先延拓、再取括号、最后回到单位元 | Extend, take the bracket, and evaluate at the identity}
 \DEF{李代数是一个向量空间，带双线性括号 \([\,,\,]\)，满足 \([X,Y]=-[Y,X]\) 和 Jacobi 恒等式
 \([X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0\)。
 对切向量场，括号定义为 \([A,B]f=A(Bf)-B(Af)\)。二阶导数相消，剩下一阶导子；Jacobi 恒等式来自算子交换子的展开。}{A Lie algebra is a vector space with a bilinear skew-symmetric bracket satisfying the Jacobi identity. On vector fields the bracket is the commutator of derivations. Second-order terms cancel, and the Jacobi identity follows by expanding the operator commutators.}
@@ -158,7 +158,7 @@ Jacobi 矩阵随底点光滑变化且可逆，逆向变换由 \(\Phi^{-1}\) 给�
 \chapterbreak
 \section{李群与李代数的双向转换 | From groups to algebras and back}\label{f:e}
 \BOOK{同书第六章 §3，p.~290 起；一般的积分定理参见文末 Etingof 讲义}
-\subsection{从代数中的一个向量到群中的一个子群}
+\subsection{从代数中的一个向量到群中的一个子群 | From a Lie algebra element to a one-parameter subgroup}
 \DEF{给定 \(X\in\lieg\)，以 \(e\) 为初值解左不变场的方程 \(\gamma'_X(t)=(L_{\gamma_X(t)})_{*e}X\)。其解是唯一具有初速度 \(X\) 的单参数子群（即从 \((\RR,+)\) 到 \(G\) 的光滑群同态）。写
 \(\exp_G X=\gamma_X(1)\)，于是 \(\exp_G(tX)=\gamma_X(t)\)。}{Solve the left-invariant differential equation starting at the identity. Its solution is the unique smooth homomorphism \(\RR\to G\) with initial velocity \(X\). The exponential map evaluates that solution at time one.}
 \PROOF{在共同定义区间内，\(t\mapsto\gamma_X(s+t)\) 与 \(t\mapsto\gamma_X(s)\gamma_X(t)\) 解同一方程，且在 \(t=0\) 初值相同，因为左移动保持该场。所以局部满足群法则。左移同一段局部解可以反复延拓到任意正负时间，不需要假设 \(G\) 紧致。反过来，对单参数子群的群法则求导就得到同一初值问题。}{Uniqueness yields the local addition law. Translating the same short solution repeatedly extends it to every real time. Conversely, differentiating a one-parameter subgroup's addition law gives the same initial value problem.}
@@ -170,7 +170,7 @@ Jacobi 矩阵随底点光滑变化且可逆，逆向变换由 \(\Phi^{-1}\) 给�
 \READ{The exponential of \(tX\) is the sum over nonnegative integers \(k\) of \(t^kX^k\) divided by \(k\) factorial. Its derivative at zero is \(X\).}
 \APS{在矩阵群上方程化为 \(A'(t)=A(t)X,\ A(0)=I\)，逐项求导验证指数级数是解。若 \(XY=YX\)，由二项式公式有 \(e^{X+Y}=e^Xe^Y\)；一般无此等式。因为 \((\dd\exp_G)_0=\id_{\lieg}\)，逆函数定理给出零附近到单位元附近的光滑同胚；这只说明存在局部对数，不等于全局一一或全局满射。}{The matrix exponential solves \(A'=AX,\ A(0)=I\). For commuting matrices exponentials add multiplicatively, but not in general. The derivative of the exponential at zero is the identity, so a local inverse exists near the identity; global injectivity and surjectivity do not follow.}
 
-\subsection{群同态求微分；代数同态何时可积分？}
+\subsection{群同态求微分；代数同态何时可积分？ | Differentiating group homomorphisms and integrating Lie algebra homomorphisms}
 \THM{若 \(F:G\to H\) 是光滑群同态，则 \(F(e_G)=e_H\)，\((\dd F)_{e_G}:\lieg\to\lieh\) 保持李括号，而且
 \[
  F\bigl(\exp_G(tX)\bigr)=\exp_H\bigl(t\,(\dd F)_{e_G}X\bigr).
@@ -181,7 +181,7 @@ Jacobi 矩阵随底点光滑变化且可逆，逆向变换由 \(\Phi^{-1}\) 给�
 \EX{\((\RR,+)\) 和 \(S^1\) 的实李代数都是一维且括号为零，商映射是 \(t\mapsto e^{it}\)，核为 \(2\pi\mathbb Z\)。这说明同一李代数不能区分圆与直线。进一步，反方向若想找同态 \(S^1\to(\RR,+)\) 实现非零的一维代数同态，不可能：紧空间的连续像紧，而 \((\RR,+)\) 的唯一紧子群是 \(\{0\}\)。}{The real line and the circle have the same one-dimensional abelian Lie algebra, but the covering \(t\mapsto e^{it}\) has kernel \(2\pi\mathbb Z\). In the opposite direction no nonzero Lie algebra map can lift to a group homomorphism \(S^1\to\RR\), since the image would be a compact additive subgroup.}
 
 \PROOF{\textbf{怎样判断局部公式能否成为全局同态？} 对圆群，先在覆盖空间 \(\RR\) 上写一维代数同态 \(a\mapsto\lambda a\) 对应的公式 \(t\mapsto e^{i\lambda t}\)。想把它写成 \(F(e^{it})=e^{i\lambda t}\)，必须检查代表元：\(t\) 和 \(t+2\pi\) 给同一个输入，输出也必须相同。这恰好要求 \(e^{2\pi i\lambda}=1\)，即 \(\lambda\in\mathbb Z\)。若 \(\lambda=k\in\mathbb Z\)，得到 \(F(z)=z^k\)，是定义良好的群同态；若 \(\lambda=\tfrac12\)，虽然单位元附近可选单值角度写出公式，却不能延到整个圆。一般地，连通源群的代数同态先提升到源群的单连通覆盖上；要降回源群，提升得到的群同态必须把覆盖映射的核送到目标单位元。}{A Lie algebra map of the circle is multiplication by \(\lambda\in\RR\). On the universal cover it integrates to \(t\mapsto e^{i\lambda t}\). It descends to the circle exactly when replacing \(t\) by \(t+2\pi\) changes nothing, i.e. \(\lambda\in\mathbb Z\). For integral \(k\) it gives \(z\mapsto z^k\). In general the homomorphism on the simply connected cover descends if and only if it kills the kernel of the covering map.}
-\subsection{已经给出矩阵群时怎样求李代数？}
+\subsection{已经给出矩阵群时怎样求李代数？ | Finding the Lie algebra of a matrix group}
 \THM{设 \(G\) 是 \(\GL(n,\mathbb K)\) 的闭子群，其中 \(\mathbb K=\RR\) 或 \(\CC\)，将其视为实李群。闭子群定理给出嵌入李群结构。于是
 \[
  \lieg=\{X\in\Mat_n(\mathbb K):e^{tX}\in G\ \text{对所有 }t\in\RR\}.
@@ -193,7 +193,7 @@ Jacobi 矩阵随底点光滑变化且可逆，逆向变换由 \(\Phi^{-1}\) 给�
 \chapterbreak
 \section{典型实、复矩阵群 | Classical real and complex matrix groups}\label{f:x}
 \BOOK{同书第二章 §5 中有关一般线性群及其子群的例子，第六章 §1、§3；下表区分所用数域及实、复维数}
-\subsection{第一步：列出群条件和单位元处的线性条件}
+\subsection{第一步：列出群条件和单位元处的线性条件 | Step 1: group equations and their linearization at the identity}
 \APS{记 \(A^T\) 为转置，\(A^*=\overline A^{\,T}\) 为共轭转置，\(\mathbb K=\RR\) 或 \(\CC\)。下表各代数的括号都是 \(XY-YX\)。在复矩阵里取值，不等于该群是复李群；关键是群的流形与运算是否具有复结构。}{Write \(A^T\) for transpose and \(A^*=\overline A^T\) for conjugate transpose. All the matrix Lie algebras below use the commutator bracket. A group of complex matrices need not be a complex Lie group.}
 \begin{center}
 \small\renewcommand{\arraystretch}{1.26}
@@ -212,14 +212,14 @@ Jacobi 矩阵随底点光滑变化且可逆，逆向变换由 \(\Phi^{-1}\) 给�
 \end{center}
 \APS{上表中写 \(\dim_{\mathbb K}\) 的各行：取 \(\mathbb K=\RR\) 就是实维；取 \(\mathbb K=\CC\) 就是复维，实维须乘 2。例如 \(\SL(2,\CC)\) 复维 3、实维 6；\(\SU(2)\) 实维 3。\(U(n),SU(n)\) 指通常的紧酉群，本讲义按实李群处理。}{In the rows marked \(\dim_{\mathbb K}\), the complex case gives complex dimensions; the underlying real dimensions are twice as large. For example \(\SL(2,\CC)\) has complex dimension three and real dimension six, whereas \(\SU(2)\) has real dimension three. The compact unitary groups are treated as real Lie groups here.}
 
-\subsection{第二步：逐条验证，不能只写必要条件}
+\subsection{第二步：逐条验证，不能只写必要条件 | Step 2: verify sufficiency, not just necessity}
 \PROOF{\textbf{一般线性群与特殊线性群。} \(\GL\) 是全体矩阵的开子集，所以 \(T_I\GL=\Mat_n(\mathbb K)\)。对 \(A(t)=I+tX+o(t)\)，行列式沿各列作一阶展开，得 \(\det A(t)=1+t\,\tr X+o(t)\)，故 \(\SL\) 的切向量必须无迹。反之，\(\det(e^{tX})=e^{t\tr X}\)（可在复数域把矩阵上三角化，再看对角元），所以无迹 \(X\) 的指数始终留在 \(\SL\)。迹是一个满射线性函数，故维数比全矩阵空间少一（在各自数域上计）。}{\(\GL\) is open in matrix space. The first variation of determinant at the identity is trace. Conversely, \(\det e^{tX}=e^{t\tr X}\) by triangularization, so trace zero is sufficient for the exponential to stay in \(\SL\). This removes one dimension over the specified field.}
 \PROOF{\textbf{正交群。} 对 \(A(t)^TA(t)=I\) 求导得 \(X^T+X=0\)。反过来 \(X^T=-X\) 时，\((e^{tX})^Te^{tX}=e^{-tX}e^{tX}=I\)。反对称矩阵对角为零，只有上三角部分可任意取值，维数为 \(n(n-1)/2\)。正交条件推出 \((\det A)^2=1\)，所以 \(\det A=1\) 这一部分是开闭子集，单位元附近与 \(\OO\) 相同，二者的李代数相同。这一结论对实、复两种正交群都成立。}{Differentiating \(A^TA=I\) gives skew-symmetry, and exponentiation proves sufficiency. The strictly upper triangular entries are free. The determinant takes only \(+1\) or \(-1\), so the determinant-one subset has the same identity neighborhood and Lie algebra.}
 \PROOF{\textbf{酉群。} 对 \(A(t)^*A(t)=I\) 沿\emph{实}参数求导，得 \(X^*+X=0\)。反向用 \((e^{tX})^*=e^{tX^*}=e^{-tX}\)。斜 Hermite 矩阵的 \(n\) 个对角元各为一个纯虚实自由度，上三角每个复数有两个实自由度，下三角由共轭负号决定，合计 \(n+2\binom n2=n^2\)。再要求 \(\det A=1\) 给 \(\tr X=0\)，并且可用指数证明充分性；这里的迹已是纯虚数，只再去掉一个\emph{实}自由度。}{Differentiate the Hermitian constraint along real time and use the conjugate transpose of the exponential to prove sufficiency. The skew-Hermitian matrices have \(n\) imaginary diagonal parameters and two real parameters per strictly upper triangular entry. The trace is purely imaginary, so the special unitary condition removes one real dimension.}
 \REM{为什么 \(\GL(n,\CC),\SL(n,\CC),\OO(n,\CC),\SO(n,\CC)\) 是复李群？\(\GL\) 是复矩阵空间中的开集；在可逆矩阵上行列式的微分非零；在 \(A^TA=I\) 的点，映射 \(A\mapsto A^TA\) 的微分 \(B\mapsto A^TB+B^TA\) 对复对称矩阵满射（给 \(S=S^T\)，可取 \(B=\tfrac12 AS\)）；所以相应约束集有复子流形结构。群运算来自环境全纯映射。对比之下，\(X^*=-X\) 的切空间通常不对乘 \(i\) 封闭，不能把 \(U(n)\) 与复正交群混为一谈。例如 \(iI\in\mathfrak u(n)\) 而 \(i(iI)=-I\notin\mathfrak u(n)\)。}{The complex general and special linear and orthogonal groups are complex manifolds: use the open condition or the holomorphic regular-level criterion and the displayed surjective derivative. The group operations restrict holomorphically. In contrast the tangent space of \(U(n)\) is not a complex subspace of the natural matrix representation.}
 
 \EX{\textbf{同一道题，怎样分别检验实群、复群和酉群？} 设 \(X=\operatorname{diag}(1,-1)\)、\(Y=iX\)。两者都无迹，所以 \(X,Y\in\mathfrak{sl}(2,\CC)\)。但 \(\mathfrak{sl}(2,\RR)\) 只收实矩阵，这里只有 \(X\) 属于它；\(\mathfrak{su}(2)\) 还要求 \(Z^*=-Z\)，所以这里只有 \(Y\) 属于它。从指数也能核对：\(e^{tX}=\operatorname{diag}(e^t,e^{-t})\) 的行列式为一，但 \(t\ne0\) 时不保持 Hermite 内积；\(e^{tY}=\operatorname{diag}(e^{it},e^{-it})\) 的对角元都是单位复数，故它在 \(\SU(2)\) 内。这就是为什么不能仅凭“元素是复矩阵”或“行列式为一”就认成同一种群。}{Both \(X=\operatorname{diag}(1,-1)\) and \(iX\) are in \(\mathfrak{sl}(2,\CC)\). Only \(X\) has real entries; only \(iX\) is skew-Hermitian. Their exponentials distinguish determinant-one real dilations from determinant-one unitary rotations. Thus the field of the entries and the form preserved by the matrices are separate tests.}
-\subsection{例：按同一个方法算 \texorpdfstring{\(\SO(2)\)}{SO(2)} 和 \texorpdfstring{\(\SU(2)\)}{SU(2)}}
+\subsection{例：按同一个方法算 \texorpdfstring{\(\SO(2)\)}{SO(2)} 和 \texorpdfstring{\(\SU(2)\)}{SU(2)} | Examples: applying the same method to SO(2) and SU(2)}
 \EX{在 \(\SO(2)\) 中取 \(J=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}\)。反对称条件给 \(\mathfrak{so}(2)=\RR J\)。利用 \(J^2=-I\) 把指数级数分成偶项与奇项：
 \[
  e^{tJ}=\cos t\,I+\sin t\,J
