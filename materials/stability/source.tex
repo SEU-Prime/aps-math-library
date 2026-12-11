@@ -113,6 +113,14 @@ p(s)=(s+2)(s^2+1).
 此时首列没有变号，只说明没有右半平面根。\textbf{辅助多项式还有一对虚轴根 $\pm i$，所以不渐近稳定。}整行全零表示有关于原点对称的根组，不代表一定都是纯虚根；要另查辅助多项式。}{An all-zero row is replaced by the coefficients of the derivative of the auxiliary polynomial from the row above. Here $H(s)=2s^2+2$. Zero sign changes mean no right-half-plane roots, but the auxiliary polynomial has the imaginary pair $\pm i$; strict stability fails. An all-zero row indicates a symmetric root group, not necessarily imaginary roots only.}
 \ASK{为什么不能把缺掉的项直接删掉再排表？}{Why must a missing coefficient keep its position?}{劳斯表按幂次取系数，不是按非零系数的出现顺序取。挪位置会把别的幂次当成这一项，等于换了多项式。填好前两行之后，再判断是零主元还是整行全零。}{The array is indexed by powers, not by the order of nonzero terms. Shifting coefficients changes the polynomial. After filling the first two rows, check whether a zero pivot or an all-zero row occurs.}
 
+\subsection{练一遍：系数全正还不够 | Worked check: positive coefficients are not enough}
+\APS{对三次式 $s^3+as^2+bs+c$（$a>0$），第一行填 $1,b$，第二行填 $a,c$。第三行首项为 $(ab-c)/a$，所以第一列依次为 $1,a,(ab-c)/a,c$。把注意力放在第一列的变号，而不是原多项式系数的变号。}{For $s^3+as^2+bs+c$ with $a>0$, fill the first row with $1,b$ and the second with $a,c$. The next leading entry is $(ab-c)/a$, so the first column is $1,a,(ab-c)/a,c$. Count sign changes in this column, not among the original polynomial coefficients.}
+\begin{itemize}
+\item \APS{$s^3+2s^2+3s+4$ 的第一列为 $(1,2,1,4)$，全正且没有特殊行，因此是严格 Hurwitz 多项式。}{For $s^3+2s^2+3s+4$, the first column is $(1,2,1,4)$. All entries are positive and there are no exceptional rows, so the polynomial is strictly Hurwitz.}
+\item \APS{$s^3+2s^2+s+4$ 的第一列为 $(1,2,-1,4)$，变号两次，因此有两个右半平面根（计重数），虽然系数也全正。}{For $s^3+2s^2+s+4$, the first column $(1,2,-1,4)$ changes sign twice, so there are two right-half-plane roots counted with multiplicity, even though all coefficients are positive.}
+\item \APS{若 $a,b,c>0$ 且 $ab=c$，第三行全零。此时直接因式分解为 $(s+a)(s^2+b)$，可见有一对纯虚根，因此也不是严格 Hurwitz。}{If $a,b,c>0$ and $ab=c$, the third row is all zero. The factorization $(s+a)(s^2+b)$ shows a purely imaginary pair, so the polynomial is not strictly Hurwitz.}
+\end{itemize}
+
 \section{李亚普诺夫方程 | The Lyapunov equation}
 \Loc{教材定位：§3.5，矩阵二次型与例 1，印刷页 pp.~74--77。教材记号为 $C=A^{\mathsf T}B+BA$；本文用 $B=P,C=-Q$，这样需要验证的是 $P>0,Q>0$。}
 
