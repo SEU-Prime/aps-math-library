@@ -8,7 +8,7 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\BOTH}[2]{\par\noindent\textbf{中文。}\ #1\par\noindent\textbf{English.}\ #2\par}
 \newcommand{\EX}[2]{\par\noindent\textbf{例子。}\ #1\par\noindent\textbf{Example.}\ #2\par}
-\newcommand{\READ}[1]{\par\noindent\textbf{公式英文读法 / How to read it.} #1\par}
+\newcommand{\READ}[2]{\par\noindent\textbf{公式中文读法。} #1\par\noindent\textbf{How to read it.} #2\par}
 \newcommand{\FORMULA}[2]{\par\noindent\textbf{公式名称 / Formula name.} #1 / #2\par}
 \newcommand{\ASK}[4]{\begin{samepage}\par\noindent\textbf{可能问题。}\ #1\par\noindent\textbf{Possible question.}\ #2\par\noindent\textbf{回答要点。}\ #3\par\noindent\textbf{Key answer.}\ #4\medskip\end{samepage}}
 \title{数学分析（一）APS 面试准备\\[4pt]\large 单变量极限、微分、积分与 Fourier 级数}
@@ -150,8 +150,8 @@ $g'\ne0$ 保证 $g(b)\ne g(a)$（否则对 $g$ 用 Rolle 得 $g'=0$）。几何�
 R_n=\frac1{n!}\int_a^{a+h}f^{(n+1)}(t)(a+h-t)^n\,dt.
 \]
 四种余项分别用于误差估计、极限、中值论证与积分估计。}{If $f$ has enough derivatives, Taylor's formula is displayed above in summation form. The Lagrange remainder is $R_n=\frac{f^{(n+1)}(\xi)}{(n+1)!}h^{n+1}$ with $\xi$ between $a$ and $a+h$. The Peano form needs only $n$-fold differentiability at $a$ and gives $R_n=o(h^n)$ for limits. The Cauchy remainder is $R_n=\frac{f^{(n+1)}(\xi)}{n!}h(h-\xi)^n$. If $f\in C^{n+1}$, the integral remainder is displayed above. The four forms serve error bounds, limits, mean-value arguments and integral estimates respectively.}
-\READ{“The remainder equals the n plus first derivative at xi, times h to the n plus one, divided by n plus one factorial.”}
-\READ{“f of a plus h equals the sum from k equals zero to n of the k-th derivative at a times h to the k over k factorial, plus the remainder.”}
+\READ{余项等于函数在 $\xi$ 处的 $n+1$ 阶导数乘以 $h^{n+1}$，再除以 $(n+1)!$。}{“The remainder equals the n plus first derivative at xi, times h to the n plus one, divided by n plus one factorial.”}
+\READ{函数在 $a+h$ 处的值等于从 $k=0$ 到 $n$ 求和后加上余项；第 $k$ 项为函数在 $a$ 处的 $k$ 阶导数乘以 $h^k/k!$。}{“f of a plus h equals the sum from k equals zero to n of the k-th derivative at a times h to the k over k factorial, plus the remainder.”}
 \BOTH{常用 Maclaurin 展开：$e^x=1+x+x^2/2!+\cdots$；$\sin x=x-x^3/3!+\cdots$；$\cos x=1-x^2/2!+\cdots$；$\log(1+x)=x-x^2/2+x^3/3-\cdots$（$-1<x\le1$）；$(1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\cdots$（$|x|<1$）；$\arctan x=x-x^3/3+x^5/5-\cdots$（$|x|\le1$）。系数为 $f^{(k)}(0)/k!$。}{Common Maclaurin expansions: $e^x=1+x+x^2/2!+\cdots$; $\sin x=x-x^3/3!+\cdots$; $\cos x=1-x^2/2!+\cdots$; $\log(1+x)=x-x^2/2+x^3/3-\cdots$ for $-1<x\le1$; $(1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\cdots$ for $|x|<1$; $\arctan x=x-x^3/3+x^5/5-\cdots$ for $|x|\le1$. The coefficients are $f^{(k)}(0)/k!$.}
 \EX{$e^{0.1}\approx1.105$，$|R_2|\le e^{0.1}0.1^3/6<0.000185$。$\sin(1^\circ)$：$1^\circ=\pi/180\approx0.0174533$，取 $x-x^3/6$ 得 $0.0174524064$，余项 $|R_3|\le(\pi/180)^4/24<3.9\times10^{-9}$。}{$e^{0.1}\approx1.105$ with $|R_2|\le e^{0.1}0.1^3/6<0.000185$. For $\sin(1^\circ)$, $1^\circ=\pi/180\approx0.0174533$; using $x-x^3/6$ gives $0.0174524064$ with $|R_3|\le(\pi/180)^4/24<3.9\times10^{-9}$.}
 \EX{$\sqrt{1.02}$：由 $(1+x)^{1/2}=1+x/2-x^2/8+x^3/16-\cdots$ 得 $1.0099505$，真值 $1.009950494\ldots$，误差约 $6.2\times10^{-9}$。求极限：$(e^x-1-x)/x^2\to1/2$，$(\sin x-x)/x^3\to-1/6$，均由展开直接得到。}{$\sqrt{1.02}$: from $(1+x)^{1/2}=1+x/2-x^2/8+x^3/16-\cdots$ we get $1.0099505$, versus the true $1.009950494\ldots$, an error about $6.2\times10^{-9}$. Limits: $(e^x-1-x)/x^2\to1/2$ and $(\sin x-x)/x^3\to-1/6$ follow directly from expansions.}
@@ -189,7 +189,7 @@ x_{n+1}-\sqrt2=\frac{(x_n-\sqrt2)^2}{2x_n}.
 \subsection{微积分基本定理与积分计算}
 \FORMULA{微积分基本定理与 Newton--Leibniz 公式}{the fundamental theorem of calculus and the Newton--Leibniz formula}
 \APS{第一基本定理：$f$ 可积时 $F(x)=\int_a^xf(t)\,dt$ 连续；$f$ 在 $x_0$ 连续时 $F'(x_0)=f(x_0)$。证明用差商 $\frac1h\int_{x_0}^{x_0+h}[f(t)-f(x_0)]\,dt$，被积函数一致小。第二基本定理：$f$ 可积且 $F'=f$（端点取单侧导数）时 $\int_a^bf=F(b)-F(a)$；证明对分割用 Lagrange 中值定理，$F(b)-F(a)=\sum f(\xi_i)\Delta x_i$，右端是 Riemann 和，取网格趋于零即得。}{First theorem: if $f$ is integrable, $F(x)=\int_a^xf(t)\,dt$ is continuous; if $f$ is continuous at $x_0$, then $F'(x_0)=f(x_0)$. The proof uses the difference quotient $\frac1h\int_{x_0}^{x_0+h}[f(t)-f(x_0)]\,dt$, whose integrand is uniformly small. Second theorem: if $f$ is integrable and $F'=f$ (one-sided at the endpoints), then $\int_a^bf=F(b)-F(a)$; apply Lagrange's theorem on each subinterval to get $F(b)-F(a)=\sum f(\xi_i)\Delta x_i$, a Riemann sum, and let the mesh tend to zero.}
-\READ{“The integral from a to b of f of x d x equals F of b minus F of a, where F prime equals f.”}
+\READ{从 $a$ 到 $b$ 对 $f$ 积分等于 $F(b)-F(a)$，其中 $F$ 的导数是 $f$。}{“The integral from a to b of f of x d x equals F of b minus F of a, where F prime equals f.”}
 \EX{$\int_1^2x^2dx=x^3/3\big|_1^2=7/3$；$\int_0^22x\,dx=x^2\big|_0^2=4$；$\frac{d}{dx}\int_0^{x^2}\sin\sqrt t\,dt=2x\sin x$（$x>0$，变上限积分加链式法则）。}{$\int_1^2x^2dx=x^3/3\big|_1^2=7/3$; $\int_0^22x\,dx=4$; and $\frac{d}{dx}\int_0^{x^2}\sin\sqrt t\,dt=2x\sin x$ for $x>0$, combining a variable upper limit with the chain rule.}
 \FORMULA{变上限积分求导与换元公式}{differentiation of a variable-limit integral and the change-of-variables formula}
 \[
@@ -231,7 +231,7 @@ b_n=\frac1\pi\int_{-\pi}^{\pi}f\sin(nx)\,dx,
 \[
 f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}\bigl(a_n\cos(nx)+b_n\sin(nx)\bigr).
 \]
-\READ{“A n equals one over pi times the integral from minus pi to pi of f of x cosine n x d x.”}
+\READ{系数 $A_n$ 等于 $1/\pi$ 乘以 $f(x)\cos(nx)$ 从 $-\pi$ 到 $\pi$ 的积分。}{“A n equals one over pi times the integral from minus pi to pi of f of x cosine n x d x.”}
 \BOTH{Bessel 不等式：对任意 $N$，$\frac{a_0^2}{2}+\sum_{n=1}^{N}(a_n^2+b_n^2)\le\frac1\pi\int_{-\pi}^{\pi}f^2\,dx$。更强地，$S_N$ 在所有 $N$ 次三角多项式中使均方误差 $\frac1\pi\int|f-S_N|^2$ 最小（最佳逼近）；$N\to\infty$ 时升级为 Parseval 等式。}{Bessel's inequality: for every $N$, $\frac{a_0^2}{2}+\sum_{n=1}^{N}(a_n^2+b_n^2)\le\frac1\pi\int_{-\pi}^{\pi}f^2\,dx$. Stronger, $S_N$ minimizes the mean-square error $\frac1\pi\int|f-S_N|^2$ among all trigonometric polynomials of degree $N$ (best approximation); as $N\to\infty$ this becomes Parseval's identity.}
 \BOTH{周期延拓：给定 $[-\pi,\pi]$ 上的函数，先按 $f(x+2\pi)=f(x)$ 延拓到 $\R$ 再展开。级数只依赖极限，改变端点值不影响系数与收敛值。}{Periodic extension: given a function on $[-\pi,\pi]$, extend it by $f(x+2\pi)=f(x)$ before expanding. The series depends only on limits, so changing endpoint values affects neither the coefficients nor the limit of the series.}
 \ASK{为什么 Fourier 系数这样定义？}{Why are the Fourier coefficients defined this way?}{因为三角函数系是正交系，系数是 $f$ 在该正交基上的投影：两边乘基函数积分，正交性消去其他项。和向量在正交基下求坐标完全类似。}{Because the trigonometric system is orthogonal and the coefficients are projections of $f$ onto that basis: multiply by a basis function and integrate, and orthogonality removes all other terms. This is exactly like finding coordinates in an orthogonal basis.}

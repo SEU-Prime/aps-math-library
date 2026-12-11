@@ -6,7 +6,7 @@
 \setlength{\emergencystretch}{2em}
 \newcommand{\BOTH}[2]{\par\noindent\textbf{中文。}\ #1\par\noindent\textbf{English.}\ #2\par}
 \newcommand{\EX}[2]{\par\noindent\textbf{例子。}\ #1\par\noindent\textbf{Example.}\ #2\par}
-\newcommand{\READ}[1]{\par\noindent\textbf{公式英文读法 / How to read it.} #1\par}
+\newcommand{\READ}[2]{\par\noindent\textbf{公式中文读法。} #1\par\noindent\textbf{How to read it.} #2\par}
 \newcommand{\FORMULA}[2]{\par\noindent\textbf{公式名称 / Formula name.} #1 / #2\par}
 \newcommand{\ASK}[4]{\begin{samepage}\par\noindent\textbf{可能问题。}\ #1\par\noindent\textbf{Possible question.}\ #2\par\noindent\textbf{回答要点。}\ #3\par\noindent\textbf{Key answer.}\ #4\medskip\end{samepage}}
 \title{数学分析（三）APS 面试准备\\[4pt]\large 实数完备性、级数与多变量极限}
@@ -36,7 +36,7 @@ L=\sup A\quad\Longleftrightarrow\quad
 \ \text{and}\
 \Bigl(\forall \varepsilon>0\ \exists x\in A:\ x>L-\varepsilon\Bigr).
 \]
-\READ{“L is the supremum of A if L is an upper bound of A and every number smaller than L fails to be an upper bound.”}
+\READ{若 $L$ 是 $A$ 的上界，且任何比 $L$ 小的数都不是 $A$ 的上界，那么 $L$ 就是 $A$ 的上确界。}{“L is the supremum of A if L is an upper bound of A and every number smaller than L fails to be an upper bound.”}
 \EX{对 $A=\{1-1/n:n\ge1\}$，$1$ 是上界。给定 $\varepsilon>0$，取整数 $n>1/\varepsilon$，则 $1-\varepsilon<1-1/n<1$，所以 $1$ 是最小上界，尽管没有任何一项等于 $1$。同样，$\inf\{1/n:n\ge1\}=0$：$0$ 是下界，而对任意 $\varepsilon>0$ 取 $n>1/\varepsilon$ 就有 $1/n<\varepsilon$，故 $0$ 是最大下界。}{For $A=\{1-1/n:n\ge1\}$, one is an upper bound. Given $\varepsilon>0$, choose an integer $n>1/\varepsilon$; then $1-\varepsilon<1-1/n<1$. Thus one is the least upper bound, although no term equals it. Likewise $\inf\{1/n:n\ge1\}=0$: zero is a lower bound, and for every $\varepsilon>0$ choosing $n>1/\varepsilon$ gives $1/n<\varepsilon$, so zero is the greatest lower bound.}
 \BOTH{确界原理的一个常用推论是 Archimedean 性质：$\mathbb N$ 无上界。若 $\mathbb N$ 有上界，令 $L=\sup\mathbb N$；由上确界定义存在 $n\in\mathbb N$ 使 $n>L-1$，于是 $n+1>L$，与 $L$ 是 $\mathbb N$ 的上界矛盾。因此对任意 $\varepsilon>0$ 存在正整数 $n$ 使 $n\varepsilon>1$，即 $1/n<\varepsilon$。这条性质是 $1/n\to0$ 以及一切“取足够大的 $n$”论证的依据，而它本身来自完备性。}{A standard consequence of the supremum principle is the Archimedean property: $\mathbb N$ is unbounded above. If $\mathbb N$ were bounded above, let $L=\sup\mathbb N$; by the definition of the supremum there is $n\in\mathbb N$ with $n>L-1$, hence $n+1>L$, contradicting that $L$ is an upper bound. Therefore for every $\varepsilon>0$ there is a positive integer $n$ with $n\varepsilon>1$, that is, $1/n<\varepsilon$. This property underlies the limit $1/n\to0$ and every “choose $n$ large enough” argument, and it follows from completeness.}
 \ASK{上确界和最大值有什么区别？}{What is the difference between a supremum and a maximum?}{最大值若存在，必须属于集合并且等于上确界；上确界可能不被取到。$(0,1)$ 有上确界 $1$ 但没有最大值，$\{1-1/n\}$ 的上确界 $1$ 也不被取到。完备性只保证“上确界存在”，不保证“最大值被取到”；要得到最大值，需要紧性加连续性。}{A maximum, when it exists, belongs to the set and equals the supremum; the supremum may lie outside the set. The interval $(0,1)$ has supremum one but no maximum, and the supremum one of $\{1-1/n\}$ is not attained either. Completeness guarantees a supremum, not an attained maximum; compactness together with continuity is what upgrades a supremum to a maximum.}
@@ -308,7 +308,7 @@ x_k\to x\ \text{in}\ \mathbb R^n
 \pi_i(x_k)\to\pi_i(x)\ \text{for all}\ i=1,\dots,n,
 \]
 其中 $\pi_i(x)=x_i$ 是第 $i$ 个坐标投影。 / where $\pi_i(x)=x_i$ is the $i$-th coordinate projection.
-\READ{“A sequence of vectors converges if and only if the distance to the limit tends to zero, which happens if and only if each coordinate converges.”}
+\READ{向量数列收敛到给定向量，当且仅当它到该向量的距离趋于零，这等价于各坐标收敛到相应坐标。}{“A sequence of vectors converges if and only if the distance to the limit tends to zero, which happens if and only if each coordinate converges.”}
 \EX{点列 $x_k=(1/k,\,1-1/k)$ 在 $\mathbb R^2$ 中收敛到 $(0,1)$：第一个坐标趋于零，第二个坐标趋于一，故 $\|x_k-(0,1)\|=\sqrt2/k\to0$。}{The sequence $x_k=(1/k,\,1-1/k)$ converges to $(0,1)$ in $\mathbb R^2$: the first coordinate tends to zero and the second to one, so $\|x_k-(0,1)\|=\sqrt2/k\to0$.}
 \BOTH{$\mathbb R^n$ 是完备的：若 $\{x_k\}$ 是 Cauchy 列，则每个坐标数列 $\{x_{k,i}\}$ 都是 $\mathbb R$ 中的 Cauchy 列，由 $\mathbb R$ 的完备性收敛，再由坐标刻画得 $x_k$ 收敛。这个结论在 11.2 的紧致性讨论中反复使用。}{$\mathbb R^n$ is complete: if $\{x_k\}$ is Cauchy, each coordinate sequence $\{x_{k,i}\}$ is Cauchy in $\mathbb R$ and converges by completeness of $\mathbb R$; the coordinate characterisation then gives convergence of $x_k$. This fact is used repeatedly in the discussion of compactness in 11.2.}
 
@@ -324,7 +324,7 @@ x_k\to x\ \text{in}\ \mathbb R^n
 
 \subsection{多元函数的极限与 Heine 判据 | Limits of functions and the Heine criterion}
 \BOTH{设 $D\subset\mathbb R^n$，$a$ 是 $D$ 的聚点，$f:D\to\mathbb R$。若对每个 $\varepsilon>0$ 存在 $\delta>0$，使当 $x\in D$ 且 $0<\|x-a\|<\delta$ 时都有 $|f(x)-L|<\varepsilon$，则称 $x\to a$ 时 $f$ 的（重）极限为 $L$，记 $\lim_{x\to a}f(x)=L$。关键是一个 $\delta$ 同时控制所有方向：$x$ 可以沿任意路径趋近 $a$，不必沿某条特定曲线。}{Let $D\subset\mathbb R^n$, let $a$ be a cluster point of $D$, and let $f:D\to\mathbb R$. If for every $\varepsilon>0$ there is $\delta>0$ such that $|f(x)-L|<\varepsilon$ whenever $x\in D$ and $0<\|x-a\|<\delta$, then $f$ has the (joint) limit $L$ as $x\to a$, written $\lim_{x\to a}f(x)=L$. The point is that one $\delta$ controls all directions at once: $x$ may approach $a$ along any path, not a prescribed curve.}
-\READ{“For every epsilon greater than zero there exists delta greater than zero such that whenever x is in the domain, x is not equal to a, and the distance from x to a is less than delta, the absolute difference between f of x and L is less than epsilon.”}
+\READ{对任意正数 $\varepsilon$，存在正数 $\delta$，使得只要 $x$ 在定义域内且与 $a$ 不同、到 $a$ 的距离小于 $\delta$，$f(x)$ 到 $L$ 的距离就小于 $\varepsilon$。}{“For every epsilon greater than zero there exists delta greater than zero such that whenever x is in the domain, x is not equal to a, and the distance from x to a is less than delta, the absolute difference between f of x and L is less than epsilon.”}
 \BOTH{与一元情形一样，多元极限有唯一性、局部有界性、局部保号性、夹逼性质和四则运算法则。另有序列（Heine）判据：$\lim_{x\to a}f(x)=L$ 当且仅当对每个满足 $x_k\in D\setminus\{a\}$、$x_k\to a$ 的点列都有 $f(x_k)\to L$。否证极限时只需找两个点列给出不同的极限；证明极限时则要给出对所有方向一致的估计。}{As in one dimension, multivariable limits are unique, locally bounded, sign-preserving, compatible with squeezing and with the algebraic rules. There is also the sequential (Heine) criterion: $\lim_{x\to a}f(x)=L$ iff $f(x_k)\to L$ for every sequence $x_k\in D\setminus\{a\}$ with $x_k\to a$. To disprove a limit it suffices to find two sequences giving different limits; to prove one must give an estimate valid uniformly in all directions.}
 \EX{$\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^2y}{x^2+y^2}=0$。因为
 \[

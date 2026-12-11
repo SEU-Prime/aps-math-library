@@ -5,7 +5,7 @@
 \hypersetup{colorlinks=true,linkcolor=blue}
 \newcommand{\BOTH}[2]{\par\noindent\textbf{中文。}\ #1\par\noindent\textbf{English.}\ #2\par}
 \newcommand{\EX}[2]{\par\noindent\textbf{例子。}\ #1\par\noindent\textbf{Example.}\ #2\par}
-\newcommand{\READ}[1]{\par\noindent\textbf{公式英文读法 / How to read it.} #1\par}
+\newcommand{\READ}[2]{\par\noindent\textbf{公式中文读法。} #1\par\noindent\textbf{How to read it.} #2\par}
 \newcommand{\FORMULA}[2]{\par\noindent\textbf{公式名称 / Formula name.} #1 / #2\par}
 \newcommand{\ASK}[4]{\begin{samepage}\par\noindent\textbf{可能问题。}\ #1\par\noindent\textbf{Possible question.}\ #2\par\noindent\textbf{回答要点。}\ #3\par\noindent\textbf{Key answer.}\ #4\medskip\end{samepage}}
 \title{数学分析（二）APS 面试准备\\[4pt]\large 多变量微分、重积分、曲线曲面积分与场论}
@@ -162,7 +162,7 @@ I=\int_0^{2\pi}\!\!\int_0^R e^{-r^2}r\,dr\,d\theta
 
 \subsection{Green 公式与路径无关性 | Green\textquotesingle s theorem and path independence}
 \BOTH{Green 公式：设 $D$ 由有限条光滑或分段光滑 Jordan 曲线围成，$\partial D$ 取正向（区域在左），$P,Q\in C^1(\overline D)$，则 $\oint_{\partial D}P\,dx+Q\,dy=\iint_D(Q_x-P_y)dA$。它把边界环流与内部平面旋度联系起来。法向形式 $\oint_{\partial D}(P\,dy-Q\,dx)=\iint_D(P_x+Q_y)dA$ 把边界通量与散度联系起来，是 Gauss 公式的平面版。}{Green\textquotesingle s theorem: if $D$ is bounded by finitely many smooth or piecewise smooth Jordan curves, $\partial D$ is positively oriented (the region on the left), and $P,Q\in C^1(\overline D)$, then $\oint_{\partial D}P\,dx+Q\,dy=\iint_D(Q_x-P_y)dA$, relating boundary circulation to planar curl. The normal form $\oint_{\partial D}(P\,dy-Q\,dx)=\iint_D(P_x+Q_y)dA$ relates boundary flux to divergence and is the planar version of Gauss.}
-\READ{“The line integral of P d x plus Q d y around the boundary of D equals the double integral over D of Q sub x minus P sub y.”}
+\READ{沿 $D$ 的正向边界对 $P\,dx+Q\,dy$ 作曲线积分，等于在 $D$ 上对 $Q_x-P_y$ 作二重积分。}{“The line integral of P d x plus Q d y around the boundary of D equals the double integral over D of Q sub x minus P sub y.”}
 \EX{（Green 完整例）$D$ 是三角形 $(0,0)\to(2,0)\to(2,1)\to(0,0)$，取逆时针，$P=x^2-y$、$Q=x+y^2$。右边：$Q_x-P_y=1-(-1)=2$，面积 $1$，故 $\iint_D2\,dA=2$。左边逐段：底边 $y=0$ 得 $\int_0^2x^2dx=\frac83$；右边 $x=2$ 得 $\int_0^1(2+y^2)dy=\frac73$；斜边 $y=x/2$ 上 $P\,dx+Q\,dy=\frac98x^2dx$，积分为 $-3$。合计 $\frac83+\frac73-3=2$。}{For the triangle $(0,0)\to(2,0)\to(2,1)\to(0,0)$ oriented counterclockwise with $P=x^2-y$, $Q=x+y^2$, the right side is $\iint_D2\,dA=2$. On the left side the bottom edge gives $8/3$, the right edge $7/3$, and the hypotenuse gives $-3$, for a total of $2$.}
 \BOTH{条件讨论：正向边界（反向差负号）；分段光滑（角点按两段分别参数化）；$P,Q\in C^1$（保证 $Q_x,P_y$ 连续可积）。有洞区域的所有边界分量都按“区域在左”定向：外边界逆时针、内边界顺时针，公式仍成立。}{Hypotheses: positive orientation (reversal changes the sign); piecewise smooth boundary (corners handled piece by piece); $P,Q\in C^1$ so that $Q_x,P_y$ are continuous and integrable. For a region with holes every boundary component is oriented with the region on the left: outer boundary counterclockwise and holes clockwise.}
 \BOTH{路径无关与保守场：在区域 $D$ 上以下三条等价：(a) $\int_LP\,dx+Q\,dy$ 只依赖端点；(b) 存在 $U$ 使 $dU=P\,dx+Q\,dy$，即 $F=\nabla U$（保守场，形式正合）；(c) 沿任意闭曲线积分为零。若 $P,Q\in C^1$，三者推出 $Q_x=P_y$；反之，只有当 $D$ 单连通时 $Q_x=P_y$ 才推出路径无关。}{Path independence and conservative fields: on a region $D$ the following are equivalent: (a) the integral depends only on the endpoints; (b) there is $U$ with $dU=P\,dx+Q\,dy$, i.e. $F=\nabla U$ (conservative, exact form); (c) the integral over every closed curve vanishes. For $C^1$ fields they imply $Q_x=P_y$; conversely $Q_x=P_y$ implies path independence only when $D$ is simply connected.}
@@ -172,12 +172,12 @@ I=\int_0^{2\pi}\!\!\int_0^R e^{-r^2}r\,dr\,d\theta
 
 \subsection{Gauss 公式、Stokes 公式与三个公式的关系 | Gauss, Stokes, and how the three theorems fit together}
 \BOTH{Gauss（散度）公式：设 $\Omega\subset\mathbb R^3$ 有界，边界由分片光滑闭曲面组成并取外法向，$F=(P,Q,R)\in C^1(\overline\Omega)$，则 $\iint_{\partial\Omega}F\cdot n\,dS=\iiint_\Omega(P_x+Q_y+R_z)dV=\iiint_\Omega\nabla\cdot F\,dV$。它把闭曲面的净通量与内部源汇强度之和联系起来。}{Gauss\textquotesingle s divergence theorem: for a bounded region $\Omega\subset\mathbb R^3$ whose boundary consists of piecewise smooth closed surfaces with outward normal, and $F=(P,Q,R)\in C^1(\overline\Omega)$, $\iint_{\partial\Omega}F\cdot n\,dS=\iiint_\Omega(P_x+Q_y+R_z)dV=\iiint_\Omega\nabla\cdot F\,dV$. It converts net outward flux through a closed surface into the total source strength inside.}
-\READ{“The flux of F across the boundary of Omega equals the triple integral over Omega of the divergence of F.”}
+\READ{$F$ 穿过 $\Omega$ 边界的向外通量，等于在 $\Omega$ 内对 $F$ 的散度作三重积分。}{“The flux of F across the boundary of Omega equals the triple integral over Omega of the divergence of F.”}
 \EX{（Gauss 完整例）$F=(xy,yz,zx)$，$\Omega=[0,1]^3$，外法向。散度 $=y+z+x$，$\iiint_\Omega(y+z+x)dV=\frac12+\frac12+\frac12=\frac32$。直接算：$x=1$ 面通量 $\int_0^1\int_0^1y\,dy\,dz=\frac12$，$y=1$ 面 $\frac12$，$z=1$ 面 $\frac12$，其余三面为零，合计 $\frac32$。}{For $F=(xy,yz,zx)$ on the unit cube with outward normal, the divergence is $y+z+x$ and its integral is $3/2$. Directly the faces $x=1$, $y=1$, $z=1$ each contribute $1/2$ and the other three contribute zero.}
 \EX{场 $F=(x,y,z)$ 穿过半径 $R$ 球面的通量：球面上 $F\cdot n=R$，直接算得 $4\pi R^3$；用散度定理，$\nabla\cdot F=3$ 乘体积 $\frac{4\pi R^3}{3}$，同样得 $4\pi R^3$。}{The outward flux of $F=(x,y,z)$ through a sphere of radius $R$: on the sphere $F\cdot n=R$, giving $4\pi R^3$ directly; the divergence is three and three times the volume gives the same value.}
 \BOTH{Gauss 的条件：曲面必须闭、法向必须外、场在 $\Omega$ 上 $C^1$。反例：$F=r/|r|^3$ 在 $r\ne0$ 处散度为零，但通过以原点为中心的球面的通量恒为 $4\pi$；若对含原点的球体用 Gauss 公式会得到 $0$。矛盾的原因是该场在原点无定义，不满足 $C^1$ 条件。}{Hypotheses: closed surface, outward normal, and $C^1$ field on $\Omega$. Counterexample: $F=r/|r|^3$ has zero divergence away from the origin, yet its flux through any sphere centred at the origin is $4\pi$; applying Gauss to the ball would give zero. The field is not defined at the origin, so the $C^1$ hypothesis fails.}
 \BOTH{Stokes 公式：设 $\Sigma$ 是光滑定向曲面，边界 $\partial\Sigma$ 分段光滑并取诱导定向（沿边界走时曲面在左，等价于右手定则），$F\in C^1$，则 $\oint_{\partial\Sigma}F\cdot dr=\iint_\Sigma(\nabla\times F)\cdot n\,dS$。Green 公式是 $\Sigma$ 为平面区域时的特例。}{Stokes\textquotesingle\ theorem: for a smooth oriented surface $\Sigma$ whose boundary is piecewise smooth with the induced orientation (surface on the left, equivalently the right-hand rule) and $F\in C^1$, $\oint_{\partial\Sigma}F\cdot dr=\iint_\Sigma(\nabla\times F)\cdot n\,dS$. Green\textquotesingle s theorem is the planar special case.}
-\READ{“The integral around the boundary of S of F dot d r equals the surface integral of curl F dotted with the unit normal.”}
+\READ{沿曲面 $S$ 的相容定向边界对 $F$ 作环量积分，等于在 $S$ 上对 $F$ 的旋度与单位法向量的点积作曲面积分。}{“The integral around the boundary of S of F dot d r equals the surface integral of curl F dotted with the unit normal.”}
 \EX{取 $F=(-y,x,0)$ 和 $xy$ 平面内向上定向的单位圆盘：$\nabla\times F=(0,0,2)$，通量 $2\pi$，故边界圆周的环流也是 $2\pi$。换成同一圆周张成的上半球面，$(\nabla\times F)\cdot n\,dS=2n_z\,dS=2\,dx\,dy$，积分仍为 $2\pi$：同一族边界的曲面给出相同结果。}{Take $F=(-y,x,0)$ and the upward unit disk. Its curl is $(0,0,2)$ and the flux is $2\pi$, so the circulation around the boundary circle is $2\pi$. Using the upper hemisphere spanned by the same circle gives $(\nabla\times F)\cdot n\,dS=2n_z\,dS=2\,dx\,dy$, again integrating to $2\pi$: surfaces with the same boundary give the same result.}
 \BOTH{Stokes 的条件：曲面定向与边界方向必须匹配（右手定则）；曲面可以不闭但必须可定向（Möbius 带不可定向）；把法向反向时边界方向也随之反向，两边同时变号。三个公式的关系：Green 是 Stokes 的平面特例；Gauss 处理“闭曲面—体积”的通量；Stokes 处理“曲面—边界”的环流。共同思想是边界上的积分等于内部导数的积分。}{Stokes hypotheses: the surface and boundary orientations must match by the right-hand rule; the surface need not be closed but must be orientable (the Möbius strip is not); reversing the normal reverses the boundary direction too, so both sides change sign. The three theorems: Green is the planar case of Stokes; Gauss handles flux through a closed surface; Stokes handles circulation on a boundary. The common idea is that an integral over a boundary equals an integral of a derivative inside.}
 \ASK{Gauss 公式为什么要求曲面闭合、法向朝外？}{Why does the Gauss theorem require a closed surface and an outward normal?}{散度定理计算净流出量：只有闭曲面才能区分内部与外部，外法向使 $F\cdot n>0$ 表示流出。曲面不闭时，通过它的通量只是总通量的一部分；取内法向则每项差一个负号。}{The divergence theorem computes net outflow: only a closed surface separates inside from outside, and the outward normal makes $F\cdot n>0$ mean outflow. For an open surface the flux is only part of the total; an inward normal changes every sign.}
@@ -201,51 +201,51 @@ I=\int_0^{2\pi}\!\!\int_0^R e^{-r^2}r\,dr\,d\theta
 \toprule
 \textbf{English term} & \textbf{中文} & \textbf{说明 / gloss} \\
 \midrule
-limit in $\mathbb R^n$ & $\mathbb R^n$ 中的极限 & same value along every path \\
+limit in $\mathbb R^n$ & $\mathbb R^n$ 中的极限 & 沿每条趋近路径得到同一个极限。\par same value along every path \\
 continuity & 连续 & $\lim_{x\to a}f(x)=f(a)$ \\
-partial derivative & 偏导数 & fix all but one variable \\
-directional derivative & 方向导数 & rate along a unit direction \\
-differentiable & 可微 & one linear map for all increments \\
+partial derivative & 偏导数 & 固定其余变量，只对一个变量求导。\par fix all but one variable \\
+directional derivative & 方向导数 & 沿单位方向的变化率。\par rate along a unit direction \\
+differentiable & 可微 & 用同一个线性映射近似任意方向的增量。\par one linear map for all increments \\
 total differential & 全微分 & $df=\sum f_{x_i}dx_i$ \\
-gradient & 梯度 & direction of steepest increase \\
-Hessian matrix & Hessian 矩阵 & matrix of second partials \\
-positive definite & 正定 & all eigenvalues positive \\
+gradient & 梯度 & 梯度非零时，梯度方向是增长最快的方向。\par direction of steepest increase \\
+Hessian matrix & Hessian 矩阵 & 由二阶偏导数组成的矩阵。\par matrix of second partials \\
+positive definite & 正定 & 对称矩阵的特征值全为正。\par all eigenvalues positive \\
 chain rule & 链式法则 & $J_{F\circ G}=J_FJ_G$ \\
-Jacobian matrix & Jacobian 矩阵 & derivative of a vector map \\
-Jacobian determinant & Jacobian 行列式 & local volume scaling \\
-implicit function theorem & 隐函数定理 & $F_y\ne0$ permits solving \\
-inverse function theorem & 反函数定理 & $\det J\ne0$ gives a local inverse \\
+Jacobian matrix & Jacobian 矩阵 & 向量值映射的导数矩阵。\par derivative of a vector map \\
+Jacobian determinant & Jacobian 行列式 & 行列式的绝对值给出局部体积伸缩因子。\par local volume scaling \\
+implicit function theorem & 隐函数定理 & 在定理的其他假设下，该条件允许局部解出 $y$。\par $F_y\ne0$ permits solving \\
+inverse function theorem & 反函数定理 & 在定理的其他假设下，该条件保证存在局部反函数。\par $\det J\ne0$ gives a local inverse \\
 stationary point & 驻点 & $\nabla f=0$ \\
-saddle point & 鞍点 & indefinite Hessian \\
-constrained extremum & 条件极值 & extremum under constraints \\
+saddle point & 鞍点 & Hessian 不定的驻点是鞍点。\par indefinite Hessian \\
+constrained extremum & 条件极值 & 满足约束条件时的极值。\par extremum under constraints \\
 Lagrange multiplier & Lagrange 乘子 & $\nabla f=\sum\lambda_k\nabla g_k$ \\
-multiple integral & 重积分 & double, triple, $n$-fold \\
-Fubini theorem & Fubini 定理 & iterated integrals, order \\
-iterated integral & 累次积分 & integrate variable by variable \\
-change of variables & 变量替换 & Jacobian enters the formula \\
+multiple integral & 重积分 & 包括二重、三重和 $n$ 重积分。\par double, triple, $n$-fold \\
+Fubini theorem & Fubini 定理 & 在定理条件下可写成累次积分并交换积分次序。\par iterated integrals, order \\
+iterated integral & 累次积分 & 依次对各个变量积分。\par integrate variable by variable \\
+change of variables & 变量替换 & 积分公式要乘 Jacobian 行列式的绝对值。\par Jacobian enters the formula \\
 polar coordinates & 极坐标 & $|\det J|=r$ \\
 cylindrical coordinates & 柱坐标 & $|\det J|=r$ \\
 spherical coordinates & 球坐标 & $|\det J|=\rho^2\sin\varphi$ \\
-improper integral & 反常积分 & truncate, or exclude a singularity \\
+improper integral & 反常积分 & 先截断无穷区间或避开奇点，再取极限。\par truncate, or exclude a singularity \\
 Beta function & Beta 函数 & $B(p,q)=\int_0^1t^{p-1}(1-t)^{q-1}dt$ \\
-first-kind line integral & 第一型曲线积分 & scalar integral, arc length \\
-second-kind line integral & 第二型曲线积分 & work integral $F\cdot dr$ \\
-first-kind surface integral & 第一型曲面积分 & scalar integral, area \\
-second-kind surface integral & 第二型曲面积分 & flux $F\cdot n\,dS$ \\
-orientation & 定向 & choice of normal or direction \\
-outward normal & 外法向 & normal for a closed surface \\
+first-kind line integral & 第一型曲线积分 & 标量函数对弧长积分。\par scalar integral, arc length \\
+second-kind line integral & 第二型曲线积分 & 向量场沿路径的做功积分。\par work integral $F\cdot dr$ \\
+first-kind surface integral & 第一型曲面积分 & 标量函数对曲面面积积分。\par scalar integral, area \\
+second-kind surface integral & 第二型曲面积分 & 向量场穿过定向曲面的通量。\par flux $F\cdot n\,dS$ \\
+orientation & 定向 & 选择法向或沿曲线的方向。\par choice of normal or direction \\
+outward normal & 外法向 & 闭曲面上指向外部的法向。\par normal for a closed surface \\
 flux & 通量 & $\iint_SF\cdot n\,dS$ \\
 circulation & 环量 & $\oint_CF\cdot dr$ \\
 divergence & 散度 & $\nabla\cdot F$ \\
 curl & 旋度 & $\nabla\times F$ \\
 conservative field & 保守场 & $F=\nabla U$ \\
-potential function & 势函数 & $U$ with $F=\nabla U$ \\
-simply connected & 单连通 & every loop contracts to a point \\
-divergence theorem & 散度定理 & Gauss formula \\
-Stokes theorem & Stokes 公式 & circulation equals curl flux \\
-Green theorem & Green 公式 & planar case of Stokes \\
+potential function & 势函数 & 导出给定保守场的标量函数。\par $U$ with $F=\nabla U$ \\
+simply connected & 单连通 & 每条闭曲线都可在区域内连续缩成一点。\par every loop contracts to a point \\
+divergence theorem & 散度定理 & 又称 Gauss 公式。\par Gauss formula \\
+Stokes theorem & Stokes 公式 & 边界上的环量等于旋度穿过曲面的通量。\par circulation equals curl flux \\
+Green theorem & Green 公式 & Stokes 公式的平面情形。\par planar case of Stokes \\
 exact form & 正合形式 & $P\,dx+Q\,dy=dU$ \\
-centroid & 质心 & mass-weighted mean position \\
+centroid & 质心 & 以质量为权重的平均位置。\par mass-weighted mean position \\
 moment of inertia & 转动惯量 & $\int r^2\,dm$ \\
 \bottomrule
 \end{longtable}
