@@ -114,6 +114,10 @@ G/\ker\varphi\cong\operatorname{im}\varphi.
 
 \ASK{举例说明陪集和商群。}{Give an example of cosets and a quotient group.}{在加法群 $\mathbb Z$ 中，$n\mathbb Z$ 是正规子群，其陪集是模 $n$ 的剩余类，商群 $\mathbb Z/n\mathbb Z$ 有 $n$ 个元素。}{In the additive group $\mathbb Z$, $n\mathbb Z$ is normal. Its cosets are residue classes modulo $n$, and the quotient group $\mathbb Z/n\mathbb Z$ has $n$ elements.}
 
+\subsection{商群为什么要求正规？ | Why must a quotient subgroup be normal?}
+\APS{先从想定义的运算出发：$(aH)(bH)=abH$。如果换代表元 $a'=ah$、$b'=bk$，其中 $h,k\in H$，则 $a'b'=ab(b^{-1}hb)k$。关键就剩一件事：$b^{-1}hb$ 是否还在 $H$ 里？若 $H$ 正规，答案是肯定的，乘积所属陪集不变。}{Start with the proposed rule $(aH)(bH)=abH$. Replacing the representatives by $ah$ and $bk$ gives $ab(b^{-1}hb)k$. The key question is whether $b^{-1}hb$ still belongs to $H$. Normality guarantees that it does, so the product does not depend on the representatives.}
+\APS{反过来，在 $S_3$ 中取 $H=\{e,(12)\}$，$b=(23)$。以 $e$ 或 $(12)$ 代表同一个左陪集 $H$，用公式乘 $bH$，分别得到 $bH$ 和 $(12)bH$。它们相等当且仅当 $b^{-1}(12)b\in H$；但共轭结果是 $(13)$，不在 $H$。因此左陪集本身可以列出来，但这条乘法不能在它们上面定义。}{For a counterexample, take $H=\{e,(12)\}$ in $S_3$ and $b=(23)$. The same left coset $H$ has representatives $e$ and $(12)$. Multiplying by $bH$ using the proposed rule gives $bH$ or $(12)bH$. They coincide exactly when $b^{-1}(12)b\in H$, but this conjugate is $(13)$, which is outside $H$. The left cosets exist; the proposed operation does not.}
+
 \section{环 | Rings}
 \subsection{环、公理与基本概念 | Rings, axioms and basic notions}
 \noindent\textbf{定义。} 本教材约定的环 $R$ 满足：$(R,+)$ 是阿贝尔群，加法单位元记为 $0$；乘法结合；乘法对加法左右分配；存在乘法单位元 $1\ne0$。环不一定交换；若 $ab=ba$，则称交换环。

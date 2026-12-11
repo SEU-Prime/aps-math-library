@@ -264,6 +264,17 @@ a_n=\frac1{2\pi i}\oint_{|w-z_0|=\rho}\frac{f(w)}{(w-z_0)^{n+1}}\,dw,\qquad r<\r
 \EX{$\frac1{z(z-1)}$ 在 $0<|z|<1$ 中 $\frac1{z(z-1)}=-\frac1z-\sum_{n\ge0}z^n$，故 $z=0$ 处留数为 $-1$；在 $1<|z|<\infty$ 中改为 $\sum_{n\ge0}z^{-n-2}$，没有 $z^{-1}$ 项。外环系数与去心圆盘展开不同，这正是 Laurent 展开必须写明环域的原因。}{For $1/(z(z-1))$ on $0<|z|<1$ the expansion is $-1/z-\sum z^n$, giving residue $-1$ at $0$; on $1<|z|<\infty$ it is $\sum z^{-n-2}$, with no $z^{-1}$ term. The outer coefficients differ from the punctured-disk expansion, which is why the annulus must be stated.}
 \EX{$e^{1/z}=\sum_{n\ge0}1/(n!z^n)$（$0<|z|<\infty$）主部有无穷多项，故 $0$ 是本性奇点；$\frac{\sin z}{z^2}=\frac1z-\frac z{3!}+\cdots$ 主部只有 $1/z$，故 $0$ 是一阶极点，留数为 $1$。}{On $0<|z|<\infty$, $e^{1/z}=\sum 1/(n!z^n)$ has infinitely many principal-part terms, so $0$ is essential; $\sin z/z^2=1/z-z/3!+\cdots$ has only $1/z$, so $0$ is a simple pole with residue $1$.}
 
+\subsection{同一个函数，两个 Laurent 展开 | One function, two Laurent expansions}
+\APS{以 $0$ 为中心展开 $f(z)=1/[z(z-1)]$。先标出极点 $0,1$，再按积分圆会不会越过 $1$，把区域分成 $0<|z|<1$ 和 $|z|>1$。用部分分式 $f(z)=-1/z+1/(z-1)$，需要展开的是第二项。}{Expand $f(z)=1/[z(z-1)]$ about zero. The poles at $0$ and $1$ give two annuli, $0<|z|<1$ and $|z|>1$. Partial fractions give $-1/z+1/(z-1)$; only the second term needs expansion.}
+\[
+ \begin{array}{ll}
+ 0<|z|<1:& f(z)=-z^{-1}-\displaystyle\sum_{k=0}^{\infty}z^k,\\
+ |z|>1:& f(z)=-z^{-1}+z^{-1}\displaystyle\sum_{k=0}^{\infty}z^{-k}
+                   =\displaystyle\sum_{k=2}^{\infty}z^{-k}.
+ \end{array}
+\]
+\APS{内圈用公比 $z$，外圈用公比 $1/z$；各自都要求公比模小于一。内圈的 $z^{-1}$ 系数是 $-1$，这才是 $z=0$ 处的留数。外圈的 $z^{-1}$ 系数是零，对应的是绕过两个极点的圆周积分；两极点的留数 $-1$ 和 $1$ 正好相消。}{The geometric ratio is $z$ in the inner annulus and $1/z$ in the outer annulus. Each ratio must have modulus less than one. The inner coefficient of $z^{-1}$ is $-1$, the residue at zero. The outer coefficient is zero: an outer circle encloses both poles, whose residues $-1$ and $1$ cancel.}
+
 \subsection{孤立奇点的分类 | Classification of isolated singularities}
 \APS{设 $z_0$ 是孤立奇点，即 $f$ 在某个去心圆盘 $0<|z-z_0|<R$ 内解析。按 Laurent 主部分类如下：}{Let $z_0$ be an isolated singularity, meaning $f$ is analytic on some punctured disk $0<|z-z_0|<R$. The Laurent principal part gives the classification:}
 \begin{center}

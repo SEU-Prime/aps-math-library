@@ -189,11 +189,18 @@ y_{n+1}(x)=y_0+\int_{x_0}^{x}f\bigl(t,y_n(t)\bigr)dt,\qquad n=0,1,2,\dots
 它说明 $Lh$ 越小收敛越快，即“短区间上更容易构造解”。}{Error estimate: bounding the tail by an exponential series gives the displayed bound, which shows that smaller $Lh$ means faster convergence --- solutions are easier to construct on short intervals.}
 \subsection{Peano 定理 | Peano's theorem}
 \APS{\textbf{教材定理 3.3}. 设 $f$ 在矩形 $R$ 上连续，$M=\max_R|f|$，$h=\min(a,b/M)$，其中 $M=0$ 时取 $h=a$。则 Cauchy 问题在 $|x-x_0|\le h$ 上至少有一个解。证明先构造 Euler 折线。步长为 $\Delta$ 时，每一小段用左端点的斜率，所以折线斜率绝对值不超过 $M$。它们一致有界且等度连续，Ascoli--Arzel\`a 引理给出一致收敛子列。折线上任一点和该小段左端点的距离随 $\Delta$ 一致趋于零，由 $f$ 在 $R$ 上的一致连续性，可在折线的积分式中取极限，得到原积分方程。左右两侧同理。}{Theorem 3.3 gives existence on the same rectangle-controlled interval as the Picard theorem. The Euler polygons are uniformly bounded and equicontinuous. Ascoli--Arzel\`a gives a uniformly convergent subsequence. Uniform continuity of $f$ makes the error from freezing the slope at a mesh point vanish, giving the integral equation in the limit.}
-\EX{非唯一性的标准反例：$y'=\sqrt{|y|}$、$y(0)=0$。$y\equiv0$ 是解；对任意 $x_0\ge0$，
+\subsection{同一初值，为什么可以等待再出发？ | A family of solutions with the same initial value}
+\APS{考虑 $y'=\sqrt{|y|}$、$y(0)=0$，只看 $t\ge0$。右端连续，符合 Peano 定理的连续性要求；但在零附近与 $y=0$ 比较，差商为 $|y|^{-1/2}$，无统一上界，所以对 $y$ 的局部 Lipschitz 条件不成立。注意：这只能说明不能用该条件证明唯一，不能单独证明不唯一。}{Consider $y'=\sqrt{|y|}$ with $y(0)=0$, for $t\ge0$. The right-hand side is continuous, as required by Peano's theorem. But its difference quotient relative to zero is $|y|^{-1/2}$, so it is not locally Lipschitz at zero. Failure of this sufficient condition does not by itself prove nonuniqueness.}
 \[
-y(x)=\begin{cases}0, & x\le x_0,\\[2pt] \dfrac{(x-x_0)^2}{4}, & x\ge x_0,\end{cases}
+ y_T(t)=
+ \begin{cases}
+ 0,&0\le t\le T,\\
+ (t-T)^2/4,&t>T
+ \end{cases}
+ \qquad (T\ge0).
 \]
-也是解：在 $x>x_0$ 处 $y'=(x-x_0)/2=\sqrt y$，在 $x<x_0$ 处 $y'=0=\sqrt{|y|}$，在 $x_0$ 处左右导数都为零，故 $C^1$。于是过 $(0,0)$ 有无穷多个解，Picard 定理失效的原因正是 $f=\sqrt{|y|}$ 在 $y=0$ 不 Lipschitz。}{The standard non-uniqueness example: $y'=\sqrt{|y|}$ with $y(0)=0$. The zero function is a solution; for any $x_0\ge0$ the displayed piecewise function is also a solution, since for $x>x_0$ one has $y'=(x-x_0)/2=\sqrt y$, for $x<x_0$ one has $y'=0=\sqrt{|y|}$, and at $x_0$ both one-sided derivatives vanish, so it is $C^1$. Hence infinitely many solutions pass through $(0,0)$, and Picard's theorem fails precisely because $f=\sqrt{|y|}$ is not Lipschitz at $y=0$.}
+\APS{逐段代回：等待时两边都为零；出发后两边都等于 $(t-T)/2$；接点两侧函数值、导数同为零，因此拼接后仍可微并满足方程。任意 $T$ 都给出一个解，恒零函数也是解。若分离变量时直接除以 $|y|^{2/3}$，就会漏掉含有零解段的解。}{Substitute piece by piece. Both sides vanish while waiting, and both equal $(t-T)/2$ after departure. At the joining point the values and derivatives both match at zero, so the glued solution remains differentiable and satisfies the equation. Every $T$ gives a solution, and the identically zero function is another. Dividing by $|y|^{2/3}$ during separation would discard solutions with a zero segment.}
+
 \subsection{解的延伸 | Continuation of solutions}
 \APS{\textbf{教材定理 3.4}. 若 $f$ 在开区域 $G$ 内连续，解曲线可以延伸到 $G$ 的边界。具体说，给定任意包含初值点的紧集 $K\subset G$，解可延伸出 $K$。在 $K$ 周围取仍位于 $G$ 内的紧邻域。该邻域上 $f$ 有统一上界，Peano 定理因此给出从 $K$ 中各点出发的统一局部延伸长度。若存在区间有一个有限右端点，且解曲线在趋近端点时仍有点返回 $K$，就能从其中足够靠近端点的点接出一段解越过端点。有唯一性时可以利用重叠区间拼接。只假设连续时，先由统一界得到尾段的极限，再从端点用 Peano 定理接续。}{Theorem 3.4 uses continuity of $f$. From points in a compact subset of the domain, Peano's theorem gives a uniform local continuation time. Repeated visits to the compact subset near a finite endpoint therefore permit extension past that endpoint.}
 \APS{若再有关于状态的局部 Lipschitz 条件，局部解在公共区间上唯一，因此所有延伸可以拼成唯一的最大解。在其有限端点处，解曲线最终离开 $G$ 的每一个紧子集。特别地，$G=\mathbb R^2$ 时有限端点意味着 $|y(x)|\to\infty$。}{Local Lipschitz continuity adds uniqueness, so all extensions glue into a unique maximal solution. At a finite endpoint its graph eventually leaves every compact subset of the domain. For $G=\mathbb R^2$ this forces the state to diverge in absolute value.}
