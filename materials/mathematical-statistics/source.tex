@@ -788,6 +788,14 @@ E(W)=\frac{n_1(n_1+n_2+1)}{2},\qquad
 \ASK{为什么这个 Poisson 模型的估计量是平均每小时故障数？}{Why is the estimated Poisson rate the average count per hour?}{每小时计数的理论均值为 $\lambda$，矩估计直接令 $\lambda=\bar X$；对独立样本求对数似然导数，最大似然估计也得到同一结果。}{Each hourly count has expected value $\lambda$, so matching the theoretical and sample means gives $\hat\lambda=\bar X$. Differentiating the independent-sample log-likelihood gives the same maximum-likelihood estimator.}
 
 
+\subsection{配对资料：先做差，再做推断 | Paired data: take differences first}
+\APS{同五台仪器分别做校准前和校准后的读数，约定差值为「后减前」。假设五个差值独立并来自同一个正态总体，观测为 $(-1,0,1,2,3)$。分析单位是五个\emph{配对差值}，不是把十个原读数当作独立样本。若反过来定义为「前减后」，估计值和检验统计量都换号，双侧结论不变。}{Read the same five instruments before and after calibration, and define each difference as after minus before. Assume the five differences are independent draws from one normal population; the observed differences are $(-1,0,1,2,3)$. The units of analysis are the five paired differences, not ten independent readings. Reversing the subtraction reverses the estimate and test statistic, but does not change a two-sided decision.}
+\[
+ \bar d=1,\qquad s_d^2=\frac{4+1+0+1+4}{5-1}=\frac52,\qquad
+ \operatorname{SE}(\bar d)=\frac{s_d}{\sqrt5}=\frac1{\sqrt2}.
+\]
+\APS{检验 $H_0:\mu_d=0$ 时，用 $t=\bar d/\operatorname{SE}=\sqrt2$，自由度为 $4$。双侧 $5\%$ 临界值约为 $\pm2.776$，所以不拒绝 $H_0$。相同模型下的 $95\%$ 置信区间为 $1\pm2.776/\sqrt2$，约为 $[-0.96,2.96]$，也包含零。两种方法给出同一个判断，但不拒绝并不等于证明平均变化为零。}{To test $H_0:\mu_d=0$, use $t=\bar d/\operatorname{SE}=\sqrt2$ with four degrees of freedom. The two-sided $5\%$ critical values are about $\pm2.776$, so do not reject. The matching $95\%$ confidence interval is $1\pm2.776/\sqrt2$, about $[-0.96,2.96]$, and includes zero. These decisions agree, but failure to reject does not prove that the mean change is zero.}
+
 \section{实际应用：把推断方法对应到真实问题 | Practical applications}
 \noindent\textbf{质量控制与过程监控。} 生产线上固定抽样检验不合格率用二项模型与比例区间；监控尺寸、强度的均值与波动用 $\bar X$ 与 $S$ 控制图，对应 $t$、$\chi^2$ 的抽样分布；来料抽检决定接收与否，本质是假设检验中的两类错误与风险权衡。统计显著只是“过程发生了变化”，是否停产还要结合损失、返工成本和规格限。
 \EN{Quality control uses the binomial model and proportion intervals for sampling inspection of defect rates. Monitoring the mean and variability of dimensions or strength corresponds to $t$ and chi-square sampling distributions and to control charts. Acceptance sampling is a hypothesis test trading off the two error types. Statistical significance says that a process changed; whether to stop production also depends on losses, rework costs and specification limits.}
