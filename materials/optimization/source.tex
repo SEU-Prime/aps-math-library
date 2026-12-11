@@ -252,6 +252,38 @@ f&&d_1&d_2&\cdots&d_n&f_0&
 \EN{Choose the entering column, write the valid ratios, normalize the pivot row, eliminate the entering column, and check the new basic solution.}
 
 \clearpage
+\subsection*{抽象算法与英文单纯形表 | The abstract algorithm and English simplex tableaux}
+\APS{把约束写成 $Ax=b,\ x\ge0$。设 $A$ 有 $m$ 个独立行，$n$ 是变量总数（包括松弛变量）。从 $A$ 中按顺序选 $m$ 个线性无关的列组成可逆方阵 $B$，其他列按固定顺序组成 $N$。基与非基变量分别记作 $x_B,x_N$，所以 $Ax=Bx_B+Nx_N$。这里大写 $N$ 指 nonbasic，小写 $n$ 指变量总数，不要混读。}{Write the constraints as $Ax=b,\ x\ge0$. Assume $A$ has $m$ independent rows, and let $n$ count all variables, including slacks. Choose $m$ ordered independent columns to form the nonsingular basis matrix $B$, and collect the other columns in $N$ in a fixed order. Then $Ax=Bx_B+Nx_N$. Uppercase $N$ means nonbasic; lowercase $n$ is the number of variables.}
+\APS{$C_j$ 是原目标中 $x_j$ 的系数，固定写在列头。$C_B$ 是按\emph{当前基的行顺序}抽出的目标系数，$C_N$ 是按非基列顺序抽出的目标系数，二者都是行向量。$C_n$ 若真的用小写下标，只表示第 $n$ 列的一个数。英文表的大写 $C,Z$ 分别对应本文的 $c,z$；以下以 $a_j$ 表示原矩阵的第 $j$ 列。}{The coefficient $C_j$ comes from the original objective and is written above column $j$. The row vectors $C_B$ and $C_N$ collect coefficients in current basis-row order and nonbasic-column order, respectively. With a lowercase subscript, $C_n$ means just the scalar cost of column $n$. Here uppercase $C,Z$ correspond to the book's lowercase $c,z$, and $a_j$ denotes original column $j$ of $A$.}
+\[
+\bar b=B^{-1}b,\quad y_j=B^{-1}a_j,\quad w=C_BB^{-1},\quad
+Z_j=C_By_j=wa_j,\qquad Z_N=C_BB^{-1}N .
+\]
+\APS{$Z_j$ 是当前基对第 $j$ 列给出的估值。手算就是把该列的新表元素 $y_{ij}$ 与各行的基成本相乘再求和：$Z_j=\sum_i C_{B_i}y_{ij}$。$Z_N$ 是所有非基 $Z_j$ 组成的行向量，$Z_n$ 只指最后一列。目标值读右端 $Z_{\rm RHS}=C_B\bar b$，不是任一 $Z_j$。若 $x_j$ 是第 $i$ 行的基变量，则 $y_j=e_i$，所以 $Z_j=C_j$。松弛变量的 $C_j$ 通常为零，但它的 $Z_j$ 未必为零。}{To compute $Z_j$, multiply the entries of the transformed column $y_j$ by the corresponding basis-row costs and add: $Z_j=\sum_i C_{B_i}y_{ij}$. $Z_N$ collects the nonbasic entries; $Z_n$ refers only to the last column. The objective value is the right-hand-side entry $Z_{\rm RHS}=C_B\bar b$, not any $Z_j$. For a basic variable in row $i$, $y_j=e_i$, so $Z_j=C_j$. A slack can have zero original cost but nonzero $Z_j$.}
+\[
+ x_B=\bar b-B^{-1}Nx_N,\qquad
+ f=C_Bx_B+C_Nx_N=Z_{\rm RHS}+(C_N-Z_N)x_N.
+\]
+\APS{因此约化成本 $r_j=C_j-Z_j$ 是在当前基的表达式中，固定其他非基变量为零、增加 $x_j$ 时的单位目标变化；实际可行步长可能小于一，甚至是零。本文判别数用反号 $d_j=Z_j-C_j$。英文表没有统一的底行符号，先看表头写哪种差，再看是求极大还是极小。下表在\emph{当前基可行}的前提下使用。}{The reduced cost $r_j=C_j-Z_j$ is the objective change per unit increase in $x_j$ with the other nonbasic variables held at zero in the current basis formula. The feasible step may be less than one, or zero. The book uses the opposite sign, $d_j=Z_j-C_j$. Read the row label and objective sense before using any sign rule. The table assumes a feasible basis.}
+\[
+\begin{array}{c|c|c|c}
+ & \text{Improve: }C_j-Z_j & \text{Improve: }Z_j-C_j
+ & \text{Stop: all }C_j-Z_j\\ \hline
+ \max & >0 & <0 & \le0\\
+ \min & <0 & >0 & \ge0
+\end{array}
+\]
+\paragraph{从基到基的算法 | The basis-to-basis algorithm.}
+\begin{enumerate}
+\item \APS{找可行初始基：解 $B\bar b=b$，要求 $\bar b\ge0$，令 $x_B=\bar b,\ x_N=0$。没有可行松弛基时先做第一阶段；最小人工变量和若严格为正，则原问题不可行。}{Start with a feasible basis: solve $B\bar b=b$, require $\bar b\ge0$, and set $x_B=\bar b,\ x_N=0$. If no feasible slack basis is available, use Phase I. A strictly positive minimum sum of artificial variables proves infeasibility.}
+\item \APS{解 $wB=C_B$，逐列算 $r_j=C_j-wa_j$。有利列中选进基列 $k$；若不存在，则目标恒等式和 $x_N\ge0$ 说明任意可行点都不能取得更好的值。无需显式计算 $B^{-1}$。}{Solve $wB=C_B$ and compute $r_j=C_j-wa_j$. Choose an eligible entering column $k$. If none exists, the objective identity and $x_N\ge0$ rule out a better value at any feasible point. No explicit inverse is needed.}
+\item \APS{解 $By_k=a_k$，令 $x_k=\theta$，其余非基变量保持零。约束迫使 $x_B=\bar b-\theta y_k$。只有 $y_{ik}>0$ 的行下降，所以这些行才给出上界 $\theta\le\bar b_i/y_{ik}$。若没有任何这样的行，可以沿此方向无限走，目标以斜率 $r_k$ 一直改善，故目标无界。}{Solve $By_k=a_k$. Set $x_k=\theta\ge0$ and keep the other nonbasic variables at zero. Then $x_B=\bar b-\theta y_k$. Only rows with $y_{ik}>0$ decrease and impose upper bounds $\theta\le\bar b_i/y_{ik}$. If there are none, this feasible ray improves the objective without bound at rate $r_k$.}
+\item \APS{取最小合法比值 $\theta^*$，在达到最小值的第 $i$ 行让 $x_{B_i}$ 离基、$x_k$ 进基。正主元 $y_{ik}$ 保证新基可逆。主行除以主元，再用它消去其他约束行及目标行的主列，右端跟着更新。目标改变量为 $r_k\theta^*$。}{Take the smallest eligible ratio $\theta^*$. In a row $i$ attaining it, replace the leaving variable $x_{B_i}$ by $x_k$. The positive pivot makes the new basis nonsingular. Normalize the pivot row and eliminate the entering column from the other constraint rows and the objective row, updating the right-hand side too. The objective changes by $r_k\theta^*$.}
+\item \APS{$\theta^*=0$ 是退化换基：点和目标都不变。为防止循环，可用 Bland 规则：进基选有利变量中下标最小者，比值并列时选离基变量下标最小者，不是选行号最小者。更新基和对应成本，重复定价和换基。}{A zero step is a degenerate pivot: the point and objective are unchanged. To prevent cycling, Bland's rule chooses the lowest-index eligible entering variable and, among tied minimum ratios, the lowest-index leaving variable, not the lowest row number. Update the basis and its costs, then repeat pricing and pivoting.}
+\end{enumerate}
+\APS{用下节三轮例题对照：保留原极大化目标 $g$，第一轮后的基为 $(x_1,s_2,s_3)$，$C_B=(15,0,0)$。按 $(x_2,x_3,s_1)$ 排列，有 $C_N=(7,3,0)$，$Z_N=(0,0,15)$，$C_N-Z_N=(7,3,-15)$。例如 $s_1$ 的变换列是 $(1,-2,-2)^{\mathsf T}$，所以 $Z_{s_1}=15$，虽说 $C_{s_1}=0$。目标右端为 $15\cdot4=60$，下一步按最大正约化成本选 $x_2$。换成极小化 $-g$ 再用 $Z_j-C_j$，两次换号抵消，非基底行仍是 $(7,3,-15)$，但目标值变为 $-60$。}{Keep the original maximization objective in the next example. After pivot 1, the basis is $(x_1,s_2,s_3)$ and $C_B=(15,0,0)$. In the order $(x_2,x_3,s_1)$, we get $C_N=(7,3,0)$, $Z_N=(0,0,15)$, and $C_N-Z_N=(7,3,-15)$. The transformed $s_1$ column is $(1,-2,-2)^{\mathsf T}$, hence $Z_{s_1}=15$ even though $C_{s_1}=0$. The right-hand side is $15\cdot4=60$, and the largest positive reduced cost selects $x_2$. In the minimization of $-g$, using $Z_j-C_j$ reverses the sign a second time, so the nonbasic entries stay $(7,3,-15)$ but the objective becomes $-60$.}
+
+\clearpage
 \subsection*{四、三轮手算（上）：从建表到第一次换基 | 4. Three iterations, part I: setup and the first pivot}
 \noindent 练习模型：$\max g=15x_1+7x_2+3x_3$，满足
 \[
@@ -284,6 +316,7 @@ s_3&0&0&2&1&-2&0&1&12\\
 f&&0&7&3&-15&0&0&-60
 \end{array}
 \]
+\EN{Pivot 1: $x_1$ enters on the largest positive criterion number, $15$. Compare $4/1$, $12/2$, and $20/2$. The minimum is $4$ in row 1, so $s_1$ leaves. Subtract twice the pivot row from rows 2 and 3, and subtract fifteen times it from the objective row. The basis becomes $(x_1,s_2,s_3)$ and $f=-60$.}
 \paragraph{停一下，按三项复核。}
 \begin{enumerate}
 \item 新基 $(x_1,s_2,s_3)$ 的列仍为单位阵，右端 $(4,4,12)$ 非负。
@@ -309,6 +342,7 @@ s_3&0&0&0&1&2&-2&1&4\\
 f&&0&0&3&-1&-7&0&-88
 \end{array}
 \]
+\EN{Pivot 2: use column $(0,1,2)^{\mathsf T}$ for $x_2$. Skip row 1 and compare $4/1$ with $12/2$; row 2 limits the step to $4$, so $s_2$ leaves. Subtract twice row 2 from row 3 and seven times row 2 from the objective row. This gives $f=-88$.}
 \paragraph{第三轮：$x_3$ 进基，$s_3$ 离基。}
 底行只剩 $d_{x_3}=3$ 为正。该列为 $(0,0,1)^{\mathsf T}$，只有第 3 行能求比值，等于 $4/1=4$。主行不变，第 1、2 行不变，底行减去主行的 3 倍。新目标值 $-88-3\cdot4=-100$：
 \[
@@ -321,10 +355,11 @@ x_3&-3&0&0&1&2&-2&1&4\\
 f&&0&0&0&-7&-1&-3&-100
 \end{array}
 \]
+\EN{Pivot 3: $x_3$ enters. Only row 3 has a positive entry, so $s_3$ leaves at a step of $4$. Subtract three times row 3 from the objective row; the other constraint rows are unchanged. The new value is $f=-100$.}
 \paragraph{何时停，怎么验？}
 三个非基判别数为 $-7,-1,-3$，均非正，所以极小化已最优。令 $s_1=s_2=s_3=0$，得 $x=(4,4,4)$、$f=-100$，换回原目标 $g=100$。三条原约束左端分别是 $4,12,20$。
 把原极大化模型的三条约束分别乘 $7,1,3$ 后相加，得到 $g=15x_1+7x_2+3x_3\le7\cdot4+12+3\cdot20=100$。该上界由所得方案达到。这也解释了最终表中三个松弛判别数的含义：对转化后的极小化，它们分别是 $-7,-1,-3$。
-\EN{At the last tableau, every nonbasic criterion number is nonpositive. The basic solution attains an independent upper bound of $100$ for the original maximization problem.}
+\EN{The last three nonbasic criterion numbers are nonpositive, so the minimization stops. Set the slacks to zero to obtain $x=(4,4,4)$ and $g=100$. For an independent check, multiply the original constraints by $7,1,3$, respectively, and add. Their left-hand sides sum to $g$ and their right-hand sides sum to $100$, so the feasible point attains an upper bound.}
 
 \clearpage
 \subsection*{六、终点判读：无界、其他最优解、退化和反循环 | 6. Unboundedness, alternative optima, degeneracy, and anti-cycling}
