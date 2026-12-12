@@ -30,6 +30,7 @@
 \go{dist}{2. 为什么用这个分布？}{正态样本中的卡方、$t$、$F$ / Sampling distributions}
 \go{estimate}{3. 参数怎么估？}{充分性、矩估计、似然与贝叶斯 / Estimation methods}
 \go{quality}{4. 估计量好在哪里？}{偏差、均方误差、相合性和信息下界 / Estimator quality}
+\noindent\hyperref[plainci]{\textbf{先读 / Start here：区间 CI（\pageref*{plainci}）}}\quad\hyperref[plaintest]{检验 Test（\pageref*{plaintest}）}\quad\hyperref[plainchoose]{选方法 Choose（\pageref*{plainchoose}）}\par
 \go{interval}{5. 区间怎么推？}{从枢轴量到均值、方差区间 / Confidence intervals}
 \go{test}{6. 怎样检验一个说法？}{两类错误、功效、临界值与检验选择 / Testing a claim}
 \go{cases}{7. 怎样从头讲完一道题？}{已知与未知方差、配对差值、计数模型 / Worked examples}
@@ -179,6 +180,7 @@ L(\mu,\sigma^2)=(2\pi\sigma^2)^{-n/2}\exp\!\left[-\frac{1}{2\sigma^2}\sum_{i=1}^
 
 \route{P2}{同一组正态数据，为什么方差有时除以 $n$，有时除以 $n-1$？}{Why do two variance estimators use different denominators?}
 \APS{总体均值未知时，令 $Q=\sum_i(X_i-\bar X)^2$。由 $E(Q)=(n-1)\sigma^2$，可知 $Q/n$ 的偏差是 $-\sigma^2/n$，而 $Q/(n-1)$ 无偏。前者来自极大似然，后者来自无偏性要求。两者相差的倍数趋于一，因此二者都相合。}{For an unknown normal mean, write $Q=\sum_i(X_i-\bar X)^2$. Since $E(Q)=(n-1)\sigma^2$, the maximum likelihood estimator $Q/n$ has bias $-\sigma^2/n$, whereas $Q/(n-1)$ is unbiased. Both are consistent: the sample variance is consistent and the ratio of the scaling factors tends to one.}
+\clearpage
 \route{P3}{下界要和适用条件一起记。}{State the assumptions along with the bound.}
 \noindent\textbf{有效性、Fisher 信息与 Cramér--Rao 下界。} 对同一参数、同一模型中的无偏估计量，方差较小者通常称更有效。若模型满足可微性、支持集不依赖参数等正则条件，单个观测的 Fisher 信息为
 \[
@@ -194,6 +196,20 @@ I_1(\theta)=E_\theta\left[\left(\frac{\partial}{\partial\theta}\log f_\theta(X)\
 
 \EX{若 $X_i\sim N(\mu,\sigma^2)$ 且 $\sigma^2$ 已知，则关于 $\mu$ 的总 Fisher 信息为 $n/\sigma^2$，无偏估计方差下界为 $\sigma^2/n$。$\bar X$ 无偏且方差为 $\sigma^2/n$，因此达到 Cramér--Rao 下界。}{For a normal sample with known $\sigma^2$, the total Fisher information for $\mu$ is $n/\sigma^2$, so the variance lower bound is $\sigma^2/n$. The sample mean is unbiased and has exactly this variance, so it attains the Cramér--Rao bound.}
 
+
+
+\clearpage
+\phantomsection\label{plainci}\markboth{区间估计 / Confidence intervals}{区间估计 / Confidence intervals}
+{\Large\bfseries 先看懂区间，再看公式 / Reading an interval}\par
+\route{P1}{一台机器平均装多少？}{What is the mean fill weight?}
+\APS{从同一台机器独立抽取 $16$ 袋，假设重量来自同一正态总体。样本平均重 $502$ 克，样本标准差 $4$ 克。$502$ 是对机器长期平均装量的估计；换一批袋子，平均数通常会变。置信区间就是用这种波动来表达估计的不确定性。}{We sampled 16 bags independently from the same normal population. The mean was 502 grams and the sample standard deviation was 4 grams. I use 502 to estimate the long-run mean. A new sample would give a different estimate, and the interval tells us how precise our estimate is.}
+\route{P1}{标准差是 4 克，为什么标准误只有 1 克？}{Why is the standard error only one gram?}
+\APS{标准差描述单袋重量有多分散；标准误描述反复抽样时，样本均值有多分散。独立同分布时，均值的方差为 $\sigma^2/n$，所以用 $s/\sqrt n=4/4=1$ 克估计均值的标准误。样本量变成四倍，其他条件不变，均值的标准误就减半。}{The standard deviation describes variation across individual bags. The standard error describes variation across sample means. Here I estimate it by four divided by the square root of sixteen, which is one gram. With the same population variation, quadrupling the sample size halves the standard error.}
+\route{P1}{95\% 指什么？}{What does 95 percent refer to?}
+\APS{总体标准差未知，用 $15$ 个自由度的 $t$ 分布。误差限约为 $2.131$ 个标准误，区间为 $502\pm2.131\times1$，即 $[499.87,504.13]$ 克。若重复整个抽样和构造过程，长期约有 95\% 的区间覆盖固定的总体均值。不是说 95\% 的袋子都在这个范围内。}{The population standard deviation is unknown, so I use a t distribution with 15 degrees of freedom. The interval runs from 499.87 to 504.13 grams. In repeated sampling, about 95 percent of intervals built this way would cover the true mean. This is not a range for 95 percent of individual bags.}
+\route{P2}{想更有把握，为什么区间反而更宽？}{Why does higher confidence give a wider interval?}
+\APS{用同一批数据，若想把覆盖率从 95\% 提到 99\%，就要把两端再向外放一些，临界值变大。想在相同置信水平下提高精度，可以增加独立观测。}{For the same data, a 99 percent interval uses a larger critical value than a 95 percent interval. To improve precision at the same confidence level, I can collect more independent observations.}
+\clearpage
 
 \unit{interval}{区间估计 | Confidence intervals}{先构造分布不依赖未知参数的量，写概率，再把不等式解回参数。}{Find a pivot, write a probability statement and solve for the parameter.}
 \noindent\textbf{定义与枢轴量法。} $1-\alpha$ 置信区间 $[L(X),U(X)]$ 满足对固定真参数 $\theta$，
@@ -226,7 +242,12 @@ P_\theta\{L(X)\le\theta\le U(X)\}=1-\alpha
 
 \EX{对 $n=16$ 的正态样本，$\bar x=10.4$、$s=2.4$，方差未知。标准误为 $2.4/4=0.6$，$t_{0.975,15}=2.131$，误差界为 $2.131(0.6)=1.279$，故 95\% 区间为 $[9.121,11.679]$。若总体服从正态、样本独立，这个区间是精确的；用 $2.131$ 而不是 $1.96$，是因为分母中的 $S$ 本身有抽样波动。}{For a normal sample of size 16 with $\bar x=10.4$ and $s=2.4$, the unknown-variance interval uses the standard error $0.6$ and $t_{0.975,15}=2.131$, giving margin $1.279$ and interval $[9.121,11.679]$. Under normality and independence the interval is exact. The value 2.131 rather than 1.96 reflects the sampling variability of $S$ in the denominator.}
 
+\route{P2}{为什么用 15 个自由度？}{Why 15 degrees of freedom?}
+\APS{用 16 袋的平均数作中心，每袋重量减去平均数，16 个偏差加起来一定为零。知道前 15 个，最后一个就定了。所以估计均值后，只剩 15 个可以自由变化的偏差。}{The 16 deviations from the sample mean must sum to zero. Once I know the first 15, the last one is fixed. Estimating the mean costs one degree of freedom.}
+\route{P2}{方差区间和均值区间有什么不同？}{What does a variance interval tell us?}
+\APS{均值区间估计机器平均装多少，方差区间估计每袋重量的波动有多大。方差的单位是克的平方；把区间两端分别开平方，就得到了以克为单位的标准差区间。}{A mean interval estimates the average fill. A variance interval estimates the variability of individual fills in squared grams. Taking the square root of each endpoint gives an interval for the standard deviation in grams.}
 \noindent\textbf{正态总体方差。} 记 $\chi^2_{q,\nu}$ 为自由度 $\nu$ 卡方分布的下侧 $q$ 分位数，则
+\clearpage
 \[
 \left[
 \frac{(n-1)S^2}{\chi^2_{1-\alpha/2,n-1}},
@@ -246,6 +267,23 @@ P_\theta\{L(X)\le\theta\le U(X)\}=1-\alpha
 \ASK{配对样本和独立两样本有什么区别？}{How do paired samples differ from independent samples?}{重复测量或一一匹配的数据相关，应先计算每对差值并分析差值；两组独立观测才使用独立两样本方法。把配对数据当独立数据会丢失配对信息并改变标准误。}{Repeated measurements or matched observations are dependent; compute one difference per pair and analyze those differences. Use an independent two-sample method only when the groups are independent. Ignoring pairing loses information and changes the standard error.}
 
 
+
+\clearpage
+\phantomsection\label{plaintest}\markboth{假设检验 / Hypothesis testing}{假设检验 / Hypothesis testing}
+{\Large\bfseries 从区间到检验 / Testing the same claim}\par
+\route{P1}{平均值是 502 克，能说机器偏离 500 克了吗？}{Is 502 enough evidence that the mean differs from 500?}
+\APS{沿用第 \pageref{plainci} 页的袋装例子。把“长期均值为 500 克”当作待检验的基准 $H_0$，备择 $H_1$ 是均值不等于 500 克。不先问差了几克，而要问：这点差距相当于几个标准误？}{Using the same bags, I start with a null mean of 500 grams. My alternative is that the mean differs from 500 in either direction. I measure the observed difference in standard errors, not just in grams.}
+\[
+ t_{\rm obs}=\frac{502-500}{4/\sqrt{16}}=2,\qquad
+ p=P_{H_0}(|T_{15}|\ge2)\approx0.064 .
+\]
+\APS{如果机器的长期均值确实是 500 克，在模型条件成立时，重复抽样得到绝对值至少为 2 的 $t$ 统计量的概率约为 6.4\%。这不是“原假设有 6.4\% 的概率为真”。}{If the true mean were 500 grams, a t statistic at least this extreme in either direction would occur about 6.4 percent of the time. This is not the probability that the null hypothesis is true.}
+\route{P1}{显著性水平和 $p$ 值有什么不同？}{How does the significance level differ from the p-value?}
+\APS{$\alpha$ 是看数据前设定的误报控制标准，$p$ 值是从数据算出的。若事先定 $\alpha=0.05$，因为 $0.064>0.05$，不拒绝 $H_0$。等价地，$|2|<2.131$，且对应的 95\% 区间包含 500。三种说法是同一检验，不是三份独立证据。}{I choose the significance level before seeing the data and calculate the p-value afterwards. At five percent I do not reject the null. The statistic falls short of the critical value, and the matching interval includes 500. These are equivalent checks, not independent pieces of evidence.}
+\route{P2}{为什么不能看完结果再改单侧？}{Why not switch to a one-sided test afterwards?}
+\APS{如果事先只检验“是否偏高”，右尾 $p$ 值约为 $0.032$。但看到结果偏高才改方向，就改变了原来的误报控制规则。不拒绝双侧原假设仅表示证据不足，不能证明机器恰好达标或等效。}{A prespecified upper-tail test would give about 0.032. Choosing the direction after seeing the result changes the false-positive rule. Failure to reject the two-sided null does not establish equality or equivalence.}
+\clearpage
+
 \unit{test}{假设检验 | Hypothesis testing}{先定备择方向和显著性水平，再看数据。配对观测先做差，独立样本再考虑合并方差或 Welch。}{Specify the alternative and level before examining the result. Use differences for pairs; consider pooled or Welch tests for independent groups.}
 \subsection*{问题提法和基本概念 | Formulation and basic concepts}
 \noindent\textbf{检验问题。} 统计假设是关于总体分布或参数的陈述。原假设 $H_0$ 与备择假设 $H_1$ 划分参数空间；备择可为左侧、右侧或双侧。先由科学问题确定 $H_1$，不能看到样本后再挑方向。检验统计量 $T(X)$ 在 $H_0$ 下的分布用于判定观察结果是否与 $H_0$ 相容。
@@ -262,6 +300,10 @@ P_\theta\{L(X)\le\theta\le U(X)\}=1-\alpha
 \EN{The $p$-value is the probability, assuming $H_0$ is true, of a test-statistic result at least as extreme against $H_0$ as the observed result. Reject when $p\le\alpha$; otherwise say that we fail to reject $H_0$. A $p$-value is not the probability that $H_0$ is true and is not a measure of effect size.}
 
 \EX{若检验得到 $p=0.03$，则在 $\alpha=0.05$ 下拒绝 $H_0$，在 $\alpha=0.01$ 下未能拒绝。结论随预先规定的显著性水平而定；不能把“未拒绝”说成“接受”。}{If a test gives $p=0.03$, reject $H_0$ at $\alpha=0.05$ but fail to reject it at $\alpha=0.01$. The decision depends on the prespecified significance level; failure to reject is not acceptance.}
+
+
+\route{P2}{误报、漏报和功效，用装袋机怎么讲？}{How do false alarms, missed changes and power relate?}
+\APS{均值其实是 500 克却判偏离，是第一类错误。若真实均值为 503 克却未检出偏离，是在这个备择下的第二类错误。功效就是均值真为 503 克时，检验能发现偏离的概率。换成 500.1 克，功效通常就不同了，所以不能脱离具体偏差谈功效。}{A false alarm means rejecting when the mean really is 500. A miss means failing to reject when the mean is, say, 503. Power at 503 is the chance of detecting that change. A much smaller shift, such as 500.1, is usually harder to detect.}
 
 \subsection*{重要参数检验 | Important parameter tests}
 \noindent\textbf{单个正态总体均值。} 检验 $H_0:\mu=\mu_0$ 时：
@@ -308,6 +350,19 @@ $\Lambda$ 越小说明“限制模型”对数据的解释越差，因此小 $\L
 
 \EX{正态样本、$\sigma$ 已知时，检验 $H_0:\mu=\mu_0$ 的似然比给出 $-2\log\Lambda=n(\bar X-\mu_0)^2/\sigma^2=Z^2$，恰是 $z$ 统计量的平方，故与双侧 $z$ 检验等价。对多项分布，$-2\log\Lambda=2\sum_iO_i\log(O_i/E_i)$；孟德尔豌豆数据（观测 $315,108,101,32$，理论比例 $9:3:3:1$）给出 $2\sum O\log(O/E)\approx0.478$，与 Pearson 统计量 $0.470$ 几乎相同，都远小于 $\chi^2_{0.95,3}=7.815$。}{With known $\sigma$, the likelihood-ratio test of $\mu=\mu_0$ gives $-2\log\Lambda=n(\bar X-\mu_0)^2/\sigma^2=Z^2$, exactly the squared $z$ statistic, so it is equivalent to the two-sided $z$ test. For multinomial data, $-2\log\Lambda=2\sum_iO_i\log(O_i/E_i)$. Mendel's pea counts 315, 108, 101, 32 against the ratio 9:3:3:1 give about 0.478, nearly equal to Pearson's 0.470; both are far below $\chi^2_{0.95,3}=7.815$.}
 
+
+
+\clearpage
+\phantomsection\label{plainchoose}
+{\Large\bfseries 换一道题，检验怎么选？ / Choosing a test}\par
+\route{P1}{同一台仪器测两次，还是两批不同的仪器？}{Paired measurements or independent groups?}
+\APS{同一台仪器前后测量，先逐台相减，再检验平均差是否为零。独立两组没有自然配对，不能把两列按大小排好再相减。比较两个独立正态总体的均值、又没有等方差依据时，可用 Welch 检验。}{For before-and-after readings on the same instruments, I test the mean of the paired differences. Independent groups have no natural pairing. To compare two independent normal means without assuming equal variances, I can use Welch's test.}
+\route{P1}{问平均水平，还是问稳定程度？}{Is the question about the mean or the spread?}
+\APS{两台机器平均都装 500 克，但一台波动明显更大。均值检验回答不了这个问题。对正态样本，检验一个方差用卡方统计量；比较两个独立正态总体的方差用 $F$ 比值。经典方差检验对偏离正态比较敏感。}{Two machines may have the same mean fill but different variability. A mean test misses the point. For normal data I use a chi-square test for one variance or an F ratio for two independent variances. These tests are sensitive to departures from normality.}
+\route{P2}{为什么好几种题都叫卡方检验？}{Why do several different tests use chi-square?}
+\APS{一个方差的检验看数值有多分散。拟合优度检验看各类人数是否符合指定比例。独立性检验看两个分类变量是否有关联，例如两条生产线的不合格比例是否相同。后两种都比较观察频数与期望频数，但期望频数的来源不同。}{A variance test measures spread. Goodness of fit compares category counts with specified proportions. Independence asks whether two categorical variables are associated. The last two compare observed and expected counts, but their expected counts come from different null models.}
+\route{P2}{样本很大时，显著就意味着重要吗？}{Does statistical significance imply practical importance?}
+\APS{不一定。标准误很小时，极小的差异也可能显著。应该一起报告差值、单位和置信区间，再与实际允许的偏差比较。例如差 $0.1$ 克是否重要，要看容差，不能只看 $p$ 值。}{Not necessarily. A tiny difference can be significant when the standard error is small. Report the estimated difference, its units and its confidence interval, then compare them with a meaningful tolerance.}
 
 \clearpage\unit{cases}{从数据到结论 | Worked examples}{先练第一题。每题按“假设、条件、统计量、数值、结论”复述；不要只报最后一个数字。}{Start with the paired example. State hypotheses, assumptions, statistic, calculation and conclusion.}
 \subsection{配对资料：先做差，再做推断 | Paired data: take differences first}
