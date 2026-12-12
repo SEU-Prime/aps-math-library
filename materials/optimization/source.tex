@@ -14,6 +14,28 @@
 \date{}
 \newcommand{\APS}[2]{\par\noindent\textbf{中文。} #1\par\noindent\textbf{English.} #2\par\smallskip}
 \begin{document}\maketitle
+% APS-CORE-BEGIN
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\noindent\rule{\linewidth}{0.5pt}\par
+{\large\bfseries 口试主线 / Oral review}\par
+\medskip\noindent\textbf{P1 \quad 先答 / Main idea}\par
+\noindent 先确认基可行和检验数的符号约定，再选进基列和离基行。\par
+\noindent Check primal feasibility and the sign convention before choosing the entering column and leaving row.\par
+\medskip\noindent\textbf{P1 \quad 定义与条件 / Definition and conditions}\par
+\noindent 对 $\min Cx$、$Ax=b$、$x\ge0$，基矩阵 $B$ 可逆且 $\bar b=B^{-1}b\ge0$。$N$ 收集非基列，$C_B,C_N$ 是相应成本行向量。当前基给非基列的估值为 $Z_N=C_BB^{-1}N$。约化成本 $C_N-Z_N$ 中负项对应候选改善方向；若写成 $Z_N-C_N$，则选正项。\par
+\noindent For minimization a feasible basis is invertible with nonnegative basic values. The matrix $N$ contains nonbasic columns; $C_B$ and $C_N$ collect the respective costs. The basis valuation is $Z_N=C_BB^{-1}N$. Negative entries of $C_N-Z_N$ are candidates for improvement; reverse the sign when reading $Z_N-C_N$.\par
+\medskip\noindent\textbf{P2 \quad 追问举例 / Worked follow-up}\par
+\noindent 若主列是 $(1,2,2)^{\mathsf T}$、右端是 $(4,12,20)^{\mathsf T}$，合法比值为 $4,6,10$。第一行最先降到零，故第一行基变量离基。\par
+\noindent With pivot column $(1,2,2)^{\mathsf T}$ and right-hand side $(4,12,20)^{\mathsf T}$ the ratios are four, six and ten. The first basic variable hits zero first and leaves.\par
+\medskip\noindent\rule{\linewidth}{0.5pt}\par
+{\small P3 \quad 详细推导与更多例题见后文。/ Continue for derivations and further examples.}\par
+\endgroup
+\clearpage
+% APS-CORE-END
+
 
 \section*{课程概述 | Course overview}
 \APS{这份范围以线性规划为主，顺序是决策变量与标准形式、可行多面体与基可行解、单纯形表和判别数、进基离基与最小比值、退化与两阶段法，然后进入对偶、弱/强对偶、互补松弛、Farkas 不可行性证书及灵敏度分析。原始单纯形法维持原问题可行性，退化换基时目标可以不变，对偶提供可验证的上界，两者在最优解处相遇；灵敏度分析还要给出当前基保持有效的参数范围。}{The scope is mainly linear programming: decision variables and standard form, feasible polyhedra and basic feasible solutions, simplex tableaux and criterion numbers, entering and leaving variables and the ratio test, degeneracy and Phase I, followed by duality, complementary slackness, Farkas certificates and sensitivity analysis. Primal simplex preserves primal feasibility, with possible unchanged objective values at degenerate pivots; the dual provides verifiable bounds. They meet at optimality, and sensitivity statements require a range over which the current basis remains valid.}

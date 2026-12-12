@@ -15,6 +15,28 @@
 \newcommand{\APS}[2]{\par\noindent\textbf{中文。} #1\par\noindent\textbf{English.} #2\par\smallskip}
 \begin{document}
 \maketitle
+% APS-CORE-BEGIN
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\noindent\rule{\linewidth}{0.5pt}\par
+{\large\bfseries 口试主线 / Oral review}\par
+\medskip\noindent\textbf{P1 \quad 先答 / Main idea}\par
+\noindent 先说明运算，再看哪些元素被同态识别，最后讨论商群。\par
+\noindent Start with the operation, identify what a homomorphism collapses, and form the quotient.\par
+\medskip\noindent\textbf{P1 \quad 定义与条件 / Definition and conditions}\par
+\noindent 群是带结合运算、有单位元且每个元素都有逆元的集合。子群 $H$ 正规是指对每个 $g\in G$ 都有 $gHg^{-1}=H$。群同态保持乘法，其核是映到单位元的元素组成的正规子群。\par
+\noindent A group has an associative operation, an identity and inverses. A subgroup $H$ is normal if $gHg^{-1}=H$ for every $g\in G$. A homomorphism preserves multiplication; its kernel consists of elements sent to the identity and is normal.\par
+\medskip\noindent\textbf{P2 \quad 追问举例 / Worked follow-up}\par
+\noindent 整数加法群到模六剩余类的映射以 $6\mathbb Z$ 为核。两个整数同像恰好在它们相差六的倍数时成立，因此商群有六个元素。\par
+\noindent Reduction modulo six has kernel $6\mathbb Z$. Two integers have the same image exactly when their difference is a multiple of six, so the quotient has six elements.\par
+\medskip\noindent\rule{\linewidth}{0.5pt}\par
+{\small P3 \quad 详细推导与更多例题见后文。/ Continue for derivations and further examples.}\par
+\endgroup
+\clearpage
+% APS-CORE-END
+
 \section*{课程概述 | Course overview}
 \APS{这门课我按群、环、模来组织。群论依次学习群公理、子群与生成元、元素阶、陪集与 Lagrange 定理，再用正规子群构造商群，用核、像和第一同构定理比较群。环论从单位、零因子和整环进入理想、商环及环同态。模论把向量空间中的域换成环，学习子模、商模、生成集和自由模。贯穿三部分的是：先定义运算和保持运算的映射，再说明哪些元素可以视为等价，最后研究商结构。}{I organize this course into groups, rings, and modules. Group theory starts with the group axioms, subgroups, generators, element orders, cosets, and Lagrange\textquotesingle s theorem, then proceeds to normal subgroups, quotient groups, kernels, images, and the first isomorphism theorem. Ring theory introduces units, zero divisors, integral domains, ideals, quotient rings, and ring homomorphisms. Module theory replaces the scalar field of a vector space with a ring and studies submodules, quotients, generators, and free modules. The common pattern is to define operations and structure-preserving maps, identify compatible equivalence classes, and study the resulting quotient.}
 \subsection*{例一：取余映射与商群 | Remainders and quotient groups}

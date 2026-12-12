@@ -21,6 +21,28 @@
 \date{}
 \newcommand{\APS}[2]{\par\noindent\textbf{中文。} #1\par\noindent\textbf{English.} #2\par\smallskip}
 \begin{document}\maketitle
+% APS-CORE-BEGIN
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\noindent\rule{\linewidth}{0.5pt}\par
+{\large\bfseries 口试主线 / Oral review}\par
+\medskip\noindent\textbf{P1 \quad 先答 / Main idea}\par
+\noindent 先说空间和范数，再谈完备性与算子的连续性。\par
+\noindent Specify spaces and norms before discussing completeness and operator continuity.\par
+\medskip\noindent\textbf{P1 \quad 定义与条件 / Definition and conditions}\par
+\noindent Banach 空间是每个 Cauchy 列都在空间内收敛的赋范线性空间。线性算子有界指存在常数 $M$ 使每个 $x$ 都满足 $\|Tx\|\le M\|x\|$，这等价于连续。两个 Banach 空间之间的处处定义线性算子若图闭，则有界。\par
+\noindent A Banach space is a normed vector space in which every Cauchy sequence converges in the space. A linear map is bounded if $\|Tx\|\le M\|x\|$ for every $x$ and some fixed $M$, equivalently if it is continuous. An everywhere-defined linear map between Banach spaces with closed graph is bounded.\par
+\medskip\noindent\textbf{P2 \quad 追问举例 / Worked follow-up}\par
+\noindent 给 $C^1[-1,1]$ 和 $C[-1,1]$ 都用一致范数。$f_n(x)=\sin(nx)/n$ 一致趋零，但导数范数为一。微分算子不连续，定义域在此范数下不完备。\par
+\noindent Give both spaces the supremum norm. The functions $\sin(nx)/n$ converge uniformly to zero, but their derivatives have norm one. Differentiation is discontinuous; its domain is incomplete in this norm.\par
+\medskip\noindent\rule{\linewidth}{0.5pt}\par
+{\small P3 \quad 详细推导与更多例题见后文。/ Continue for derivations and further examples.}\par
+\endgroup
+\clearpage
+% APS-CORE-END
+
 
 \section*{课程概述 | Course overview}
 \APS{泛函分析把函数、数列和算子都看成某个空间中的点或映射，用距离、范数、内积和拓扑统一处理分析问题。本课程按“度量空间 $\to$ 赋范空间 $\to$ 内积空间 $\to$ 算子与对偶 $\to$ 基本定理”的顺序展开：先定义距离、开集与收敛，再引入完备性，使近似过程产生的极限留在空间中；随后加入线性结构得到范数与 Banach 空间，加入内积得到 Hilbert 空间、正交投影与最佳逼近；最后研究有界线性算子、连续线性泛函、对偶空间、弱收敛，以及 Hahn--Banach、一致有界、开映射、闭图像四个基本定理。}{Functional analysis treats functions, sequences, and operators as points or maps in a space, and uses metrics, norms, inner products, and topology to unify analysis. This review follows the chain metric spaces, normed spaces, inner-product spaces, operators and duality, and the fundamental theorems. Distances, open sets, and convergence come first; completeness keeps the limits of approximation processes inside the space. Linear structure then gives norms and Banach spaces, inner products give Hilbert spaces, orthogonal projection, and best approximation, and bounded operators, continuous functionals, dual spaces, weak convergence, and the four fundamental theorems complete the picture.}

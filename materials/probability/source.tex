@@ -13,6 +13,28 @@
 \date{}
 \newcommand{\APS}[2]{\par\noindent\textbf{中文。} #1\par\noindent\textbf{English.} #2\par\smallskip}
 \begin{document}\maketitle
+% APS-CORE-BEGIN
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\noindent\rule{\linewidth}{0.5pt}\par
+{\large\bfseries 口试主线 / Oral review}\par
+\medskip\noindent\textbf{P1 \quad 先答 / Main idea}\par
+\noindent 先确定条件事件，再区分两两独立与相互独立。\par
+\noindent Identify the conditioning event and distinguish pairwise from mutual independence.\par
+\medskip\noindent\textbf{P1 \quad 定义与条件 / Definition and conditions}\par
+\noindent 若 $P(B)>0$，则 $P(A\mid B)=P(A\cap B)/P(B)$。事件独立定义为 $P(A\cap B)=P(A)P(B)$，此定义也适用于零概率事件。有限多个事件相互独立，要求任取至少两个事件，其交集概率均等于各自概率的乘积。\par
+\noindent For $P(B)>0$, conditional probability divides the joint probability by $P(B)$. Independence means the joint probability factors, a definition valid even for null events. Mutual independence requires factorization for every subcollection of at least two events.\par
+\medskip\noindent\textbf{P2 \quad 追问举例 / Worked follow-up}\par
+\noindent 两次独立公平抛币，取首次正面、第二次正面、两次相同三个事件。两两交集概率均为四分之一，三者交集也是四分之一，却不等于八分之一。\par
+\noindent With two independent fair tosses, consider heads on the first, heads on the second and agreement. Each pair intersects with probability one quarter. The triple intersection also has probability one quarter, not one eighth.\par
+\medskip\noindent\rule{\linewidth}{0.5pt}\par
+{\small P3 \quad 详细推导与更多例题见后文。/ Continue for derivations and further examples.}\par
+\endgroup
+\clearpage
+% APS-CORE-END
+
 \section*{课程概述 | Course overview}
 \APS{概率论先用测度、$\sigma$-代数和积分定义概率空间，再讲事件运算、条件概率、全概率、Bayes 与独立性。随后以可测映射定义随机变量，学习分布函数及二项、Poisson、指数、正态等模型，多维分布与变量变换，期望、方差、协方差、条件期望和变换函数，最后区分几乎必然、依概率、均方和依分布收敛，再学大数定律与中心极限定理。每个分布都应联系产生它的随机机制，而非只报密度公式。}{Probability starts with measures, sigma-algebras and integration to define probability spaces, followed by events, conditioning, total probability, Bayes and independence. Random variables are measurable maps. Distribution functions, binomial, Poisson, exponential and normal models lead to joint laws, transformations, moments, covariance, conditional expectation and transforms. Finally I distinguish almost-sure, probability, mean-square and distribution convergence before the laws of large numbers and central limit theorem. Each distribution should be connected to the random mechanism it models.}
 \subsection*{例一：二项模型的假设与计算 | A binomial mechanism and calculation}

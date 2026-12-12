@@ -14,6 +14,28 @@
 \date{}
 \newcommand{\APS}[2]{\par\noindent\textbf{中文。} #1\par\noindent\textbf{English.} #2\par\smallskip}
 \begin{document}\maketitle
+% APS-CORE-BEGIN
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\noindent\rule{\linewidth}{0.5pt}\par
+{\large\bfseries 口试主线 / Oral review}\par
+\medskip\noindent\textbf{P1 \quad 先答 / Main idea}\par
+\noindent 先说需要做什么决定，再把目标、限制与验证方法写出来。\par
+\noindent Start from the decision, then state the objective, constraints and validation method.\par
+\medskip\noindent\textbf{P1 \quad 定义与条件 / Definition and conditions}\par
+\noindent 决策变量是可选择的量，参数是模型给定的输入。满足全部约束的选择组成可行域。最优解是可行域内使目标达到最佳值的点；模型验证则检查这些假设和预测是否符合实际。\par
+\noindent Decision variables are choices and parameters are model inputs. The feasible set contains all choices satisfying the constraints. An optimizer attains the best objective value on that set. Validation checks assumptions and predictions against observations.\par
+\medskip\noindent\textbf{P2 \quad 追问举例 / Worked follow-up}\par
+\noindent 若两种产品每件利润分别为三和二、工时分别为二和一，只有十小时，则最大化 $3x+2y$，满足 $2x+y\le10$、$x,y\ge0$。再核查需求上限和是否必须取整数。\par
+\noindent With unit profits three and two and labor requirements two and one, maximize $3x+2y$ under a ten-hour budget $2x+y\le10$ and nonnegativity. Check demand limits and whether quantities must be integers.\par
+\medskip\noindent\rule{\linewidth}{0.5pt}\par
+{\small P3 \quad 详细推导与更多例题见后文。/ Continue for derivations and further examples.}\par
+\endgroup
+\clearpage
+% APS-CORE-END
+
 \section*{课程概述 | Course overview}
 \APS{课程内容包括建模流程与初等模型、量纲分析与层次分析法（AHP）、拟合插值与求根、人口/传染病/药物/生态的微分方程与差分模型、线性与非线性优化、变分和图论网络、随机库存与更换策略。介绍模型时按“现实问题—假设—变量参数—方程或目标—求解—验证”展开，并说明变量单位、参数估计方法和结论的适用范围。}{The course covers elementary modeling, dimensional analysis and AHP; fitting, interpolation and root finding; differential and difference models for population, epidemics, drugs and ecology; optimization, variational methods and networks; and stochastic inventory and replacement. Each model is presented through problem, assumptions, variables and parameters, equations or objective, solution and validation, with units, estimation methods and scope.}
 \subsection*{例一：由观测估计药物消除率 | Estimating a drug-elimination rate}

@@ -33,6 +33,28 @@
 \author{Partial Differential Equations: Bilingual Review}
 \date{}
 \begin{document}\maketitle
+% APS-CORE-BEGIN
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\noindent\rule{\linewidth}{0.5pt}\par
+{\large\bfseries 口试主线 / Oral review}\par
+\medskip\noindent\textbf{P1 \quad 先答 / Main idea}\par
+\noindent 只看二阶主部，先统一混合项系数，再判断类型。\par
+\noindent Read the second-order part, normalize the mixed coefficient, then classify.\par
+\medskip\noindent\textbf{P1 \quad 定义与条件 / Definition and conditions}\par
+\noindent 二元二阶方程主部写作 $Au_{xx}+2Bu_{xy}+Cu_{yy}$。在主部非零的点，$B^2-AC$ 为正、零、负依次对应双曲、抛物、椭圆型。系数随位置变化时，类型也可能变化。\par
+\noindent For a nonzero principal part $Au_{xx}+2Bu_{xy}+Cu_{yy}$, positive, zero and negative values of $B^2-AC$ give hyperbolic, parabolic and elliptic type, respectively. With variable coefficients the type can change from point to point.\par
+\medskip\noindent\textbf{P2 \quad 追问举例 / Worked follow-up}\par
+\noindent $u_{xx}+4u_{xy}+3u_{yy}=0$ 中 $B=2$，判别式为一。主部可写成 $(\partial_x+\partial_y)(\partial_x+3\partial_y)u$，有两个不同的实方向。\par
+\noindent Here the mixed coefficient four gives $B=2$ and discriminant one. Factoring the operator as $(\partial_x+\partial_y)(\partial_x+3\partial_y)$ reveals two distinct real directions.\par
+\medskip\noindent\rule{\linewidth}{0.5pt}\par
+{\small P3 \quad 详细推导与更多例题见后文。/ Continue for derivations and further examples.}\par
+\endgroup
+\clearpage
+% APS-CORE-END
+
 
 \section*{课程概述 | Course overview}
 \APS{偏微分方程（PDE）研究含未知多元函数及其偏导数的方程，核心问题是：给定方程与定解条件（初始条件、边界条件），解是否存在、唯一、连续依赖数据？能否把解写出来？解有哪些不依赖显式公式的定性性质？本讲义对应 Evans《Partial Differential Equations》第 2--4 章，按教材顺序展开：第 2 章用统一框架处理四个模型线性方程（输运、位势、热、波动），每个方程都沿``基本解 $\to$ 平均值公式 $\to$ 极值原理或能量方法 $\to$ 正则性''这条主线展开；第 3 章研究一阶非线性方程，用特征方法把 PDE 化为常微分方程组，用完全积分与包络描述通解结构，用 Hopf--Lax 公式显式求解 Hamilton--Jacobi 方程，用弱解与熵条件处理特征线相交后形成的激波；第 4 章讨论解的表示，即把解写成级数、积分或相似函数的形式（分离变量、相似解、Fourier 与 Laplace 变换、Green 函数、幂级数）。}{Partial differential equations (PDEs) study equations involving an unknown function of several variables and its partial derivatives. The central questions are: given the equation and suitable side conditions (initial and boundary data), does a solution exist, is it unique, and does it depend continuously on the data? Can the solution be written down? Which qualitative properties hold without an explicit formula? These notes follow Chapters 2--4 of Evans, \emph{Partial Differential Equations}. Chapter 2 treats the four model linear PDEs (transport, Laplace, heat, wave) in one framework, each along the chain ``fundamental solution $\to$ mean-value formula $\to$ maximum principle or energy method $\to$ regularity''. Chapter 3 studies nonlinear first-order PDEs: the method of characteristics reduces the PDE to a system of ODEs, complete integrals and envelopes describe the structure of general solutions, the Hopf--Lax formula solves Hamilton--Jacobi equations explicitly, and weak solutions with an entropy condition handle the shocks formed after characteristics cross. Chapter 4 discusses representations of solutions, writing the solution as a series, an integral or a similarity profile (separation of variables, similarity solutions, Fourier and Laplace transforms, Green functions, power series).}

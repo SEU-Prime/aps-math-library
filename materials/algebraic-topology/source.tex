@@ -15,6 +15,28 @@
 \newcommand{\APS}[2]{\par\noindent\textbf{中文。} #1\par\noindent\textbf{English.} #2\par\smallskip}
 \begin{document}
 \maketitle
+% APS-CORE-BEGIN
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\noindent\rule{\linewidth}{0.5pt}\par
+{\large\bfseries 口试主线 / Oral review}\par
+\medskip\noindent\textbf{P1 \quad 先答 / Main idea}\par
+\noindent 把闭路按连续变形分类，再用群运算记录绕行。\par
+\noindent Classify loops by continuous deformation and use a group to record winding.\par
+\medskip\noindent\textbf{P1 \quad 定义与条件 / Definition and conditions}\par
+\noindent 以 $x_0$ 为基点的闭路是连续映射 $\gamma:[0,1]\to X$，两端都为 $x_0$。若可连续地把一条闭路变到另一条，且变形全程固定两端，就称它们相对端点同伦。基本群由这些同伦类组成，乘法为顺次拼接。\par
+\noindent A based loop is a continuous map from $[0,1]$ to $X$ with both endpoints at $x_0$. A homotopy relative to the endpoints continuously deforms one loop into another while keeping both endpoints fixed. The fundamental group consists of these classes under concatenation.\par
+\medskip\noindent\textbf{P2 \quad 追问举例 / Worked follow-up}\par
+\noindent 在圆周上，把闭路提升为连续的实数角度。终点与起点之差除以 $2\pi$ 是整数绕数；拼接使绕数相加，反向使它变号。\par
+\noindent Lift a loop on the circle to a continuous real angle. Its net angle change divided by $2\pi$ is an integer winding number. Concatenation adds winding numbers and reversal changes the sign.\par
+\medskip\noindent\rule{\linewidth}{0.5pt}\par
+{\small P3 \quad 详细推导与更多例题见后文。/ Continue for derivations and further examples.}\par
+\endgroup
+\clearpage
+% APS-CORE-END
+
 
 \section*{课程概述 | Course overview}
 \APS{我按几何复形、单纯同调、单纯逼近、基本群和覆盖空间五部分复习。先定义单形、面、三角剖分和定向，再建立链群、边界算子、圈与边界，用商群得到同调并计算 Betti 数、挠部分和 Euler 特征；伪流形理论说明球面 $H_n(S^n)\cong\mathbb Z$。之后用重心细分和单纯逼近证明连续映射诱导同调同态，由此得到映射的度、Brouwer 不动点定理、无收缩定理与毛球定理。基本群研究闭路的端点固定同伦，用 van Kampen 定理计算，并与 $H_1$ 比较；覆盖空间用局部同胚、路径提升、子群对应和普遍覆盖把群结构翻译成空间结构；最后给出非交换基本群与 Borsuk--Ulam 等应用。}{I review five parts: geometric complexes, simplicial homology, simplicial approximation, fundamental groups and covering spaces. Simplices, faces, triangulations and orientations lead to chain groups, boundary maps, cycles, boundaries, homology, Betti numbers, torsion and Euler characteristic; pseudomanifold theory explains why $H_n(S^n)\cong\mathbb Z$. Barycentric subdivision and simplicial approximation then show that continuous maps induce homology homomorphisms, yielding degree, the Brouwer fixed point theorem, the no-retraction theorem and the hairy ball theorem. Fundamental groups classify based loops up to endpoint-fixed homotopy, are computed by van Kampen, and are compared with $H_1$. Covering spaces translate group structure into spaces through local triviality, path lifting, the subgroup correspondence and universal covers. The notes end with nonabelian fundamental groups, Borsuk--Ulam and applications.}

@@ -17,6 +17,28 @@
 \date{}
 \newcommand{\APS}[2]{\par\noindent\textbf{中文。} #1\par\noindent\textbf{English.} #2\par\smallskip}
 \begin{document}\maketitle
+% APS-CORE-BEGIN
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\noindent\rule{\linewidth}{0.5pt}\par
+{\large\bfseries 口试主线 / Oral review}\par
+\medskip\noindent\textbf{P1 \quad 先答 / Main idea}\par
+\noindent 先区分近似方法本身的误差与计算机表示数字的误差。\par
+\noindent Separate errors from approximation and errors from finite precision.\par
+\medskip\noindent\textbf{P1 \quad 定义与条件 / Definition and conditions}\par
+\noindent 截断误差来自用有限步骤代替精确运算；舍入误差来自有限精度表示。若误差满足 $E(h)=Ch^p+o(h^p)$ 且 $C\ne0$，则主误差为 $p$ 阶；步长减半时其绝对值之比趋于 $2^{-p}$。\par
+\noindent Truncation error comes from replacing an exact operation by a finite approximation. Roundoff comes from finite precision. If $E(h)=Ch^p+o(h^p)$ with nonzero $C$, halving the step gives an asymptotic absolute error ratio of $2^{-p}$.\par
+\medskip\noindent\textbf{P2 \quad 追问举例 / Worked follow-up}\par
+\noindent 中心差分对足够光滑的函数有二阶截断误差，但两次函数值相减的绝对误差还要除以 $2h$。步长太小时，舍入误差可能反而主导。\par
+\noindent A centered first difference has second-order truncation error for sufficiently smooth functions. Errors in the two function values are divided by $2h$, so roundoff may dominate for very small steps.\par
+\medskip\noindent\rule{\linewidth}{0.5pt}\par
+{\small P3 \quad 详细推导与更多例题见后文。/ Continue for derivations and further examples.}\par
+\endgroup
+\clearpage
+% APS-CORE-END
+
 \section*{课程概述 | Course overview}
 \APS{数值分析按六章展开：误差、条件数与稳定性；二分、不动点和 Newton 求根；Gauss 消元、主元与线性迭代；Lagrange/Newton 插值、样条和最小二乘；梯形、Simpson、Gauss 求积与差分求导；Euler、Runge--Kutta 等常微分方程算法。每种方法要回答四件事：离散公式是什么、何时存在或收敛、误差怎样估计、浮点扰动怎样传播。条件数属于问题，稳定性属于算法，收敛阶描述误差随迭代或步长变化的速度。}{The six chapters cover errors, conditioning and stability; bisection, fixed-point and Newton root finding; Gaussian elimination, pivoting and linear iterations; Lagrange and Newton interpolation, splines and least squares; trapezoidal, Simpson and Gaussian quadrature and numerical differentiation; and Euler and Runge--Kutta ODE methods. For each method I state the formula, existence or convergence conditions, error estimate and propagation of floating-point perturbations. Conditioning describes the problem, stability the algorithm, and convergence order the rate of error reduction.}
 \subsection*{例一：Newton 迭代与二次误差 | Newton iteration and quadratic error}

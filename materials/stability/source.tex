@@ -27,6 +27,28 @@
 \author{Stability Theory: Bilingual Oral Review}
 \date{}
 \begin{document}\maketitle
+% APS-CORE-BEGIN
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\noindent\rule{\linewidth}{0.5pt}\par
+{\large\bfseries 口试主线 / Oral review}\par
+\medskip\noindent\textbf{P1 \quad 先答 / Main idea}\par
+\noindent 先问解会不会离开，再问会不会回来，最后问回来有多快。\par
+\noindent Ask whether solutions stay close, then whether they return and at what rate.\par
+\medskip\noindent\textbf{P1 \quad 定义与条件 / Definition and conditions}\par
+\noindent 对自治系统的零平衡点，稳定是指任给 $\varepsilon>0$ 都有 $\delta>0$，使初值范数小于 $\delta$ 的解在所有未来时刻都保持在 $\varepsilon$ 邻域内。渐近稳定还要求附近的解趋零；指数稳定要求局部有统一上界 $\|x(t)\|\le Me^{-ct}\|x(0)\|$，其中 $M,c>0$。\par
+\noindent An equilibrium at zero is stable if for each positive epsilon some positive delta keeps every solution starting within delta inside the epsilon neighborhood for all future times. Asymptotic stability also requires nearby solutions to tend to zero. Exponential stability requires a uniform local bound $Me^{-ct}\|x(0)\|$ with positive constants.\par
+\medskip\noindent\textbf{P2 \quad 追问举例 / Worked follow-up}\par
+\noindent $x'=0$ 的解保持初值，零点稳定但不吸引；$x'=-x$ 的解为 $x(0)e^{-t}$，零点指数稳定。\par
+\noindent For $x'=0$ the solution stays at its initial value, so zero is stable but not attracting. For $x'=-x$ the solution is $x(0)e^{-t}$, giving exponential stability.\par
+\medskip\noindent\rule{\linewidth}{0.5pt}\par
+{\small P3 \quad 详细推导与更多例题见后文。/ Continue for derivations and further examples.}\par
+\endgroup
+\clearpage
+% APS-CORE-END
+
 
 \section*{课程概述 | Course overview}
 \APS{先用定义回答三个问题：从原点附近出发，会不会跑远？会不会趋于原点？能不能给出指数衰减的界？再把问题限制到连续时间常系数线性系统 $\dot x=Ax$。此时，\textbf{劳斯判据}从特征多项式出发，用首列变号数判断右半平面根；\textbf{李亚普诺夫方程}从矩阵 $A$ 出发，构造沿解严格下降的正定二次型。两种方法都可以证明线性系统的指数稳定，但做题的输入、步骤和能给出的附加信息不同。}{First use definitions to distinguish staying close, convergence to the origin, and exponential decay. Then study the continuous-time system $\dot x=Ax$. The Routh criterion counts right-half-plane roots from the characteristic polynomial; the Lyapunov equation constructs a positive quadratic form that decreases along trajectories. Both can establish exponential stability, but they use different input and produce different certificates.}

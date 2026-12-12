@@ -13,6 +13,28 @@
 \date{}
 \newcommand{\APS}[2]{\par\noindent\textbf{中文。} #1\par\noindent\textbf{English.} #2\par\smallskip}
 \begin{document}\maketitle
+% APS-CORE-BEGIN
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\noindent\rule{\linewidth}{0.5pt}\par
+{\large\bfseries 口试主线 / Oral review}\par
+\medskip\noindent\textbf{P1 \quad 先答 / Main idea}\par
+\noindent 先用最大公因数判断能否解，再约去公因数求逆元。\par
+\noindent Test solvability with the greatest common divisor before reducing and inverting.\par
+\medskip\noindent\textbf{P1 \quad 定义与条件 / Definition and conditions}\par
+\noindent $a\equiv b\pmod m$ 表示 $m$ 整除 $a-b$。令 $d=\gcd(a,m)$，则 $ax\equiv b\pmod m$ 可解当且仅当 $d$ 整除 $b$。可解时将系数、右端和模数同时除以 $d$，所得解在原模数下对应 $d$ 个不同剩余类。\par
+\noindent Congruence modulo $m$ means the difference is divisible by $m$. The congruence $ax\equiv b\pmod m$ is solvable exactly when $d=\gcd(a,m)$ divides $b$. Divide the coefficient, right side and modulus by $d$; the solution lifts to $d$ distinct classes modulo the original modulus.\par
+\medskip\noindent\textbf{P2 \quad 追问举例 / Worked follow-up}\par
+\noindent $6x\equiv3\pmod9$ 化为 $2x\equiv1\pmod3$，因此 $x\equiv2\pmod3$。换回模九得到 $2,5,8$ 三类。\par
+\noindent Reducing $6x\equiv3\pmod9$ gives $2x\equiv1\pmod3$, hence $x\equiv2\pmod3$. The three classes modulo nine are two, five and eight.\par
+\medskip\noindent\rule{\linewidth}{0.5pt}\par
+{\small P3 \quad 详细推导与更多例题见后文。/ Continue for derivations and further examples.}\par
+\endgroup
+\clearpage
+% APS-CORE-END
+
 \section*{课程概述 | Course overview}
 \APS{数论先学习整除、素数分解、最大公因数、Euclid 算法与 Bézout 等式，再进入同余、模逆元、线性同余方程与中国剩余定理。之后是 Fermat/Euler 定理、Euler 函数、平方剩余与 Legendre 符号、二次互反律，以及乘法阶、原根和指标，最后讨论整数方程与 Pell 方程。RSA 是模幂、互素和逆元的应用例子；解释时要先说明定理要求，不能把任意模数都当成域。}{Number theory starts with divisibility, prime factorization, greatest common divisors, Euclid\textquotesingle s algorithm and Bézout\textquotesingle s identity. Congruences, modular inverses, linear congruences and the Chinese remainder theorem follow. Later topics are Fermat and Euler theorems, the totient, quadratic residues, Legendre symbols and quadratic reciprocity, multiplicative orders, primitive roots and indices, and integer and Pell equations. RSA illustrates modular powers and inverses. Conditions such as coprimality must be stated; arithmetic modulo a general integer is not a field.}
 \subsection*{例一：Euclid 算法算出逆元 | Euclid produces an inverse}

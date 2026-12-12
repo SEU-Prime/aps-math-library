@@ -18,6 +18,28 @@
 \newcommand{\APS}[2]{\par\noindent\textbf{中文。} #1\par\noindent\textbf{English.} #2\par\smallskip}
 \begin{document}
 \maketitle
+% APS-CORE-BEGIN
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\noindent\rule{\linewidth}{0.5pt}\par
+{\large\bfseries 口试主线 / Oral review}\par
+\medskip\noindent\textbf{P1 \quad 先答 / Main idea}\par
+\noindent 要把极限移入积分，先核对收敛方式和控制条件。\par
+\noindent Before moving a limit through an integral, check convergence and domination.\par
+\medskip\noindent\textbf{P1 \quad 定义与条件 / Definition and conditions}\par
+\noindent 几乎处处收敛允许在一个零测集上不收敛。控制收敛定理要求可测函数列几乎处处收敛到 $f$，并存在同一个可积函数 $g$，使所有 $n$ 都有 $|f_n|\le g$ 几乎处处。于是 $\int |f_n-f|\to0$，积分也收敛。\par
+\noindent Almost everywhere convergence permits failure on a null set. Dominated convergence requires measurable functions converging almost everywhere to $f$ and one integrable bound $g$ dominating every $|f_n|$ almost everywhere. Then the integral of $|f_n-f|$ tends to zero, so the integrals converge.\par
+\medskip\noindent\textbf{P2 \quad 追问举例 / Worked follow-up}\par
+\noindent 在 $(0,1)$ 上，$f_n=n\mathbf1_{(0,1/n)}$ 逐点趋零，但积分恒为一。每一项都可积，不等于存在共同的可积上界。\par
+\noindent On $(0,1)$ the functions $n\mathbf1_{(0,1/n)}$ tend pointwise to zero but each has integral one. Individual integrability does not supply a common integrable bound.\par
+\medskip\noindent\rule{\linewidth}{0.5pt}\par
+{\small P3 \quad 详细推导与更多例题见后文。/ Continue for derivations and further examples.}\par
+\endgroup
+\clearpage
+% APS-CORE-END
+
 
 \section*{课程概述 | Course overview}
 \APS{这门课按集合与 Riemann 积分、度量空间、测度与可测函数、Lebesgue 积分四章展开。先用上下和理解 Riemann 可积，再用开闭集、紧致、完备和一致连续理解极限；随后定义 $\sigma$-代数、外测度、Lebesgue 可测集、零测集及几乎处处；最后由简单函数构造 Lebesgue 积分，学习单调收敛、Fatou、控制收敛和 Tonelli/Fubini。重点不是背“能交换极限”，而是说明非负性、单调性或可积控制函数分别起什么作用。}{The four chapters cover sets and Riemann integration, metric spaces, measure and measurable functions, and Lebesgue integration. Upper and lower sums explain Riemann integrability; open and closed sets, compactness, completeness and uniform continuity describe limits. Sigma-algebras, outer measure, measurable sets, null sets and almost-everywhere statements then support the construction of the Lebesgue integral from simple functions. The principal tools are monotone convergence, Fatou, dominated convergence and Tonelli/Fubini. Their assumptions, rather than a blanket permission to exchange limits and integrals, determine which tool applies.}

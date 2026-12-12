@@ -66,6 +66,28 @@
 \pagestyle{plain}
 \begin{document}
 \maketitle
+% APS-CORE-BEGIN
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\noindent\rule{\linewidth}{0.5pt}\par
+{\large\bfseries 口试主线 / Oral review}\par
+\medskip\noindent\textbf{P1 \quad 先答 / Main idea}\par
+\noindent 在单位元处求导得到必要条件，再用指数曲线验证。\par
+\noindent Differentiate at the identity for necessary conditions and check them with exponential curves.\par
+\medskip\noindent\textbf{P1 \quad 定义与条件 / Definition and conditions}\par
+\noindent 李群是群乘法与取逆都光滑的光滑流形。它的李代数是单位元处的切空间，括号由左不变向量场的括号诱导。对矩阵李群，括号就是交换子 $[X,Y]=XY-YX$。\par
+\noindent A Lie group is a smooth manifold whose multiplication and inversion are smooth. Its Lie algebra is the tangent space at the identity with the bracket induced by left-invariant vector fields. For matrix groups this bracket is the commutator $XY-YX$.\par
+\medskip\noindent\textbf{P2 \quad 追问举例 / Worked follow-up}\par
+\noindent 对 $U(t)\in SU(2)$ 在单位元求导得到 $X^*+X=0$、$\operatorname{tr}X=0$。反过来这保证 $e^{tX}$ 酉且行列式为一。\par
+\noindent Differentiating a curve in $SU(2)$ at the identity gives skew-Hermiticity and zero trace. Conversely these conditions make $e^{tX}$ unitary with determinant one.\par
+\medskip\noindent\rule{\linewidth}{0.5pt}\par
+{\small P3 \quad 详细推导与更多例题见后文。/ Continue for derivations and further examples.}\par
+\endgroup
+\clearpage
+% APS-CORE-END
+
 
 \section*{课程概述 | Course overview}
 \APS{这份讲义从一个问题开始：一个空间即使没有全局坐标，怎样在上面做微积分？先用坐标卡把点的邻域送到欧氏开集，用过渡映射的光滑性保证换坐标不改变结论，这就得到光滑流形。再把出发点固定在 \(p\)：通过 \(p\) 的曲线有各种一阶速度，它们组成切空间 \(T_pM\)；让 \(p\) 移动，所有切空间按坐标变换的 Jacobi 矩阵粘在一起，就构成切丛 \(TM\)。}{How can we do calculus on a space without global coordinates? Charts identify neighborhoods with Euclidean open sets, and smooth transition maps make calculus independent of the chart. At a fixed point \(p\), curve velocities form the tangent space \(T_pM\). As \(p\) varies, the Jacobians of the transition maps glue these spaces into the tangent bundle \(TM\).}

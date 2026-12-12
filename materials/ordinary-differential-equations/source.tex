@@ -19,6 +19,28 @@
 \author{Ordinary Differential Equations: Bilingual Review}
 \date{}
 \begin{document}\maketitle
+% APS-CORE-BEGIN
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\noindent\rule{\linewidth}{0.5pt}\par
+{\large\bfseries 口试主线 / Oral review}\par
+\medskip\noindent\textbf{P1 \quad 先答 / Main idea}\par
+\noindent 先区分存在与唯一，再检查初值附近的条件。\par
+\noindent Separate existence from uniqueness and check the hypotheses near the initial point.\par
+\medskip\noindent\textbf{P1 \quad 定义与条件 / Definition and conditions}\par
+\noindent 对 $y'=f(t,y)$，初值指定 $y(t_0)=y_0$。右端在初值附近连续可保证局部存在；若对状态变量还满足统一的局部 Lipschitz 条件，即邻域内 $|f(t,u)-f(t,v)|\le L|u-v|$，则局部解唯一。\par
+\noindent For $y'=f(t,y)$ the initial condition fixes $y(t_0)=y_0$. Continuity near that point ensures local existence. A local Lipschitz bound in the state variable, uniform in time on the neighborhood, additionally ensures local uniqueness.\par
+\medskip\noindent\textbf{P2 \quad 追问举例 / Worked follow-up}\par
+\noindent 对 $y'=\sqrt{|y|}$、$y(0)=0$，可一直取零，也可等待至 $T\ge0$ 后取 $(t-T)^2/4$。两段在接点的导数都是零；构造不同解才真正证明不唯一。\par
+\noindent For $y'=\sqrt{|y|}$ starting at zero, stay at zero forever or wait until $T\ge0$ and then use $(t-T)^2/4$. The derivatives match at zero at the join. Exhibiting different solutions proves nonuniqueness.\par
+\medskip\noindent\rule{\linewidth}{0.5pt}\par
+{\small P3 \quad 详细推导与更多例题见后文。/ Continue for derivations and further examples.}\par
+\endgroup
+\clearpage
+% APS-CORE-END
+
 \section*{课程概述 | Course overview}
 \APS{本讲义按柳彬《常微分方程》第 1--5 章组织。先定义方程与解，借助几何解释认识积分曲线。初等积分法以恰当方程和积分因子为主线。存在性、唯一性与解的延伸分别回答解能否构造、能否由初值决定及可定义在哪个区间。接着讨论解对初值和参数的依赖性，最后给出线性方程组的一般理论和解法。}{This review follows Chapters 1--5 of Liu Bin's textbook. It starts with equations, solutions and their geometry, then develops elementary integration, existence, uniqueness and continuation, dependence on initial data and parameters, and the theory of linear systems.}
 \subsection*{从初值到解族 | From initial data to a family of solutions}
