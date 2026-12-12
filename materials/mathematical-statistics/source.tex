@@ -30,7 +30,7 @@
 \go{dist}{2. 为什么用这个分布？}{正态样本中的卡方、$t$、$F$ / Sampling distributions}
 \go{estimate}{3. 参数怎么估？}{充分性、矩估计、似然与贝叶斯 / Estimation methods}
 \go{quality}{4. 估计量好在哪里？}{偏差、均方误差、相合性和信息下界 / Estimator quality}
-\noindent\hyperref[plainci]{\textbf{先读 / Start here：区间 CI（\pageref*{plainci}）}}\quad\hyperref[plaintest]{检验 Test（\pageref*{plaintest}）}\quad\hyperref[plainchoose]{选方法 Choose（\pageref*{plainchoose}）}\par
+\noindent\hyperref[pointci]{点与区间 / Point vs. interval (\pageref*{pointci})}\quad\hyperref[plainci]{\textbf{区间 CI（\pageref*{plainci}）}}\quad\hyperref[plaintest]{检验 Test（\pageref*{plaintest}）}\quad\hyperref[plainchoose]{选方法 Choose（\pageref*{plainchoose}）}\par
 \go{interval}{5. 区间怎么推？}{从枢轴量到均值、方差区间 / Confidence intervals}
 \go{test}{6. 怎样检验一个说法？}{两类错误、功效、临界值与检验选择 / Testing a claim}
 \go{cases}{7. 怎样从头讲完一道题？}{已知与未知方差、配对差值、计数模型 / Worked examples}
@@ -198,6 +198,11 @@ I_1(\theta)=E_\theta\left[\left(\frac{\partial}{\partial\theta}\log f_\theta(X)\
 
 
 
+\phantomsection\label{pointci}
+\route{P1}{点估计和区间估计有什么区别？}{How do point and interval estimation differ?}
+\APS{点估计用一个数估计未知参数，回答“大约是多少”。区间估计用样本算出下限和上限，并说明置信水平，回答“估得有多准”。两者估计的是同一个量。}{A point estimate gives me one number for an unknown parameter. A confidence interval gives me a range of plausible values for the same parameter at a stated confidence level. Its width tells me how precise the estimate is.}
+\route{P2}{两次平均都是 502 克，精度也一样吗？}{Same mean, same precision?}
+\APS{不一定。假设两台机器各独立抽取 16 袋，重量分别服从正态分布。两组均值都是 502 克，但样本标准差分别为 4 克和 8 克。用同一种 $t$ 方法，第一台的 95\% 均值置信区间是 $[499.87,504.13]$ 克，第二台是 $[497.74,506.26]$ 克。第二组标准误翻倍，区间也宽了一倍。}{Not necessarily. We sampled 16 bags independently from each machine and assumed normal weights. Both sample means were 502 grams, but the sample standard deviations were 4 and 8 grams. The 95 percent intervals were 499.87 to 504.13 grams and 497.74 to 506.26 grams, respectively. The second standard error was twice as large, so its 95 percent t interval was twice as wide. The point estimates alone would hide that difference.}
 \clearpage
 \phantomsection\label{plainci}\markboth{区间估计 / Confidence intervals}{区间估计 / Confidence intervals}
 {\Large\bfseries 先看懂区间，再看公式 / Reading an interval}\par
