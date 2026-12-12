@@ -33,6 +33,7 @@
 \title{解析几何 APS 复习讲义\\[4pt]\large 吕林根、许子道《解析几何》第五版 第 4--5 章\\[2pt]\normalsize 二次曲面与二次曲线的一般理论}
 \author{Analytic Geometry: Bilingual Review}
 \date{}
+\usepackage{longtable}
 \begin{document}\maketitle
 % APS-CORE-BEGIN
 \begingroup
@@ -63,28 +64,28 @@
 \APS{阅读约定：定义、定理、推论的编号与教材一致（如``定义 4.5.1''、``(4.5-2)''即书中第 4.5 节第 2 个公式），便于逐条对照原书；教材为扫描版，书内页码 $+8$ 等于 PDF 物理页码（第 4 章 $96$--$127$ 页即 PDF 第 $104$--$135$ 页，第 5 章 $128$--$169$ 页即 PDF 第 $136$--$177$ 页）。每节按``导读 $\to$ 定义 $\to$ 定理 $\to$ 证明或思路 $\to$ 算例 $\to$ 可能问题''组织，最后两节给出全书中英术语表与章节级参考文献。书中的图一律略去，改用文字说明截面与顶点位置，读者应自行对照原书插图。}{Conventions: the numbers of definitions, theorems and corollaries follow the textbook (e.g.\ ``Definition 4.5.1'' and ``(4.5-2)''), so every item can be checked against the book; the textbook is a scan and its page number plus 8 gives the PDF page (Chapter 4, pages 96--127, is PDF 104--135; Chapter 5, pages 128--169, is PDF 136--177). Each section is organised as overview $\to$ definitions $\to$ theorems $\to$ proof or idea $\to$ worked example $\to$ possible questions. The last two sections give a bilingual glossary and chapter-level references. Figures are omitted; cross-sections and vertex positions are described in words instead.}
 
 \subsection*{主线地图 | Road map}
-\begin{center}\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{9.3cm}@{}}
+\begingroup\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{9.3cm}@{}}
 \toprule
 节 & 核心对象 Object & 关键结论 Key conclusion \\
 \midrule
-4.1 & 柱面 cylinder & 只含两元的三元方程表示柱面（定理 4.1.1）；射影柱面把空间曲线压成两条平面曲线 \\
-4.2 & 锥面 cone & 齐次方程表示顶点在原点的锥面（定理 4.2.1）；二次锥面 $x^2/a^2+y^2/b^2-z^2/c^2=0$ \\
-4.3 & 旋转曲面 surface of revolution & 替换规律；五种标准旋转曲面；环面 \\
-4.4 & 椭球面 ellipsoid & 对称性与半轴；平行截割法；参数方程 \\
-4.5 & 双曲面 hyperboloids & 单叶的腰椭圆；双叶的两叶 $z\ge c$ 与 $z\le -c$ \\
-4.6 & 抛物面 paraboloids & 主抛物线；椭圆抛物面无心，双曲抛物面是马鞍面 \\
-4.7 & 直母线 generators & 两族直母线方程；异族共面（相交）、同族异面（定理 4.7.1--4.7.2） \\
-5.1 & 一般方程与记号 notation & $F=xF_1+yF_2+F_3$；矩阵 $A,A^*$；$I_1,I_2,I_3,K_1$ \\
-5.2 & 渐近方向、中心、渐近线 & $\Phi(X,Y)=0$ 定渐近方向；中心方程组 (5.2-2)；按 $I_2$ 分类 \\
-5.3 & 切线 tangent & 切线方程 (5.3-3)(5.3-4)；奇点 $F_1=F_2=0$ \\
-5.4 & 直径 diameter & 平行弦中点轨迹是直线 $XF_1+YF_2=0$；共轭方向 (5.4-5) \\
-5.5 & 主直径与主方向 & 特征方程 $\lambda^2-I_1\lambda+I_2=0$；主方向正交 \\
-5.6 & 化简与分类 & 三种简化方程；九种标准方程（定理 5.6.2） \\
-5.7 & 不变量 invariants & $I_1,I_2,I_3$ 不变、$K_1$ 半不变；九类判定表（定理 5.7.6） \\
+4.1 & 柱面 cylinder & 只含两元的三元方程表示柱面（定理 4.1.1）；射影柱面把空间曲线压成两条平面曲线\par A missing coordinate gives parallel generators. Projection cylinders describe a space curve through its planar projections. \\
+4.2 & 锥面 cone & 齐次方程表示顶点在原点的锥面（定理 4.2.1）；二次锥面 $x^2/a^2+y^2/b^2-z^2/c^2=0$\par A homogeneous equation gives a cone with vertex at the origin; see the quadratic example above. \\
+4.3 & 旋转曲面 surface of revolution & 替换规律；五种标准旋转曲面；环面\par Use distance to the axis to obtain the standard surfaces of revolution and the torus. \\
+4.4 & 椭球面 ellipsoid & 对称性与半轴；平行截割法；参数方程\par Read symmetry and semiaxes from the equation; use parallel sections and a parametrization. \\
+4.5 & 双曲面 hyperboloids & 单叶的腰椭圆；双叶的两叶 $z\ge c$ 与 $z\le -c$\par One sheet has a waist ellipse. The two sheets lie in $z\ge c$ and $z\le-c$. \\
+4.6 & 抛物面 paraboloids & 主抛物线；椭圆抛物面无心，双曲抛物面是马鞍面\par Use principal parabolas. The elliptic paraboloid has no centre; the hyperbolic one is a saddle. \\
+4.7 & 直母线 generators & 两族直母线方程；异族共面（相交）、同族异面（定理 4.7.1--4.7.2）\par Compare the two families of generators. Distinct lines in one family are skew; lines from opposite families are coplanar. \\
+5.1 & 一般方程与记号 notation & $F=xF_1+yF_2+F_3$；矩阵 $A,A^*$；$I_1,I_2,I_3,K_1$\par Write the conic using $F=xF_1+yF_2+F_3$ and identify the matrices and invariants. \\
+5.2 & 渐近方向、中心、渐近线 & $\Phi(X,Y)=0$ 定渐近方向；中心方程组 (5.2-2)；按 $I_2$ 分类\par Solve $\Phi(X,Y)=0$ for asymptotic directions, solve the centre equations and classify by $I_2$. \\
+5.3 & 切线 tangent & 切线方程 (5.3-3)(5.3-4)；奇点 $F_1=F_2=0$\par Use the tangent equations at regular points. At a singular point both first derivatives vanish. \\
+5.4 & 直径 diameter & 平行弦中点轨迹是直线 $XF_1+YF_2=0$；共轭方向 (5.4-5)\par Midpoints of parallel chords lie on $XF_1+YF_2=0$; use the conjugacy relation. \\
+5.5 & 主直径与主方向 & 特征方程 $\lambda^2-I_1\lambda+I_2=0$；主方向正交\par Find principal directions from the quadratic part. Distinct eigenvalues give perpendicular directions. \\
+5.6 & 化简与分类 & 三种简化方程；九种标准方程（定理 5.6.2）\par Reduce to three simpler equations, then distinguish the nine standard forms. \\
+5.7 & 不变量 invariants & $I_1,I_2,I_3$ 不变、$K_1$ 半不变；九类判定表（定理 5.7.6）\par Use $I_1,I_2,I_3$ as invariants and $K_1$ as a semi-invariant in the classification table. \\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{longtable}
+\endgroup
 
 \subsection*{记号约定 | Notation}
 \APS{第 4 章用 $a,b,c$（或 $p$）表示正常数，$(x,y,z)$ 为空间直角坐标。第 5 章把二次曲线的一般方程写成
@@ -1810,7 +1811,7 @@ F(x,y)\equiv a_{11}x^2+2a_{12}xy+a_{22}y^2+2a_{13}x+2a_{23}y+a_{33}=0
 \end{theorem}
 
 \begin{proof}[证明 / Proof]
-根据二次曲线是中心曲线、无心曲线与线心曲线三种情况来讨论。
+根据二次曲线是中心曲线、无心曲线与线心曲线三种情况来讨论。\EN{Split the proof by the set of centres: one point, no point, or an entire line. In each case choose axes first, then identify which coefficients must vanish.}
 
 $1^\circ$ 当已知二次曲线为中心曲线时，我们取它的一对既共轭又互相垂直的主直径作为坐标轴建立直角坐标系。设二次曲线在这样的坐标系下的方程为
 \[
@@ -1820,7 +1821,7 @@ a_{11}x^2+2a_{12}xy+a_{22}y^2+2a_{13}x+2a_{23}y+a_{33}=0,
 \[
 a_{11}x^2+a_{22}y^2+a_{33}=0,
 \]
-又因为它是中心曲线，所以 $I_2=a_{11}a_{22}-a_{12}^2=a_{11}a_{22}\ne0$，即为 (I)。
+又因为它是中心曲线，所以 $I_2=a_{11}a_{22}-a_{12}^2=a_{11}a_{22}\ne0$，即为 (I)。\EN{Case I: put the origin at the unique centre. This removes the two linear terms. Perpendicular conjugate principal axes remove the mixed term. The quadratic determinant is nonzero, so neither remaining quadratic coefficient vanishes.}
 
 $2^\circ$ 当已知二次曲线为无心曲线时，取它的惟一主直径为 $x$ 轴，而过顶点（即主直径与曲线的交点）且以非渐近主方向为方向的直线（即过顶点垂直于主直径的直线）为 $y$ 轴建立坐标系，这时的曲线方程假设为
 \[
@@ -1830,20 +1831,21 @@ a_{11}x^2+2a_{12}xy+a_{22}y^2+2a_{13}x+2a_{23}y+a_{33}=0,
 \[
 a_{22}y^2+2a_{13}x=0,\quad a_{22}\ne0,
 \]
-即为 (II)。
+即为 (II)。\EN{Case II: put the vertex at the origin and the principal diameter on the horizontal axis. Its equation is $a_{12}x+a_{22}y+a_{23}=0$, so $a_{12}=a_{23}=0$ and $a_{22}\ne0$. The vertex gives $a_{33}=0$. The zero quadratic determinant forces $a_{11}=0$, and the absence of a centre requires $a_{13}\ne0$.}
 
-$3^\circ$ 当已知二次曲线为线心曲线时，我们取它的中心直线（即曲线的惟一直径也是主直径）为 $y$ 轴，任意垂直于它的直线为 $x$ 轴建立坐标系。设曲线的方程为
+$3^\circ$ 当已知二次曲线为线心曲线时，我们取它的中心直线（即曲线的惟一直径也是主直径）为 $x$ 轴，任意垂直于它的直线为 $y$ 轴建立坐标系。设曲线的方程为
 \[
 a_{11}x^2+2a_{12}xy+a_{22}y^2+2a_{13}x+2a_{23}y+a_{33}=0,
 \]
-因为线心二次曲线的中心直线的方程是方程 $a_{11}x+a_{12}y+a_{13}=0$ 与 $a_{12}x+a_{22}y+a_{23}=0$ 中的任何一个，第二个方程表示 $y$ 轴的条件为 $a_{12}=a_{23}=0$，$a_{22}\ne0$；而第一个方程在 $a_{12}=0$ 的条件下，不可能再表示 $y$ 轴，所以它必须是恒等式，因而有 $a_{11}=a_{13}=0$。所以线心二次曲线的方程为
+中心线是 $x$ 轴，即 $y=0$。中心条件 $a_{11}x+a_{12}y+a_{13}=0$ 和 $a_{12}x+a_{22}y+a_{23}=0$ 必须对每个 $(x,0)$ 成立，所以 $a_{11}=a_{12}=a_{13}=a_{23}=0$。二次项不能全消失，故 $a_{22}\ne0$。于是方程化为
 \[
 a_{22}y^2+a_{33}=0,\quad a_{22}\ne0,
 \]
 即为 (III)。定理证毕。
-\EN{For a central conic take the pair of perpendicular conjugate principal diameters as axes: the origin is the centre so $a_{13}=a_{23}=0$, and conjugate axes give $a_{12}=0$, hence (I) with $a_{11}a_{22}=I_2\ne0$. For a non-central conic take the single principal diameter as the $x$-axis and the perpendicular through the vertex as the $y$-axis: then $a_{12}=a_{23}=0$, the vertex at the origin gives $a_{33}=0$, and $I_2=0$ forces $a_{11}=0$, $a_{13}\ne0$, hence (II). For a line-central conic take the line of centres as the $y$-axis: then $a_{12}=a_{23}=0$ and the first equation must be an identity, so $a_{11}=a_{13}=0$, hence (III).}
+\EN{Case III: take the line of centres as the horizontal axis $y=0$. Both centre equations must hold at every $(x,0)$. The first gives $a_{11}=a_{13}=0$ and the second gives $a_{12}=a_{23}=0$. A quadratic term must remain, so $a_{22}\ne0$ and the equation is $a_{22}y^2+a_{33}=0$.}
 \end{proof}
 
+\APS{自检：取 $y^2-4=0$，图形是 $y=2$ 与 $y=-2$ 两条平行线。绕任意 $(t,0)$ 作中心对称会交换两条线。因此中心线是 $x$ 轴，而不是 $y$ 轴。}{Check with $y^2-4=0$. A half-turn about any $(t,0)$ exchanges the two parallel lines $y=2$ and $y=-2$. The line of centres is the horizontal axis, not the vertical one.}
 \APS{现在可以根据二次曲线三种简化方程系数的各种不同情况，写出二次曲线的各种标准方程，从而得出二次曲线的分类。$1^\circ$ \textbf{中心曲线}：
 \[
 a_{11}x^2+a_{22}y^2+a_{33}=0,\quad a_{11}a_{22}\ne0.
@@ -1859,7 +1861,7 @@ $2^\circ$ \textbf{无心曲线}：$a_{22}y^2+2a_{13}x=0$，$a_{22}a_{13}\ne0$。
 y^2=2px\quad\text{（抛物线）}.
 \]
 
-$3^\circ$ \textbf{线心曲线}：$a_{22}y^2+a_{33}=0$，$a_{22}\ne0$。当 $a_{33}$ 与 $a_{22}$ 异号，设 $-\frac{a_{33}}{a_{22}}=a^2$，得 $y^2=a^2$（两平行直线）；当 $a_{33}$ 与 $a_{22}$ 同号，设 $\frac{a_{33}}{a_{22}}=a^2$，得 $y^2=-a^2$（两平行共轭虚直线）；当 $a_{33}=0$ 时得 $y^2=0$（两重合直线）。}{Discussing the signs in (I)--(III) yields the nine standard forms: ellipse, imaginary ellipse, hyperbola, a point (pair of conjugate imaginary lines), a pair of intersecting lines, parabola, a pair of parallel lines, a pair of parallel conjugate imaginary lines, and a double line.}
+$3^\circ$ \textbf{线心曲线}：$a_{22}y^2+a_{33}=0$，$a_{22}\ne0$。当 $a_{33}$ 与 $a_{22}$ 异号，设 $-\frac{a_{33}}{a_{22}}=a^2$，得 $y^2=a^2$（两平行直线）；当 $a_{33}$ 与 $a_{22}$ 同号，设 $\frac{a_{33}}{a_{22}}=a^2$，得 $y^2=-a^2$（两平行共轭虚直线）；当 $a_{33}=0$ 时得 $y^2=0$（两重合直线）。}{Case I: with nonzero constant term, divide through to obtain $Ax^2+By^2=1$. Two positive coefficients give an ellipse, two negative ones an imaginary ellipse and opposite signs a hyperbola. With zero constant term, equal signs give only the origin over the reals, while opposite signs give two intersecting lines. Case II: division gives $y^2=2px$, a parabola. Case III: set $D=-a_{33}/a_{22}$. Then $y^2=D$ gives two parallel real lines for $D>0$, two conjugate imaginary parallel lines for $D<0$, or a double line for $D=0$.}
 
 \begin{theorem}[5.6.2 九种标准方程 / nine standard forms]\label{thm:nine}
 通过适当地选取坐标系，二次曲线的方程总可以写成下面九种标准方程的一种形式：

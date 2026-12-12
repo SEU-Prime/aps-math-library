@@ -535,7 +535,7 @@ P(|X-EX|\ge k)\le\frac{\operatorname{Var}(X)}{k^2},
 \hline
 \textbf{收敛方式 / Mode} & \textbf{定义 / Definition} & \textbf{直观与关系 / Intuition and relations} \\
 \hline
-几乎必然\newline almost surely & $P(\lim_{n\to\infty}X_n=X)=1$ & 除概率为零的样本路径外最终收敛；最强，推出依概率\newline converges on almost every path; strongest, implies probability \\
+几乎必然\newline almost surely & $P(\lim_{n\to\infty}X_n=X)=1$ & 除概率为零的样本路径外最终收敛；推出依概率，但未必在均方意义下收敛\newline converges on almost every path; implies convergence in probability, not necessarily in mean square \\
 依概率\newline in probability & 对任意 $\varepsilon>0$，$P(|X_n-X|>\varepsilon)\to0$ & 大偏差出现的概率趋于零；推出依分布\newline large deviations become unlikely; implies distribution \\
 $L^r$ 收敛\newline in $L^r$ & $E|X_n-X|^r\to0$（$r\ge1$） & 误差的 $r$ 阶矩趋于零；推出依概率\newline the $r$th error moment vanishes; implies probability \\
 依分布\newline in distribution & $F_n(x)\to F(x)$ 在 $F$ 的连续点 & 只比较分布形状；最弱，极限为常数时等价于依概率\newline compares laws only; weakest; constant limit gives probability \\
@@ -543,6 +543,8 @@ $L^r$ 收敛\newline in $L^r$ & $E|X_n-X|^r\to0$（$r\ge1$） & 误差的 $r$ �
 \end{tabular}
 \end{center}
 }
+\APS{追问：几乎必然收敛和均方收敛谁更强？一般不能比较。先令 $U$ 在 $(0,1)$ 上均匀分布，$X_n=\sqrt n\,\mathbf1_{\{U<1/n\}}$。每个固定的 $U>0$ 最终离开这段区间，所以 $X_n$ 几乎必然趋零。但 $E(X_n^2)=n(1/n)=1$，不均方趋零。}{Which is stronger, almost sure or mean-square convergence? Neither implies the other in general. For uniform $U$ on $(0,1)$ set $X_n=\sqrt n\,\mathbf1_{\{U<1/n\}}$. Every fixed positive value of $U$ eventually lies outside the interval, so $X_n$ tends to zero almost surely. Yet its second moment stays at one.}
+\APS{反方向：把 $[0,1)$ 先等分成两段，再四段、八段，依次逐层列出各半开区间的示性函数。在均匀概率下，第 $k$ 层每个函数的二阶矩是 $2^{-k}$，故整列均方趋零。每个点却在每一层恰好被命中一次，其余项为零，所以逐点极限不存在。}{Conversely, split $[0,1)$ into two equal half-open intervals, then four, then eight, and list the indicator functions level by level. Under uniform probability each second moment at level $k$ is $2^{-k}$, so the sequence tends to zero in mean square. Every point is hit once per level and missed by the other intervals, so there is no pointwise limit.}
 \APS{一句话：几乎必然收敛管路径，依概率收敛管大偏差概率，依分布收敛只比较分布函数；三者依次减弱。}{In one sentence: almost-sure convergence concerns paths, probability convergence concerns large deviations, and distribution convergence compares laws only; the implications go one way.}
 
 \noindent\textbf{大数定律。} 若 $X_i$ 独立同分布且 $E|X_1|<\infty$，强大数定律给出

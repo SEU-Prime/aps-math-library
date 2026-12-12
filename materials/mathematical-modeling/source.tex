@@ -311,24 +311,25 @@ $A=100$ 万元、年利率 $4.9\%$（$r=0.049/12$）、$n=360$ 时 $a\approx5307
 
 
 \subsection{图论与网络优化 | Graph and network optimization}
-图 $G=(V,E)$ 由顶点与边组成；赋权图给边权 $w_{ij}$。基本概念包括路径、回路、连通性、树与度。邻接矩阵 $A=(a_{ij})$ 记录 $1$ 或 $w_{ij}$，$A^k$ 的元素统计长度为 $k$ 的路径数；关联矩阵 $B=(b_{ie})$ 表示顶点与边的关联（有向图用 $\pm1$），用于流守恒约束。算法选择取决于图的性质与目标：
+图 $G=(V,E)$ 由顶点与边组成；赋权图给边权 $w_{ij}$。基本概念包括路径、回路、连通性、树与度。无权简单图的邻接矩阵 $A$ 以零和一表示是否相邻，$(A^k)_{ij}$ 统计从 $i$ 到 $j$ 恰走 $k$ 步的游走数，可重复经过顶点；若矩阵记录边权，则该元素是各游走沿途边权乘积之和；关联矩阵 $B=(b_{ie})$ 表示顶点与边的关联（有向图用 $\pm1$），用于流守恒约束。算法选择取决于图的性质与目标：
 \begin{center}\small
 \begin{tabular}{@{}p{0.19\linewidth}p{0.25\linewidth}p{0.50\linewidth}@{}}
 \hline
-问题 & 算法 & 适用条件与复杂度 \\
+问题 / Task & 算法 / Method & 适用条件 / Conditions \\
 \hline
-单源最短路 & Dijkstra & 边权非负，$O(|E|\log|V|)$ \\
-单源最短路 & Bellman--Ford & 允许负权，可判负环，$O(|V||E|)$ \\
-全源最短路 & Floyd & 稠密图或需所有点对，$O(|V|^3)$ \\
-最小生成树 & Kruskal / Prim & 连通无向图，分别适合稀疏/稠密图 \\
-最大流 & Ford--Fulkerson 类 & 容量非负，最大流等于最小割 \\
-二分图匹配 & 匈牙利 / Hopcroft--Karp & 二分图最大匹配 \\
-关键路径 & CPM（DAG 最长路） & 有向无环工序网络 \\
+单源最短路\newline Single source & Dijkstra & 非负权，二叉堆 / Nonnegative weights, binary heap: $O((|V|+|E|)\log |V|)$ \\
+单源最短路\newline Single source & Bellman--Ford & 允许负边，检测源点可达的负环 / Negative edges; detects reachable negative cycles. $O(|V||E|)$ \\
+全源最短路\newline All pairs & Floyd--Warshall & 常用于稠密图 / Often used for dense graphs. $O(|V|^3)$ \\
+最小生成树\newline Minimum spanning tree & Kruskal / Prim & 连通无向图，最小化树的总权 / Connected undirected graph; minimize total tree weight. \\
+最大流\newline Maximum flow & Ford--Fulkerson & 容量非负，最大流值等于最小割容量 / Nonnegative capacities; maximum flow value equals minimum cut capacity. \\
+二部图匹配\newline Matching & Hopcroft--Karp & 二部图，最大化匹配边数 / Maximize the number of matched edges in a bipartite graph. \\
+关键路径\newline Critical path & CPM & 有向无环工序网络求最长路径 / Find a longest path in a directed acyclic activity network. \\
 \hline
 \end{tabular}
 \end{center}
 最小生成树要求连通全部顶点且总权最小，最短路要求指定两点间权最小，目标不同。Dijkstra 要求非负权，因为它一旦确定某点标号就不再更新，负权边可能使更短路径在之后出现。最大流等于最小割，是运输、可靠性与匹配问题的理论基础。
-\EN{A graph $G=(V,E)$ consists of vertices and edges; a weighted graph assigns $w_{ij}$. Paths, cycles, connectivity, trees and degrees are the basic notions. The adjacency matrix records $1$ or $w_{ij}$, and entries of $A^k$ count walks of length $k$; the incidence matrix records vertex--edge incidence ($\pm1$ for directed graphs) and expresses flow conservation. Algorithm choice depends on graph properties and the objective, as in the table: Dijkstra for nonnegative single-source shortest paths, Bellman--Ford for negative weights, Floyd for all pairs, Kruskal or Prim for minimum spanning trees, Ford--Fulkerson-type methods for maximum flow, Hungarian or Hopcroft--Karp for bipartite matching, and CPM for critical paths in a DAG. A spanning tree connects all vertices with minimum total weight, while a shortest path minimizes weight between specified vertices; the objectives differ. Dijkstra needs nonnegative weights because a finalized label is never updated, and a negative edge could create a shorter path later. Maximum flow equals minimum cut, the basis of transportation, reliability and matching problems.}
+\EN{A graph $G=(V,E)$ consists of vertices and edges; a weighted graph assigns $w_{ij}$. Paths, cycles, connectivity, trees and degrees are the basic notions. For a simple unweighted graph, entries of $A^k$ count walks of length $k$, allowing repeated vertices. With weighted entries they sum products of edge weights along the walks; the incidence matrix records vertex--edge incidence ($\pm1$ for directed graphs) and expresses flow conservation. Algorithm choice depends on graph properties and the objective, as in the table: Dijkstra for nonnegative single-source shortest paths, Bellman--Ford for negative weights, Floyd for all pairs, Kruskal or Prim for minimum spanning trees, Ford--Fulkerson-type methods for maximum flow, Hungarian or Hopcroft--Karp for bipartite matching, and CPM for critical paths in a DAG. A minimum spanning tree connects all vertices with minimum total weight, while a shortest path minimizes weight between specified vertices; the objectives differ. Dijkstra needs nonnegative weights because a finalized label is never updated, and a negative edge could create a shorter path later. Maximum flow equals minimum cut, the basis of transportation, reliability and matching problems.}
+\APS{自检：两个顶点只有一条无向边，边权为 $3$。从顶点一出发，两步回到原处只有一条游走，代价为 $6$，但加权邻接矩阵平方的左上角却是 $9$。游走数、路径代价和边权乘积是三个不同的量。}{Check with a single undirected edge of weight three between two vertices. There is one two-step return walk from vertex one. Its cost is six, but the top-left entry of the squared weighted adjacency matrix is nine. Walk count, additive cost and product of weights are different quantities.}
 \EX{六个城市（小时）：$v_0v_1=4$、$v_0v_2=2$、$v_1v_2=1$、$v_1v_3=5$、$v_2v_3=8$、$v_2v_4=10$、$v_3v_4=2$、$v_3v_5=6$、$v_4v_5=3$。Dijkstra 从 $v_0$ 出发得最短路长度 $(0,3,2,8,10,13)$，例如到 $v_1$ 经 $v_2$（$3$）比直达（$4$）短；Kruskal 按权递增加边得生成树 $v_1v_2,v_0v_2,v_3v_4,v_4v_5,v_1v_3$，总权 $13$。}{A six-city network (hours): $v_0v_1=4$, $v_0v_2=2$, $v_1v_2=1$, $v_1v_3=5$, $v_2v_3=8$, $v_2v_4=10$, $v_3v_4=2$, $v_3v_5=6$, $v_4v_5=3$. Dijkstra from $v_0$ gives distances $(0,3,2,8,10,13)$; for example, $v_1$ is reached via $v_2$ with length $3$, shorter than the direct $4$. Kruskal adds edges in increasing weight without cycles, giving the tree $v_1v_2,v_0v_2,v_3v_4,v_4v_5,v_1v_3$ with total weight $13$.}
 \noindent\textbf{网络与线性规划。} 最短路、最大流、匹配可写成线性或整数规划；最长路在一般图中是 NP 难的，但在 DAG 中可用约束 $x_j\ge x_i+w_{ij}$ 的线性规划求最早开工时间——这正是模拟试卷“最长路径的标准优化模型”一题的答案。
 \EN{\textbf{Networks and linear programming.} Shortest paths, maximum flow and matching can be written as linear or integer programs; longest paths are NP-hard in general, but in a DAG the linear program with $x_j\ge x_i+w_{ij}$ gives earliest start times, which answers the mock-exam question on the standard model for a longest path.}
