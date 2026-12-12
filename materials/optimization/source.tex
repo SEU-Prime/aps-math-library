@@ -388,12 +388,15 @@ f&&0&0&0&-7&-1&-3&-100
 \noindent\textit{教材第 2.2 节、第 3.1.4 节、第 3.3 节（第 66--73 页）。}
 \paragraph{无界：写出射线作为证据。}
 对当前可行基，若 $d_k>0$ 且 $y_k\le0$，取 $x_k=\theta\ge0$、其余非基变量为零。方向 $q$ 的基分量为 $-y_k$，第 $k$ 个分量为 $1$，其余为 $0$。于是 $Aq=0$、$q\ge0$、$cq=-d_k<0$。例如 $\min(-x_2)$，$x_1-x_2=1$，$x\ge0$：令 $(x_1,x_2)=(1,0)+\theta(1,1)$ 就使目标趋于 $-\infty$。对照 $\min x_2$ 使用同一可行域：目标有限，最优值为 $0$。可行域无界和目标无界必须分别判断。
+\EN{For a feasible basis with $d_k>0$ and $y_k\le0$, increase $x_k$ from zero with the other nonbasic variables fixed. The direction $q$ has basic part $-y_k$, component $q_k=1$ and zeros elsewhere. Thus $Aq=0$, $q\ge0$ and $cq=-d_k<0$. For $x_1-x_2=1$ and nonnegative variables, the ray $(1,0)+\theta(1,1)$ drives $-x_2$ to minus infinity, but minimizing $x_2$ on the same set gives zero. An unbounded feasible set need not give an unbounded objective.}
 
 \paragraph{零判别数：先查有没有正长度的可行移动。}
 在最优表中，如果非基 $d_k=0$ 且 $\theta^*>0$，把 $x_k$ 从零升到 $\theta^*$ 会得到另一个最优点。若这一列没有正元素，可沿零代价射线得到多个最优点。例：$\min(-x_1-x_2)$，$x_1+x_2=2$，$x\ge0$。以 $x_1$ 作基，$d_2=0$、合法比值为 $2$，故 $(2-\theta,\theta)$ 在 $0\le\theta\le2$ 上全都最优。若最小比值恰为零，沿该列只能立即换基，不能据此宣称找到了不同最优点。若一个最优表的所有非基判别数都严格为负，则任何含正非基分量的可行解目标严格更大，当前最优解唯一。
+\EN{A zero nonbasic criterion number gives a distinct optimum if a positive step is feasible. If its column has no positive entry, the whole feasible ray has constant cost. For instance, minimizing $-x_1-x_2$ under $x_1+x_2=2$ and nonnegativity makes every $(2-\theta,\theta)$ optimal for $0\le\theta\le2$. A zero ratio alone only changes the basis. Conversely, strictly negative criterion numbers for all nonbasic columns imply uniqueness: any different feasible point has a positive nonbasic component and strictly higher cost.}
 
 \paragraph{退化：换基、换点、改目标值是三件事。}
 例 $\min(-x_1)$，$x_1+s_1=0$，$x_1+s_2=1$，所有变量非负。以 $s_1,s_2$ 为基，$d_{x_1}=1$，两合法比值 $0,1$。$x_1$ 进基、$s_1$ 离基后，标准形式的解仍是 $(0,0,1)$（列序 $x_1,s_1,s_2$），目标仍是 $0$，但基改为 $(x_1,s_2)$。任意打破并列可能反复回到旧基，教材在第 3.3 节用循环例和扰动法说明如何处理。
+\EN{For the minimization of $-x_1$ under $x_1+s_1=0$ and $x_1+s_2=1$ with all variables nonnegative, the slack basis gives $d_{x_1}=1$ and ratios zero and one. Replacing $s_1$ by $x_1$ leaves the point $(0,0,1)$ and objective zero unchanged. This is degeneracy. Arbitrary tie breaking can lead to cycling.}
 
 \paragraph{教材的扰动法：用字典序比较比值。}
 从初始基本可行表出发，教材将初始基本变量列排在前面，考虑符号扰动 $\bar b_i(\varepsilon)=\bar b_i+\sum_{j=1}^n y_{ij}\varepsilon^j$，$\varepsilon>0$ 充分小。实算中不必选 $\varepsilon$ 的数值。对主列 $k$ 中 $y_{ik}>0$ 的行，按以下向量从左到右比较，遇到首个不等项时取较小者：
@@ -401,20 +404,27 @@ f&&0&0&0&-7&-1&-3&-100
 \left(\bar b_i/y_{ik},\ y_{i1}/y_{ik},\ldots,y_{in}/y_{ik}\right).
 \]
 第一项是通常比值，只有打平才读后面各项。比如两个候选为 $(2,1,0,\ldots)$ 与 $(2,0,1,\ldots)$，第二个更小。教材用符号扰动排除最小比值的并列，使扰动问题的进步能区分原问题中目标值相同的换基。
+\EN{To implement the symbolic perturbation, place the original basic columns first. For each eligible row divide its right-hand side and all its entries by the positive pivot-column entry. Compare these vectors from left to right. The ordinary ratio comes first; later components break ties. Thus $(2,0,1,\ldots)$ beats $(2,1,0,\ldots)$. There is no need to choose a numerical epsilon.}
 \EN{Unboundedness requires an improving feasible ray. A zero criterion number can yield another optimum if a positive feasible move exists. Degeneracy alone does not imply multiple optima.}
 
-\clearpage
+\medskip
 \subsection*{七、两阶段法：人为造基，怎样切回原目标 | 7. Two-phase simplex: an artificial basis and return to the original objective}
 \noindent\textit{教材第 3.2.1 节，第 50--52 页。后面原讲义保留了带混合约束的两阶段完整算例。}
 先使等式右端非负。原列中找不到合适的单位基列时，在相应行加入人工变量 $a_i\ge0$，最小化 $W=\sum a_i$。用人工列与已可用的原列组成第一阶段的基。目标行用 $W$ 的系数和第一阶段的 $c_B$ 计算，不能搬用原问题的判别数。
+\EN{Start with nonnegative right-hand sides. Where no suitable original unit columns are available, add nonnegative artificial variables and minimize their sum $W$. Form the initial basis from the artificial columns and any usable original columns. Compute the objective row from the Phase I costs, not the original criterion numbers.}
 \begin{itemize}
 \item $W_{\min}>0$：任何辅助问题可行解至少有一个人工变量大于零，原约束不可行。
+\EN{A positive minimum means at least one artificial variable must remain positive. The original constraints are infeasible.}
 \item $W_{\min}=0$：因为人工变量非负，各人工变量必全部等于零。反过来，有原可行解时把所有人工变量取零就能产生 $W=0$，因此这是判断可行性的充要条件。
+\EN{At zero total cost, every artificial variable is zero by nonnegativity. Conversely, any original feasible point gives a Phase I solution with zero artificial variables. This proves equivalence.}
 \item 若某个人工变量仍在基中且右端为零，不能直接删掉该列就开第二阶段。先找这一行中有非零系数的\emph{非人工非基列}换进来。主元可以为负，因为此行右端是零，消去不改变其他行的右端。若没有这种列，令人工变量全为零后该行只剩 $0=0$，删掉冗余行。
+\EN{If an artificial variable is basic at zero, pivot in a nonbasic nonartificial column with a nonzero entry in that row. Even a negative pivot is allowed: the zero right-hand side leaves all other right-hand sides unchanged. If no such column exists the row reduces to $0=0$ after artificial variables are removed, so discard it.}
 \item 清理后删去人工列，保留其余变换过的约束行。恢复原 $c_j$，用 $d_j=c_By_j-c_j$ 和 $f_0=c_B\bar b$ 重算目标行，再按原始单纯形法继续。
+\EN{Drop the artificial columns, keep the transformed constraints, restore the original costs and rebuild $d_j=c_By_j-c_j$ and $f_0=c_B\bar b$. Then continue primal simplex.}
 \end{itemize}
 \paragraph{一个负主元清理。}
 原约束 $x_1=1$、$x_1-x_2=1$。加人工变量得 $x_1+a_1=1$、$x_1-x_2+a_2=1$。最小化 $W=a_1+a_2$，第一步 $x_1$ 进基，两个比值都是 1，此处选 $a_1$ 离基，得到：
+\EN{For $x_1=1$ and $x_1-x_2=1$, add $a_1,a_2$ and minimize their sum. When $x_1$ enters, both ratios are one. Choose $a_1$ to leave, giving the tableau below.}
 \[
 \begin{array}{c|rrrr|r}
  &x_1&x_2&a_1&a_2&\bar b\\\hline
@@ -424,24 +434,32 @@ f&&0&0&0&-7&-1&-3&-100
 \end{array}
 \]
 $W=0$，但 $a_2$ 在基中。用第二行 $x_2$ 处的 $-1$ 作主元，得到 $x_2+a_1-a_2=0$。删人工列得 $x_1=1,x_2=0$，原问题的基为 $(x_1,x_2)$。如果原第二行改成 $2x_1=2$，第一轮相消得到 $a_2-2a_1=0$，删人工列时删掉这条冗余行。
+\EN{The minimum is zero but $a_2$ is basic. Pivot on $-1$ in the second row to obtain $x_2+a_1-a_2=0$. Removing artificial columns gives $x_1=1,x_2=0$. If the second constraint were $2x_1=2$, elimination would instead give $a_2-2a_1=0$, a redundant row once the artificial columns are removed.}
 \paragraph{什么情况第一阶段会停在正值？}
 $x=2$ 与 $x+s=1$ 不可能同时成立。加 $a$ 后有 $x+a=2$ 以及 $x+s=1$，初始基 $(a,s)$。令 $x$ 进基时比值是 $2,1$，所以 $s$ 离基，得 $x=1,a=1$。此后 $a=1+s\ge1$，即 $W_{\min}=1$；结论是原约束不可行，没有第二阶段。
+\EN{Phase I check: the nonnegative system $x=2$, $x+s=1$ is inconsistent. Add $a$ to the first left-hand side. With basis $(a,s)$ the ratios for $x$ are two and one. The slack leaves, giving $x=1,a=1$. Since $a=1+s\ge1$, the auxiliary minimum is one. Stop without Phase II.}
 \EN{A zero Phase I optimum proves feasibility. Remove zero-valued basic artificial variables by pivoting or by deleting redundant rows before rebuilding the original objective row.}
 
-\clearpage
+\medskip
 \subsection*{八、对偶单纯形法：旧最优表右端变负时怎样算 | 8. Dual simplex: when an optimal tableau's right-hand side becomes negative}
 \noindent\textit{教材第 4.2 节，第 133--136 页。仍用 $\min f=cx$ 和底行 $d=z-c$。}
 普通单纯形法从 $\bar b\ge0$ 出发，逐轮寻求 $d\le0$。对偶单纯形法从 $d\le0$ 出发，逐轮保持这个符号，直到右端也非负。
+\EN{Primal simplex maintains nonnegative right-hand sides and seeks $d\le0$. Dual simplex maintains $d\le0$ while restoring nonnegative right-hand sides for this minimization convention.}
 \begin{enumerate}
 \item 若所有 $\bar b_i\ge0$，已有最优基本可行解。否则选一条 $\bar b_r<0$ 的行，让这行基变量离基。
+\EN{If all right-hand sides are nonnegative, the current basis is optimal. Otherwise select a negative row $r$ and let its basic variable leave.}
 \item 只对这一行 $y_{rj}<0$ 的非基列计算 $d_j/y_{rj}$，取最小比值的列 $k$ 进基。若该行没有负元素，则行方程的左端是非负变量的非负组合，却等于负数，原问题不可行。
+\EN{Among nonbasic columns with $y_{rj}<0$, minimize $d_j/y_{rj}$. With no negative coefficient, a nonnegative linear combination would have to equal a negative number, proving infeasibility.}
 \item 在 $y_{rk}<0$ 上主元消去，照常更新所有行。第 $r$ 行的新右端 $\bar b_r/y_{rk}>0$；其他行右端仍需重新检查。
+\EN{Pivot on $y_{rk}<0$. The new row has positive right-hand side $\bar b_r/y_{rk}$; recheck every other row.}
 \end{enumerate}
 \paragraph{为什么这个比值保住对偶可行？}
 新底行 $d'_j=d_j-(d_k/y_{rk})y_{rj}$。因 $d_k/y_{rk}\ge0$，当 $y_{rj}\ge0$ 时 $d'_j\le d_j\le0$。若 $y_{rj}<0$，由最小比值 $d_k/y_{rk}\le d_j/y_{rj}$，乘负数得到 $(d_k/y_{rk})y_{rj}\ge d_j$，仍有 $d'_j\le0$。
+\EN{Write $\lambda=d_k/y_{rk}\ge0$. For $y_{rj}\ge0$ the updated entry $d'_j=d_j-\lambda y_{rj}$ cannot exceed $d_j\le0$. For $y_{rj}<0$ the minimum ratio rule gives $\lambda\le d_j/y_{rj}$. Multiplying by the negative denominator reverses the inequality, so $\lambda y_{rj}\ge d_j$ and again $d'_j\le0$.}
 
 \paragraph{旧工厂模型：把第一种资源从 $4$ 改为 $1$。}
 将原利润 $3x_1+2x_2$ 取负，旧最优基为 $(x_1,x_2)$。改 $b$ 只变右端和 $f_0$，不变判别数。新表及消元后表为：
+\EN{Negate the original profit $3x_1+2x_2$ and keep the old basis $(x_1,x_2)$. Reducing resource one from four to one changes the right-hand side and objective value, but not the criterion numbers.}
 \[
 \begin{array}{c|r|rrrr|r}
 \text{基变量}&c_B&x_1&x_2&s_1&s_2&\bar b\\\hline
@@ -452,6 +470,7 @@ f&&0&0&-\frac{4}{3}&-\frac{1}{3}&-\frac{8}{3}
 \end{array}
 \]
 第一行右端为负。该行只有 $s_2$ 列系数为负。于是 $x_1$ 离基，$s_2$ 进基，主元为 $-1/3$。比值是 $1$。把第一行乘 $-3$，第二行减去新第一行的 $2/3$，底行加上新第一行的 $1/3$：
+\EN{Dual pivot: only $s_2$ has a negative coefficient in the first row, so $x_1$ leaves and $s_2$ enters. The pivot is $-1/3$ and the ratio is one. Multiply row one by $-3$, subtract two thirds of the new row from row two, and add one third of it to the objective row.}
 \[
 \begin{array}{c|r|rrrr|r}
 \text{基变量}&c_B&x_1&x_2&s_1&s_2&\bar b\\\hline
@@ -462,8 +481,9 @@ f&&-1&0&-2&0&-2
 \end{array}
 \]
 令非基 $x_1=s_1=0$，得 $x_2=1,s_2=2$，故原利润为 $2$。直接检验：$3x_1+2x_2\le2(2x_1+x_2)\le2$，所以 $2$ 确为最优值。
+\EN{Setting $x_1=s_1=0$ yields $x_2=1,s_2=2$, so profit is two. The independent bound $3x_1+2x_2\le2(2x_1+x_2)\le2$ certifies optimality.}
 \EN{Dual simplex keeps dual feasibility and repairs primal feasibility. Choose a row with negative right-hand side before choosing the entering column.}
-\clearpage
+\medskip
 \subsection*{两种进一步的表法：大 $M$ 法与修正单纯形法 | Two further methods: Big M and revised simplex}
 \noindent\textit{教材第 3.2.2、3.4.1 节。两者解决的问题不同：前者处理人工变量，后者改变每轮计算和存储的方式。}
 \paragraph{大 $M$ 法怎样填表？}

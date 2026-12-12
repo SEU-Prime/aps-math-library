@@ -727,64 +727,64 @@ $D_N(t)=\sin((N+1/2)t)/\sin(t/2)$，分母为零处用原有限和定义。它�
 \clearpage
 \section{分册自测：先写条件，再写解法}
 \label{ma:practice}
-本节题目为复习时编写的检验题，所用判据见括注的教材章、节。建议先独立写出关键不等式或积分上下限，再对照答案。英语答题可复用每题末尾的短句。
+本节题目为复习时编写的检验题，所用判据见括注的教材章、节。建议先独立写出关键不等式或积分上下限，再对照答案。英语答题可复用每题末尾的短句。\par\noindent\textit{Try each problem before reading the solution. State the key hypothesis, inequality or integration limits first. Use the short English cue for a second attempt without notes.}
 
 \subsection{一元微积分与数项级数}
 \paragraph{题 1：确界和最大值（§2.4）。}
-求 $A=\{(2n-1)/(n+1):n\ge1\}$ 的上确界及最大值。\par
-\textbf{解。}$a_n=2-3/(n+1)<2$，故 $2$ 是上界。任给 $\varepsilon>0$，取 $n+1>3/\varepsilon$，便有 $2-\varepsilon<a_n<2$，所以 $\sup A=2$。因为所有项都严格小于 $2$，它不是最大值。\par
+求 $A=\{(2n-1)/(n+1):n\ge1\}$ 的上确界及最大值。\par\noindent\textbf{Question.} Find the supremum of $A=\{(2n-1)/(n+1):n\ge1\}$. Does it have a maximum?\par
+\textbf{解。}$a_n=2-3/(n+1)<2$，故 $2$ 是上界。任给 $\varepsilon>0$，取 $n+1>3/\varepsilon$，便有 $2-\varepsilon<a_n<2$，所以 $\sup A=2$。因为所有项都严格小于 $2$，它不是最大值。\par\par\noindent\textbf{Worked answer.} Write $a_n=2-3/(n+1)$. Every term is below two, so two is an upper bound. For each $\varepsilon>0$ choose $n+1>3/\varepsilon$. Then $a_n>2-\varepsilon$, ruling out every smaller upper bound. Thus $\sup A=2$, but it is never attained, so there is no maximum.\par
 \textbf{English cue.} The bound is sharp by the epsilon-characterization, but it is not attained.
 
 \paragraph{题 2：同一开区间，两种一致连续性结论（§3.3）。}
-在 $(0,1)$ 证明 $\sqrt{x}$ 一致连续，但 $1/x$ 不一致连续。\par
-\textbf{解。}若 $x\ge y$，则 $(\sqrt x-\sqrt y)^2\le x-y$，由对称性得到 $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$，统一取 $\delta=\varepsilon^2$ 即可。对 $1/x$ 取 $x_n=1/n,\ y_n=1/(n+1)$（$n\ge2$）；输入差趋零，输出差等于 $1$。例子也说明“不在紧集上”只表示不能直接套定理，不能据此断言一定不一致连续。\par
+在 $(0,1)$ 证明 $\sqrt{x}$ 一致连续，但 $1/x$ 不一致连续。\par\noindent\textbf{Question.} Prove that the square root is uniformly continuous on $(0,1)$ but the reciprocal is not.\par
+\textbf{解。}若 $x\ge y$，则 $(\sqrt x-\sqrt y)^2\le x-y$，由对称性得到 $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$，统一取 $\delta=\varepsilon^2$ 即可。对 $1/x$ 取 $x_n=1/n,\ y_n=1/(n+1)$（$n\ge2$）；输入差趋零，输出差等于 $1$。例子也说明“不在紧集上”只表示不能直接套定理，不能据此断言一定不一致连续。\par\par\noindent\textbf{Worked answer.} For $x\ge y$, $(\sqrt{x}-\sqrt{y})^2\le x-y$. By symmetry the absolute difference of the roots is at most $\sqrt{|x-y|}$, so $\delta=\varepsilon^2$ works everywhere. For the reciprocal take $1/n$ and $1/(n+1)$ with $n\ge2$. Their distance tends to zero, but the outputs differ by one. Noncompactness alone would not settle either question.\par
 \textbf{English cue.} A common modulus proves uniform continuity; a sequence of bad pairs disproves it.
 
 \paragraph{题 3：带余项估计的指数近似（§4.7）。}
-用二次 Taylor 多项式近似 $e^{-0.1}$，写出一个有依据的绝对误差界。\par
-\textbf{解。}在 $0$ 展开得 $1-0.1+0.1^2/2=0.905$。三阶导数为 $e^x$，在 $[-0.1,0]$ 上不超过 $1$，故绝对误差不超过 $0.1^3/3!=1/6000$。也可由 Lagrange 余项的符号判断真值小于 $0.905$。
+用二次 Taylor 多项式近似 $e^{-0.1}$，写出一个有依据的绝对误差界。\par\noindent\textbf{Question.} Approximate $e^{-0.1}$ by a quadratic Taylor polynomial and justify the absolute error bound.\par
+\textbf{解。}在 $0$ 展开得 $1-0.1+0.1^2/2=0.905$。三阶导数为 $e^x$，在 $[-0.1,0]$ 上不超过 $1$，故绝对误差不超过 $0.1^3/3!=1/6000$。也可由 Lagrange 余项的符号判断真值小于 $0.905$。\par\noindent\textbf{Worked answer.} At zero the quadratic gives $1-0.1+0.1^2/2=0.905$. On $[-0.1,0]$ the third derivative $e^x$ is at most one. The Lagrange remainder has magnitude at most $0.1^3/3!=1/6000$ and is negative, so the approximation is an overestimate.\par
 \par\textbf{English cue.} Bound the third derivative on the entire interval between the expansion point and the evaluation point.
 
 \paragraph{题 4：调和型边界不能用比值判别解决（§6.2）。}
-判断 $\sum_{n=2}^\infty[n(\log n)^p]^{-1}$ 的敛散性。\par
-\textbf{解。}对任意固定 $p\in\R$，$1/(x(\log x)^p)$ 最终递减；其对数导数为 $-(1+p/\log x)/x$，最终为负。作代换 $t=\log x$，广义积分化为 $\int_{\log2}^{\infty}t^{-p}dt$，所以 $p>1$ 收敛，$p\le1$ 发散。若 $p>1$，从充分大的 $N$ 切断，余项不超过 $(\log N)^{1-p}/(p-1)$。
+判断 $\sum_{n=2}^\infty[n(\log n)^p]^{-1}$ 的敛散性。\par\noindent\textbf{Question.} For which real $p$ does $\sum_{n=2}^{\infty}1/[n(\log n)^p]$ converge?\par
+\textbf{解。}对任意固定 $p\in\R$，$1/(x(\log x)^p)$ 最终递减；其对数导数为 $-(1+p/\log x)/x$，最终为负。作代换 $t=\log x$，广义积分化为 $\int_{\log2}^{\infty}t^{-p}dt$，所以 $p>1$ 收敛，$p\le1$ 发散。若 $p>1$，从充分大的 $N$ 切断，余项不超过 $(\log N)^{1-p}/(p-1)$。\par\noindent\textbf{Worked answer.} The logarithmic derivative of the positive integrand is $-(1+p/\log x)/x$, eventually negative for any fixed $p$. Set $t=\log x$ in the integral test to get $\int_{\log 2}^{\infty}t^{-p}\,dt$. This converges exactly for $p>1$. In that case the tail after sufficiently large $N$ is bounded by $(\log N)^{1-p}/(p-1)$.\par
 \par\textbf{English cue.} The integral test works after eventual monotonicity is checked; the threshold is $p=1$.
 
 \subsection{多元微分与多元积分}
 \paragraph{题 5：偏导为零，能不能推出可微（§12.1）？}
-设 $f(x,y)=xy/\sqrt{x^2+y^2}$（非原点），$f(0,0)=0$。检验连续、两个偏导和可微性。\par
-\textbf{解。}令 $r=\sqrt{x^2+y^2}$，由 $2|xy|\le r^2$ 有 $|f|\le r/2$，所以连续。沿两条轴恒零，偏导均为零。如果可微，线性部分只能为零，应有 $f/r\to0$。然而沿 $y=x\ne0$，$f/r=1/2$，矛盾。
+设 $f(x,y)=xy/\sqrt{x^2+y^2}$（非原点），$f(0,0)=0$。检验连续、两个偏导和可微性。\par\noindent\textbf{Question.} For $f(x,y)=xy/\sqrt{x^2+y^2}$ off the origin and $f(0,0)=0$, check continuity, the two partial derivatives and differentiability at the origin.\par
+\textbf{解。}令 $r=\sqrt{x^2+y^2}$，由 $2|xy|\le r^2$ 有 $|f|\le r/2$，所以连续。沿两条轴恒零，偏导均为零。如果可微，线性部分只能为零，应有 $f/r\to0$。然而沿 $y=x\ne0$，$f/r=1/2$，矛盾。\par\noindent\textbf{Worked answer.} Set $r=\sqrt{x^2+y^2}$. Since $2|xy|\le r^2$, we have $|f|\le r/2$, proving continuity. The function vanishes on both axes, so both partial derivatives are zero. Differentiability would then require $f/r\to0$, whereas on $y=x\ne0$ this quotient equals $1/2$.\par
 \par\textbf{English cue.} A zero candidate differential still requires an $o(r)$ error, and the diagonal disproves it.
 
 \paragraph{题 6：隐函数两次求导（§12.4）。}
-曲线 $x^2+y^2=1$ 在 $(0,1)$ 附近，求 $y'(0),y''(0)$。\par
-\textbf{解。}$F_y(0,1)=2\ne0$，所以上半支能局部写为 $C^2$ 函数。一次求导得 $x+yy'=0$，故 $y'(0)=0$。再求导得 $1+(y')^2+yy''=0$，代回得 $y''(0)=-1$。直接对 $y=\sqrt{1-x^2}$ 的二阶展开验算，系数为 $-1/2$。
+曲线 $x^2+y^2=1$ 在 $(0,1)$ 附近，求 $y'(0),y''(0)$。\par\noindent\textbf{Question.} Near $(0,1)$ on the unit circle, find the first two derivatives of $y$ with respect to $x$ at zero.\par
+\textbf{解。}$F_y(0,1)=2\ne0$，所以上半支能局部写为 $C^2$ 函数。一次求导得 $x+yy'=0$，故 $y'(0)=0$。再求导得 $1+(y')^2+yy''=0$，代回得 $y''(0)=-1$。直接对 $y=\sqrt{1-x^2}$ 的二阶展开验算，系数为 $-1/2$。\par\noindent\textbf{Worked answer.} For $F=x^2+y^2-1$, $F_y(0,1)=2\ne0$, so the upper branch is locally smooth. Differentiate to obtain $x+yy'=0$, hence $y'(0)=0$. Differentiating again gives $1+(y')^2+yy''=0$, so $y''(0)=-1$. The quadratic coefficient in the expansion of $\sqrt{1-x^2}$ is indeed $-1/2$.\par
 \par\textbf{English cue.} Verify the implicit-function hypothesis before differentiating the identity.
 
 \paragraph{题 7：把积分域投影两次（§13.2）。}
-把 $\int_0^1\int_x^1 e^{y^2}\,dy\,dx$ 换序并计算。\par
-\textbf{解。}区域为 $0\le x\le y\le1$。新外限 $0\le y\le1$，内限 $0\le x\le y$。因此积分变成 $\int_0^1 ye^{y^2}dy=(e-1)/2$。这里只要重写约束，不必先找到 $e^{y^2}$ 的原函数。
+把 $\int_0^1\int_x^1 e^{y^2}\,dy\,dx$ 换序并计算。\par\noindent\textbf{Question.} Reverse the order of integration and evaluate $\int_0^1\int_x^1 e^{y^2}\,dy\,dx$.\par
+\textbf{解。}区域为 $0\le x\le y\le1$。新外限 $0\le y\le1$，内限 $0\le x\le y$。因此积分变成 $\int_0^1 ye^{y^2}dy=(e-1)/2$。这里只要重写约束，不必先找到 $e^{y^2}$ 的原函数。\par\noindent\textbf{Worked answer.} The region is $0\le x\le y\le1$. For each $y$ between zero and one, integrate in $x$ from zero to $y$. This gives $\int_0^1 y e^{y^2}\,dy=(e-1)/2$. We never need an elementary antiderivative of $e^{y^2}$.\par
 \par\textbf{English cue.} Project the region onto the new outer variable first, then find its inner slices.
 
 \paragraph{题 8：外法向为什么能改变通量符号（§13.8--13.9）？}
-$F=(0,0,z)$，求单位上半球面的外向通量。\par
-\textbf{解。}以赤道圆盘闭合，所围区域体积为 $2\pi/3$。由于 $\operatorname{div}F=1$，闭面通量为 $2\pi/3$。底盘外法向朝下，但 $F=0$ 于底盘，其通量零，故曲面外向通量仍为 $2\pi/3$。若题目指定相反法向，结果应为 $-2\pi/3$。不能对不闭合的半球面直接用 Gauss。
+$F=(0,0,z)$，求单位上半球面的外向通量。\par\noindent\textbf{Question.} Find the outward flux of $F=(0,0,z)$ through the curved upper unit hemisphere.\par
+\textbf{解。}以赤道圆盘闭合，所围区域体积为 $2\pi/3$。由于 $\operatorname{div}F=1$，闭面通量为 $2\pi/3$。底盘外法向朝下，但 $F=0$ 于底盘，其通量零，故曲面外向通量仍为 $2\pi/3$。若题目指定相反法向，结果应为 $-2\pi/3$。不能对不闭合的半球面直接用 Gauss。\par\noindent\textbf{Worked answer.} Close the surface with the equatorial disk. Since the divergence is one, the total outward flux equals the half-ball volume $2\pi/3$. The disk has downward normal but zero field, so its contribution is zero. The curved surface therefore has flux $2\pi/3$ outward and $-2\pi/3$ inward. The divergence theorem requires the closed surface.\par
 \par\textbf{English cue.} Close the surface, choose outward normals consistently, and subtract the added flux.
 
 \subsection{函数项级数、含参积分与 Fourier 级数}
 \paragraph{题 9：内闭一致不等于整个收敛区间一致（§14.3）。}
-考察 $\sum_{n=0}^\infty x^n$ 在 $[0,1/2]$ 和 $[0,1)$ 上的一致收敛性。\par
-\textbf{解。}在前一区间尾和 $x^{N+1}/(1-x)\le 2^{-N}$，所以一致收敛。在后一区间，$\sup_{[0,1)}x^n=1$，连一致收敛的通项必要条件都不满足。$x=1$ 本身不在后一集合中，不影响这个上确界。
+考察 $\sum_{n=0}^\infty x^n$ 在 $[0,1/2]$ 和 $[0,1)$ 上的一致收敛性。\par\noindent\textbf{Question.} Does the geometric series $\sum_{n=0}^{\infty}x^n$ converge uniformly on $[0,1/2]$ and on $[0,1)$?\par
+\textbf{解。}在前一区间尾和 $x^{N+1}/(1-x)\le 2^{-N}$，所以一致收敛。在后一区间，$\sup_{[0,1)}x^n=1$，连一致收敛的通项必要条件都不满足。$x=1$ 本身不在后一集合中，不影响这个上确界。\par\noindent\textbf{Worked answer.} On $[0,1/2]$ the tail after index $N$ is $x^{N+1}/(1-x)\le2^{-N}$, uniformly in $x$. On $[0,1)$ we have $\sup x^n=1$ for every $n$, even though one is excluded. The terms do not tend uniformly to zero, so the series cannot converge uniformly there.\par
 \par\textbf{English cue.} The bound must hold over the stated set, including points arbitrarily close to the endpoint.
 
 \paragraph{题 10：参数端点在不在允许范围内（§15.2）。}
-说明 $F(s)=\int_0^\infty e^{-sx}dx$ 可在任意 $s=s_0>0$ 处求导，但不能把同一论证延到 $0$。\par
-\textbf{解。}取包含 $s_0$ 的小闭区间 $[s_0/2,3s_0/2]$，原函数、偏导分别由 $e^{-(s_0/2)x}$、$xe^{-(s_0/2)x}$ 控住。两者可积，故 $F'(s_0)=-\int_0^\infty xe^{-s_0x}dx=-1/s_0^2$。在 $s=0$ 原积分已经发散，连参数函数的有限值都不存在，不能直接代入结果。
+说明 $F(s)=\int_0^\infty e^{-sx}dx$ 可在任意 $s=s_0>0$ 处求导，但不能把同一论证延到 $0$。\par\noindent\textbf{Question.} Justify differentiating $F(s)=\int_0^\infty e^{-sx}\,dx$ at each $s_0>0$. Why does the argument fail at zero?\par
+\textbf{解。}取包含 $s_0$ 的小闭区间 $[s_0/2,3s_0/2]$，原函数、偏导分别由 $e^{-(s_0/2)x}$、$xe^{-(s_0/2)x}$ 控住。两者可积，故 $F'(s_0)=-\int_0^\infty xe^{-s_0x}dx=-1/s_0^2$。在 $s=0$ 原积分已经发散，连参数函数的有限值都不存在，不能直接代入结果。\par\noindent\textbf{Worked answer.} On $[s_0/2,3s_0/2]$ the integrand and the absolute value of its parameter derivative are bounded by $e^{-s_0x/2}$ and $xe^{-s_0x/2}$ respectively. Both bounds are integrable, so $F'(s_0)=-\int_0^\infty xe^{-s_0x}\,dx=-1/s_0^2$. At zero the original integral diverges, so there is no finite value to differentiate.\par
 \par\textbf{English cue.} Use a fixed parameter neighborhood that stays away from the singular endpoint.
 
 \paragraph{题 11：Fourier 级数在周期拼接点取什么值（§16.2）？}
-令 $f(x)=1$ 于 $0<x<\pi$，$f(x)=0$ 于 $-\pi<x<0$，再作 $2\pi$ 周期延拓。求 $a_0/2$、$b_1$ 和 $x=0$ 的 Fourier 级数和。\par
-\textbf{解。}$a_0/2=(2\pi)^{-1}\int_0^\pi1\,dx=1/2$。$b_1=\pi^{-1}\int_0^\pi\sin x\,dx=2/\pi$。在 $x=0$，左右极限为 $0,1$，由逐点收敛判别，级数和为 $1/2$，与人为定义的点值无关。还可直接验算：所有正频率余弦系数为零，在零点各正弦项也为零。
+令 $f(x)=1$ 于 $0<x<\pi$，$f(x)=0$ 于 $-\pi<x<0$，再作 $2\pi$ 周期延拓。求 $a_0/2$、$b_1$ 和 $x=0$ 的 Fourier 级数和。\par\noindent\textbf{Question.} Extend the function equal to one on $(0,\pi)$ and zero on $(-\pi,0)$ with period $2\pi$. Find $a_0/2$, $b_1$ and the Fourier sum at zero.\par
+\textbf{解。}$a_0/2=(2\pi)^{-1}\int_0^\pi1\,dx=1/2$。$b_1=\pi^{-1}\int_0^\pi\sin x\,dx=2/\pi$。在 $x=0$，左右极限为 $0,1$，由逐点收敛判别，级数和为 $1/2$，与人为定义的点值无关。还可直接验算：所有正频率余弦系数为零，在零点各正弦项也为零。\par\noindent\textbf{Worked answer.} The constant term is $(2\pi)^{-1}\int_0^\pi1\,dx=1/2$, and $b_1=\pi^{-1}\int_0^\pi\sin x\,dx=2/\pi$. At zero the one-sided limits are zero and one, so the Fourier sum is their average, $1/2$, regardless of the assigned point value. All positive-frequency cosine coefficients vanish, and every sine term is zero there.\par
 \par\textbf{English cue.} At a jump, the theorem gives the average of the one-sided limits, not an arbitrarily assigned value.
 
 \section*{中英术语表 | Glossary}
