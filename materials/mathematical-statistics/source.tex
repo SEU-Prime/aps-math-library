@@ -1,101 +1,395 @@
 \documentclass[UTF8,11pt,a4paper]{ctexart}
 \usepackage{amsmath,amssymb,geometry,enumitem,hyperref,xcolor}
-\geometry{margin=2.2cm}
-\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{.25em}
-\setlist{nosep,leftmargin=*}
-\newcommand{\pair}[2]{\par #1\par\textit{EN.} #2\par\smallskip}
-\newcommand{\topic}[2]{\subsection*{#1\enspace\textcolor{blue!65!black}{#2}}}
+\geometry{margin=2.15cm}
+\setlength{\tabcolsep}{4pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\hypersetup{colorlinks=true,linkcolor=blue}
+\newcommand{\EN}[1]{\par\noindent\textbf{English.} #1\par}
+\newcommand{\READ}[1]{\par\noindent\textbf{公式英文读法 / How to read it.} #1\par}
+\newcommand{\FORMULA}[2]{\par\noindent\textbf{公式名称 / Formula name.} #1 / #2\par}
+\newcommand{\EX}[2]{\par\noindent\textbf{例子 / Example.} #1\par\EN{#2}}
+\newcommand{\ASK}[4]{\par\noindent\textbf{可能问题 / Possible question.} #1\par\EN{#2}\noindent\textbf{回答要点 / Key answer.} #3\par\EN{#4}\medskip}
+\title{数理统计 APS 面试准备\\[4pt]\large 陈希孺第 4--5 章与课程讲义 | Bilingual Review}
+\author{Mathematical Statistics}
+\date{}
+\newcommand{\APS}[2]{\par\noindent\textbf{中文。} #1\par\noindent\textbf{English.} #2\par\smallskip}
 \begin{document}
-{\LARGE\bfseries 数理统计 APS｜口试速读版}\par
-{\large Mathematical Statistics --- Oral Review}\par
-\medskip
-\textbf{P1 先答，P2 追问再展开，P3 查详版。} 这是复习顺序，不是出题预测。
-\href{https://seu-prime.github.io/aps-math-library/materials/mathematical-statistics/statistics-aps-full.pdf}{打开完整详版 / Full reference}
-\section*{1\quad 先认题，再估计 | Choose the target first}
-\pair{\textbf{一条主线：} 数据怎么来 $\to$ 要推断哪个参数 $\to$ 选什么统计量 $\to$ 怎样解释结果。问「大约多少」用点估计；问「有多不确定」用区间；问「和某个说法是否相容」用检验。}
-{Start with the sampling model, name the parameter, choose a statistic, then interpret the result. Use a point estimate for size, an interval for uncertainty, and a test for evidence against a claim.}
-\topic{P1}{区分参数、估计量、估计值}
-\pair{参数 $\mu$ 是固定但未知的量；估计量 $\bar X$ 是随机样本的函数；估计值 $\bar x$ 是代入观测后得到的数。}
-{The parameter $\mu$ is fixed but unknown. The estimator $\bar X$ is a function of the random sample. Its observed value $\bar x$ is the estimate.}
-\topic{P1}{矩估计 vs.\ 极大似然}
-\pair{矩估计把样本矩与理论矩相等后解参数。极大似然把观测数据固定，选使联合概率质量或密度最大的参数。独立时似然是各项的乘积；取对数变成求和。}
-{The method of moments matches sample and model moments. Maximum likelihood fixes the data and maximizes their joint mass or density over the parameter. Independence gives a product, and logs turn it into a sum.}
-\topic{P2}{用 Bernoulli 说清两种估计}
-\pair{设独立同分布的 Bernoulli 样本中有 $s$ 次成功。因 $EX=p$，矩估计为 $\bar x=s/n$。似然为 $p^s(1-p)^{n-s}$；当 $0<s<n$，令对数导数 $s/p-(n-s)/(1-p)=0$，也得 $s/n$。全失败或全成功时在边界取得最大值。}
-{With $s$ successes in $n$ iid Bernoulli trials, moments gives $s/n$ because $EX=p$. The likelihood is $p^s(1-p)^{n-s}$. The log derivative gives the same estimate for $0<s<n$; zero or all successes gives a boundary maximum.}
-\pair{\textbf{追问：} 无偏说的是期望等于真值；相合说的是样本量增大时依概率趋近真值。似然只通过 $s$ 依赖数据，因此 $s$ 是充分统计量。}
-{\textbf{Follow-up:} Unbiasedness concerns expectation; consistency concerns convergence in probability as the sample grows. The likelihood depends on the data only through $s$, making the count sufficient.}
 
-\newpage
-\section*{2\quad 抽样分布与区间 | Sampling distributions and intervals}
-\topic{P1}{看目标，再看标准差知不知道}
-\pair{以下假设独立同分布的正态样本，$S^2$ 的分母为 $n-1$。用 $t$ 是因为以 $S$ 代替未知的 $\sigma$，不是单凭「样本小」。}
-{Assume an iid normal sample and use divisor $n-1$ in $S^2$. The exact $t$ pivot uses $S$ instead of unknown $\sigma$; small sample size alone does not justify it.}
-\renewcommand{\arraystretch}{1.5}
-\begin{tabular}{@{}p{.43\linewidth}p{.53\linewidth}@{}}
-\hline
-目标 / Target & 枢轴量 / Pivot\\
-均值，$\sigma$ 已知 / Mean, known SD & $(\bar X-\mu)/(\sigma/\sqrt n)\sim N(0,1)$\\
-均值，$\sigma$ 未知 / Mean, unknown SD & $(\bar X-\mu)/(S/\sqrt n)\sim t_{n-1}$\\
-一个总体的方差 / One variance & $(n-1)S^2/\sigma^2\sim\chi^2_{n-1}$\\
-方差比，两个独立正态样本 / Ratio of two independent normal variances & $(S_1^2/S_2^2)/(\sigma_1^2/\sigma_2^2)\sim F_{n_1-1,n_2-1}$\\
-\hline
-\end{tabular}
-\topic{P1}{95\% 置信区间怎么解释？}
-\pair{未知方差的正态均值区间为 $\bar x\pm t_{n-1,0.975}s/\sqrt n$。95\% 是这种构造方法在重复抽样中的覆盖率，不是观测之后给固定参数赋一个 95\% 的概率。}
-{With unknown variance, use $\bar x\pm t_{n-1,0.975}s/\sqrt n$. The 95\% is the repeated-sampling coverage of the procedure, not a probability assigned to the fixed parameter after observing the interval.}
-\topic{P2}{为什么有 $n-1$？}
-\pair{减去样本均值后，残差之和为零，只有 $n-1$ 个自由方向。正态模型还保证 $\bar X$ 与 $S^2$ 独立，这是精确 $t$ 分布推导中的另一个关键条件。}
-{The residuals sum to zero, leaving $n-1$ free directions. Normal sampling also makes $\bar X$ and $S^2$ independent, another key step in deriving the exact $t$ law.}
-\topic{P2}{快速套一次}
-\pair{若 $n=16$、$\bar x=10$、$s=2$，标准误为 $0.5$，用 $t_{15}$ 的分位数，区间约为 $10\pm1.066$。先算标准误，再乘临界值。}
-{For $n=16$, $\bar x=10$, and $s=2$, the standard error is $0.5$. The $t_{15}$ quantile gives about $10\pm1.066$. Compute the standard error before multiplying by the critical value.}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setlength{\parskip}{2pt}
+\newcommand{\route}[3]{\par\medskip\noindent\textcolor{blue!65!black}{\textbf{#1}}\quad #2\par\noindent\emph{#3}\par\medskip}
+\newcommand{\unit}[4]{\section{#2}\label{#1}\route{P1}{#3}{#4}}
+{\LARGE\bfseries 数理统计 APS｜核心讲义}\par
+{\large Mathematical Statistics --- Bilingual Review}\par\medskip
+\textbf{先认题，再选方法。} 问“多大”是点估计；问“估得多准”是区间估计；问“数据是否反对某个说法”是假设检验。三者可以用同一份样本。\par
+\EN{A point estimate gives a value, an interval describes uncertainty, and a test asks how much evidence the data provide against a claim. All three can use the same sample.}
+\subsection*{按问题跳转 | Choose a starting point}
+\newcommand{\go}[3]{\noindent\hyperref[#1]{\textbf{#2}\hfill 第 \pageref*{#1} 页}\par{\small #3}\par\medskip}
+\go{model}{1. 数据是什么？}{样本、统计量、样本方差与经验分布 / Samples and statistics}
+\go{dist}{2. 为什么用这个分布？}{正态样本中的卡方、$t$、$F$ / Sampling distributions}
+\go{estimate}{3. 参数怎么估？}{充分性、矩估计、似然与贝叶斯 / Estimation methods}
+\go{quality}{4. 估计量好在哪里？}{偏差、均方误差、相合性和信息下界 / Estimator quality}
+\go{interval}{5. 区间怎么推？}{从枢轴量到均值、方差区间 / Confidence intervals}
+\go{test}{6. 怎样检验一个说法？}{两类错误、功效、临界值与检验选择 / Testing a claim}
+\go{cases}{7. 怎样从头讲完一道题？}{已知与未知方差、配对差值、计数模型 / Worked examples}
+\go{more}{8. 数据不适合均值检验怎么办？}{频数表、拟合优度、独立性与秩检验 / Counts and ranks}
+\route{P1 / P2 / P3}{第一遍先看各章蓝色提示和第七章配对题。第二遍看推导，最后按追问查第八章。}{Start with the blue prompts and the paired example. Return to derivations and further tests as needed.}
+\href{https://seu-prime.github.io/aps-math-library/materials/mathematical-statistics/statistics-aps-quick.pdf}{4 页速读版 / Quick review}\qquad
+\href{https://seu-prime.github.io/aps-math-library/materials/mathematical-statistics/statistics-aps-full.pdf}{43 页详版 / Full reference}
 
-\newpage
-\section*{3\quad 假设检验 | Hypothesis testing}
-\topic{P1}{四步，不跳步}
-\begin{enumerate}
-\item 写 $H_0,H_1$，定单侧还是双侧。 / State the hypotheses and direction.
-\item 选统计量，说明它在 $H_0$ 下的分布。 / Give the statistic and its null distribution.
-\item 按检验的方向算 $p$ 值，与事先选定的 $\alpha$ 比较。 / Compare the tail probability with the preselected level.
-\item 用原问题的语言报告拒绝或不拒绝。 / Interpret the decision in context.
-\end{enumerate}
-\topic{P1}{一句话解释 $p$ 值}
-\pair{在原假设下，得到至少与当前结果一样极端的统计量值的概率；「极端」由检验规则确定。它不是 $H_0$ 为真的概率，也不衡量效果大小。}
-{Under the null, the p-value is the probability of a statistic at least as extreme as observed, according to the test rule. It is not the probability that the null is true and does not measure effect size.}
-\topic{P2}{两类错误与功效}
-\pair{第一类错误：原假设为真却拒绝，显著性水平 $\alpha$ 控制其概率。第二类错误：在指定备择为真时未拒绝，其概率为 $\beta$，功效为 $1-\beta$。}
-{Type I error is rejecting a true null; the level $\alpha$ controls its probability. Type II error is failing to reject under a specified alternative; its probability is $\beta$, and power is $1-\beta$.}
-\topic{P2}{怎样和置信区间对照？}
-\pair{同一模型、同一枢轴量下，反演水平 $\alpha$ 的双侧检验，未被拒绝的参数值组成对应的 $1-\alpha$ 区间。不能把单侧检验直接和双侧区间对照。}
-{Inverting the two-sided level-$\alpha$ test with the same model and pivot gives the corresponding $1-\alpha$ interval. Do not mechanically compare a one-sided test with a two-sided interval.}
-\topic{P3}{不在开场展开}
-详版查阅：贝叶斯估计、样本量和功效、似然比、拟合优度、列联表与非参数检验。/ Use the full notes for advanced methods and longer derivations.
+\clearpage\unit{model}{样本与统计量 | Samples and statistics}{先说清观察单位、独立性与未知参数，再写统计量。}{Identify the observational unit, independence assumptions and target parameter first.}
+\subsection{总体、样本与统计量 | Population, sample, and statistic}
+\noindent\textbf{统计模型。} 用一族分布 $\{F_\theta:\theta\in\Theta\}$ 描述总体，其中 $\theta$ 是未知参数。随机样本 $X_1,\ldots,X_n$ 通常假设独立同分布于 $F_\theta$。观测数据 $x_1,\ldots,x_n$ 是随机样本的一次实现；统计推断利用实现值，但概率性质来自抽样前的随机变量。
 
-\newpage
-\section*{4\quad 从头练一道配对题 | One end-to-end paired example}
-\topic{P1}{先做差，再选方法}
-\pair{五台仪器各测两次，「后减前」得到 $(-1,0,1,2,3)$。假设差值独立同分布于同一正态总体。用五个差值做单样本推断，不把十个读数当独立样本。}
-{Measure five instruments before and after calibration. The after-minus-before differences are $(-1,0,1,2,3)$. Assume the five differences are iid normal. Work with the five differences, not ten independent readings.}
+\EN{A statistical model is a family of distributions $\{F_\theta:\theta\in\Theta\}$ indexed by an unknown parameter $\theta$. A random sample $X_1,\ldots,X_n$ is usually assumed to be independent and identically distributed from $F_\theta$. Observed data $x_1,\ldots,x_n$ are one realization of that sample. Inference uses the observed values, while its probability properties refer to the random sample before observation.}
+\noindent\textbf{统计量、估计量与估计值。} 统计量 $T=T(X_1,\ldots,X_n)$ 是样本的函数，不能含未知参数；当它用于估计 $\theta$ 时称为估计量 $\hat\theta$。代入具体数据得到的数值 $\hat\theta(x_1,\ldots,x_n)$ 称为估计值。统计量的概率分布称抽样分布。
+\EN{A statistic $T=T(X_1,\ldots,X_n)$ is a function of the sample and cannot involve an unknown parameter. When used to estimate $\theta$, it is called an estimator $\hat\theta$. Its value after substituting observed data is an estimate. The probability distribution of a statistic is its sampling distribution.}
+
+\noindent\textbf{样本均值、方差与经验分布。}
 \[
-\bar d=1,\qquad
-s_d^2=\frac{4+1+0+1+4}{4}=\frac52,\qquad
-\mathrm{SE}=\frac{s_d}{\sqrt5}=\frac1{\sqrt2}.
+\bar X=\frac1n\sum_{i=1}^nX_i,\qquad
+S^2=\frac1{n-1}\sum_{i=1}^n(X_i-\bar X)^2,\qquad
+F_n(x)=\frac1n\sum_{i=1}^n\mathbf 1_{\{X_i\le x\}}.
 \]
-\pair{检验 $H_0:\mu_d=0$ 对 $H_1:\mu_d\ne0$。统计量 $t=\sqrt2$，自由度为 $4$。双侧 5\% 的临界值为 $\pm2.776$，所以不拒绝。对应 95\% 区间约为 $[-0.96,2.96]$，包含零。证据不足，不是证明没有变化。}
-{For $H_0:\mu_d=0$ versus $H_1:\mu_d\ne0$, the statistic is $t=\sqrt2$ with four degrees of freedom. The two-sided 5\% critical values are $\pm2.776$, so do not reject. The matching 95\% interval is about $[-0.96,2.96]$ and includes zero. The evidence is insufficient; this is not proof of no change.}
-\topic{P1}{把答案压成三句英文}
-The data are paired, so I take one difference per instrument.
-Under the normal-difference model I use a one-sample $t$ statistic with four degrees of freedom.
-The interval includes zero, so I do not reject a zero mean difference at the five percent level.
-\topic{P2}{盖住答案，自测三句}
-\begin{enumerate}
-\item 为什么使用五个差值？ / Why use five differences?
-\item 为什么用 $t_4$ 而不是标准正态？ / Why $t_4$ rather than a standard normal?
-\item 不拒绝零差值，能不能说前后等效？ / Does failure to reject prove equivalence?
+$S^2$ 的分母是 $n-1$，因此在 iid 且总体方差有限时 $E(S^2)=\sigma^2$。经验分布函数 $F_n$ 把每个样本点放置质量 $1/n$，是总体分布的自然样本近似。第 $k$ 阶原点样本矩为 $A_k=n^{-1}\sum_iX_i^k$；次序统计量记为 $X_{(1)}\le\cdots\le X_{(n)}$。
+\EN{The sample mean and unbiased sample variance are defined above. The denominator of $S^2$ is $n-1$, which gives $E(S^2)=\sigma^2$ for an iid sample with finite variance. The empirical distribution assigns mass $1/n$ to each observation and approximates the population distribution. $A_k$ is the $k$th raw sample moment, and $X_{(k)}$ is the $k$th order statistic.}
+
+\EX{样本为 $1,2,2,5$ 时，$\bar x=2.5$，$s^2=[(1-2.5)^2+(2-2.5)^2+(2-2.5)^2+(5-2.5)^2]/3=3$；经验分布在 $x=2$ 处为 $F_4(2)=3/4$。}{For the sample $1,2,2,5$, the mean is $2.5$ and the unbiased sample variance is $3$. The empirical distribution at $x=2$ is $F_4(2)=3/4$.}
+
+\ASK{统计量、估计量和估计值有什么区别？}{What is the difference between a statistic, an estimator, and an estimate?}{统计量是样本函数；用于估计参数时叫估计量；代入观察数据后得到的具体数值叫估计值。统计量的抽样分布用于描述重复抽样时的变化。}{A statistic is a function of the sample. When it targets a parameter, it is an estimator. Its numerical value for observed data is an estimate. The sampling distribution describes how the statistic varies across repeated samples.}
+
+\unit{dist}{抽样分布 | Sampling distributions}{先看分子要估均值还是方差，再看分母是否用样本标准差代替了总体标准差。}{Identify the target and check whether the population scale is known or estimated.}
+\noindent 设 $X_1,\ldots,X_n\overset{\mathrm{iid}}{\sim}N(\mu,\sigma^2)$，且 $n\ge2$。定义
+\[
+Z_i=\frac{X_i-\mu}{\sigma},\qquad
+\bar X=\frac1n\sum_iX_i,\qquad
+S^2=\frac1{n-1}\sum_i(X_i-\bar X)^2.
+\]
+正态样本的均值 $\bar X$ 与方差 $S^2$ 相互独立；$\bar X\sim N(\mu,\sigma^2/n)$。这两条性质是卡方和 $t$ 分布推导的关键。
+\EN{Let $X_1,\ldots,X_n$ be iid $N(\mu,\sigma^2)$ with $n\ge2$. The sample mean and sample variance are independent, and $\bar X\sim N(\mu,\sigma^2/n)$. These facts are central to the chi-square and $t$ distributions below.}
+
+\noindent\textbf{1. 卡方分布：样本方差的枢轴量。} 若 $Z_1,\ldots,Z_\nu$ 独立且服从 $N(0,1)$，则 $\sum_{i=1}^{\nu}Z_i^2\sim\chi^2_\nu$，称自由度为 $\nu$ 的卡方分布。对正态随机样本，
+\[
+\frac{(n-1)S^2}{\sigma^2}
+=\frac{\sum_{i=1}^n(X_i-\bar X)^2}{\sigma^2}
+\sim\chi^2_{n-1}.
+\]
+自由度是 $n-1$，因为偏差满足 $\sum_i(X_i-\bar X)=0$ 这一约束。它用于总体方差的精确置信区间与检验；正态性是精确结论的重要条件，非正态时一般不能照搬。
+\EN{The sum of squares of $\nu$ independent standard normal variables has a chi-square distribution with $\nu$ degrees of freedom. For a normal sample, $(n-1)S^2/\sigma^2$ has $n-1$ degrees of freedom. One degree is lost because the deviations from the sample mean sum to zero. This pivot is used for exact inference on the variance; normality is essential for the exact result.}
+
+\noindent\textbf{2. $t$ 分布：总体方差未知时的均值推断。} 若 $Z\sim N(0,1)$、$U\sim\chi^2_\nu$ 且相互独立，则
+\[
+T=\frac{Z}{\sqrt{U/\nu}}\sim t_\nu.
+\]
+正态样本中，$\sqrt n(\bar X-\mu)/\sigma\sim N(0,1)$，且 $(n-1)S^2/\sigma^2\sim\chi^2_{n-1}$，两者独立。因此
+\[
+\frac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1}.
+\]
+分母以随机的 $S$ 代替未知 $\sigma$，引入额外不确定性，所以 $t$ 分布比标准正态分布尾部更厚；自由度增加时它趋近标准正态。用于正态总体均值 $\mu$ 的精确区间估计和检验。
+\EN{A Student's $t$ variable is a standard normal variable divided by the square root of an independent chi-square variable per degree of freedom. Standardizing $\bar X$ and replacing the unknown $\sigma$ with $S$ gives a $t$ statistic with $n-1$ degrees of freedom. The random denominator adds uncertainty, so the $t$ distribution has heavier tails than the standard normal; it approaches the normal distribution as the degrees of freedom increase.}
+
+\noindent\textbf{3. $F$ 分布：两个方差的标准化比。} 若 $U_1\sim\chi^2_{\nu_1}$、$U_2\sim\chi^2_{\nu_2}$ 相互独立，则
+\[
+F=\frac{U_1/\nu_1}{U_2/\nu_2}\sim F_{\nu_1,\nu_2}.
+\]
+对两个相互独立的正态样本，若来自共同方差 $\sigma^2$ 的总体，则
+\[
+\frac{S_1^2}{S_2^2}\sim F_{n_1-1,n_2-1}.
+\]
+若两个总体方差不同，则 $(S_1^2/\sigma_1^2)/(S_2^2/\sigma_2^2)\sim F_{n_1-1,n_2-1}$。$F$ 分布只取正值且通常右偏；交换分子、分母会同时交换两个自由度，并取倒数。它常用于方差比检验，也用于正态总体方差比区间估计。
+\EN{An $F$ variable is the ratio of two independent chi-square variables after each is divided by its degrees of freedom. For independent normal samples with a common variance, $S_1^2/S_2^2$ has an $F$ distribution with degrees of freedom $n_1-1$ and $n_2-1$. With unequal population variances, standardize each sample variance by its own population variance. The $F$ distribution is positive and usually right-skewed; reversing the ratio reverses the degrees of freedom and takes the reciprocal.}
+
+\noindent\textbf{非正态总体的大样本情况。} 若 $X_i$ 独立同分布、均值 $\mu$ 与方差 $\sigma^2$ 有限，中心极限定理给出 $\sqrt n(\bar X-\mu)/\sigma\xrightarrow{\ d\ }N(0,1)$；用 $S$ 代替 $\sigma$ 后（Slutsky 定理）仍近似标准正态。所以大样本时 $z$ 方法可用于非正态数据，$t$ 与 $z$ 也几乎相同。但“样本量足够大”没有统一门槛：分布越偏、越重尾，所需样本量越大；若数据有强相关或异常值，近似可能失效，此时应改用稳健方法、bootstrap 或非参数检验。
+\EN{If the observations are iid with finite mean and variance, the central limit theorem gives $\sqrt n(\bar X-\mu)/\sigma\to_d N(0,1)$, and replacing $\sigma$ by $S$ (Slutsky) leaves a statistic that is still asymptotically standard normal. Hence $z$ methods can be used for nonnormal data with large samples, and $t$ and $z$ nearly coincide. There is no universal threshold for "large": skewed and heavier-tailed data need larger samples, and strong dependence or outliers can invalidate the approximation, in which case robust methods, the bootstrap or nonparametric tests are preferable.}
+
+\EX{某非正态总体抽 $n=100$，得 $\bar x=50$、$s=10$。样本均值的标准误为 $s/\sqrt n=1$，由中心极限定理得均值的 95\% 近似区间 $50\pm1.96=[48.04,51.96]$。这个区间依赖 $n=100$ 时 $\bar X$ 已近似正态；若数据高度偏斜，应报告偏度、画出直方图，并说明近似可能不准确，或改用 bootstrap 区间。}{For a nonnormal population, a sample of size 100 gives $\bar x=50$ and $s=10$. The standard error of the mean is $1$, so the central limit theorem gives the approximate 95\% interval $50\pm1.96=[48.04,51.96]$. This relies on $\bar X$ being approximately normal at $n=100$. For strongly skewed data, report the skewness, show a histogram, state that the approximation may be poor, or use a bootstrap interval.}
+
+\ASK{三大分布分别解决什么推断问题？}{What inference problem does each of the three distributions solve?}{卡方分布用于正态总体方差（以及方差比）的推断；$t$ 分布用于正态总体方差未知时均值的推断；$F$ 分布用于两个独立正态总体方差的比较。自由度由样本量和估计参数个数决定，使用前要核对正态性与独立性。}{The chi-square distribution handles inference on a normal variance (and on variance ratios); the $t$ distribution handles a normal mean with unknown variance; the $F$ distribution compares variances of two independent normal populations. Degrees of freedom follow from sample sizes and estimated parameters, and normality and independence should be checked first.}
+
+\unit{estimate}{从样本到参数 | Estimation}{先说参数代表什么，再说明估计方法。用同一个模型比较方法，比孤立背定义更容易。}{Name the target and compare methods on one model.}
+\subsection*{参数、估计量、估计值与似然 | Parameter, estimator, estimate and likelihood}
+\APS{统计模型 $\{P_\theta:\theta\in\Theta\}$ 是一族可能的数据分布；参数 $\theta$ 在频率学派中固定但未知。估计量 $\widehat\theta=T(X_1,\ldots,X_n)$ 是观测前的随机变量；把数据代入得到的数 $T(x_1,\ldots,x_n)$ 才是估计值。统计量不得含未知参数，例如样本均值是统计量，而 $(\bar X-\mu)/\sigma$ 在参数未知时只是枢轴表达，不是可直接计算的统计量。}{A statistical model $\{P_\theta:\theta\in\Theta\}$ is a family of possible data laws. In frequentist inference, $\theta$ is fixed but unknown. An estimator $T(X_1,\ldots,X_n)$ is random before observation; its realized value $T(x_1,\ldots,x_n)$ is an estimate. A statistic cannot contain unknown parameters: the sample mean is a statistic, whereas $(\bar X-\mu)/\sigma$ with unknown parameters is a pivot expression rather than a directly computable statistic.}
+\APS{独立样本的似然 $L(\theta;x)=\prod_i f_\theta(x_i)$ 把数据固定、参数当自变量。对连续模型，密度值不是“恰好得到该数据的概率”，似然也不是参数的概率密度。最大似然是在参数空间内最大化；求导为零只是候选点，还需检查边界和全局极值。例如均匀分布 $U(0,\theta)$ 的似然为 $\theta^{-n}\mathbf1_{\{\theta\ge\max x_i\}}$，极大值在边界 $\widehat\theta=\max x_i$，并不来自内部导数为零。}{For independent observations, $L(\theta;x)=\prod_i f_\theta(x_i)$ fixes the data and varies the parameter. A continuous density value is not the probability of exactly those data, and likelihood is not a probability density over parameters. MLE maximizes over the parameter space; score zero is only a candidate condition. For $U(0,\theta)$, $L=\theta^{-n}\mathbf1_{\{\theta\ge\max x_i\}}$, so the maximum occurs at the boundary $\widehat\theta=\max x_i$, not at an interior stationary point.}
+\noindent\textbf{充分统计量。} 统计量 $T(X)$ 对 $\theta$ 充分，直观上表示给定 $T$ 后，原样本不再提供关于 $\theta$ 的额外信息。因子分解定理：若联合密度或概率质量函数可写成
+\[
+f_\theta(x_1,\ldots,x_n)=g_\theta(T(x_1,\ldots,x_n))h(x_1,\ldots,x_n),
+\]
+其中 $h$ 不依赖 $\theta$，则 $T$ 对 $\theta$ 充分。对于离散模型用联合概率质量函数，同样适用。
+\EN{A statistic $T(X)$ is sufficient for $\theta$ if, intuitively, the original sample contains no additional information about $\theta$ once $T$ is known. The factorization theorem says that sufficiency follows when the joint density or mass function factors into a parameter-dependent term involving $T$ and a parameter-free term.}
+
+\EX{若 $X_i\overset{\mathrm{iid}}{\sim}\mathrm{Bernoulli}(p)$，联合概率为 $p^{\sum x_i}(1-p)^{n-\sum x_i}$。依因子分解定理，成功总数 $T=\sum_iX_i$ 对 $p$ 充分；知道 $T$ 后，成功出现在哪些具体样本位置不再提供额外的 $p$ 信息。}{For iid Bernoulli observations, the joint mass is $p^{\sum x_i}(1-p)^{n-\sum x_i}$. By the factorization theorem, the success count $T=\sum_iX_i$ is sufficient for $p$. Given $T$, the locations of the successes provide no extra information about $p$.}
+\subsection*{矩估计、极大似然估计与贝叶斯估计 | Moments, maximum likelihood, and Bayesian estimation}
+\noindent\textbf{矩估计。} 对含 $k$ 个未知参数的模型，选取 $k$ 个总体矩条件 $E_\theta(X^j)$，将总体原点矩替换为样本原点矩并解方程：
+\[
+\frac1n\sum_{i=1}^nX_i^j=E_\theta(X^j),\qquad j=1,\ldots,k.
+\]
+若模型用中心矩表达，也可相应匹配中心矩。矩估计计算直接，但不保证无偏或方差最小；解方程时还要检查参数空间限制。
+\EN{For a model with $k$ unknown parameters, select $k$ population-moment equations, replace the population raw moments by sample raw moments, and solve. Central moments may be used when convenient. The method is direct but does not guarantee an unbiased or minimum-variance estimator, and the solution must satisfy the parameter space.}
+
+\EX{若 $X_i\sim\mathrm{Poisson}(\lambda)$，因 $E(X)=\lambda$，令 $\bar X=\lambda$ 得 $\hat\lambda_{\mathrm{MOM}}=\bar X$。}{If $X_i\sim\mathrm{Poisson}(\lambda)$, then $E(X)=\lambda$. Equating $\bar X$ to this moment gives $\hat\lambda_{\mathrm{MOM}}=\bar X$.}
+
+\noindent\textbf{极大似然估计。} 对独立同分布样本，离散时 $L(\theta;x)=\prod_i p_\theta(x_i)$，连续时 $L(\theta;x)=\prod_i f_\theta(x_i)$；若观测不独立，必须使用其联合概率质量函数或联合密度，不能直接将边际分布相乘。似然是把已观察数据固定后看作参数的函数，不是参数本身的概率。定义
+\[
+\hat\theta_{\mathrm{MLE}}=\arg\max_{\theta\in\Theta}L(\theta;x)
+=\arg\max_{\theta\in\Theta}\ell(\theta;x),\qquad \ell=\log L.
+\]
+常见步骤：写出联合似然；取对数并求导；解得驻点；检查参数空间边界及极大值性质。多参数问题要对每个参数求偏导并联合求解。最大似然估计具有不变性：若 $\hat\theta$ 是 $\theta$ 的 MLE，则 $g(\hat\theta)$ 是 $g(\theta)$ 的 MLE。
+\EN{The likelihood is the joint density or mass of the observed sample viewed as a function of the parameter; it is not a probability distribution for the parameter. The product of the common marginal densities or masses applies to iid observations; dependent data require their joint law. Maximize the likelihood or log-likelihood and check stationary points and boundaries. For several parameters, solve the score equations jointly. Maximum likelihood is invariant: if $\hat\theta$ maximizes the likelihood, then $g(\hat\theta)$ is an MLE of $g(\theta)$, using the likelihood maximized over parameters with the same transformed value when $g$ is not one-to-one.}
+
+\EX{若 $X_i\sim\mathrm{Exp}(\lambda)$，密度 $f(x;\lambda)=\lambda e^{-\lambda x}$，$x\ge0,\lambda>0$，则 $\ell=n\log\lambda-\lambda\sum_i x_i$。令 $\ell'=n/\lambda-\sum_i x_i=0$，得到 $\hat\lambda_{\mathrm{MLE}}=n/\sum_iX_i=1/\bar X$。}{For an exponential distribution with rate $\lambda$, the log-likelihood is $\ell=n\log\lambda-\lambda\sum_i x_i$. Solving $\ell'=0$ gives $\hat\lambda_{\mathrm{MLE}}=n/\sum_iX_i=1/\bar X$.}
+
+\EX{若 $X_i\overset{\mathrm{iid}}\sim U(0,\theta)$，$\theta>0$，则矩估计为 $2\bar X$；似然在 $\theta\ge X_{(n)}$ 时与 $\theta^{-n}$ 成正比，因此 MLE 为 $X_{(n)}=\max_iX_i$。对 $0\le x\le\theta$，由独立性得 $P(X_{(n)}\le x)=(x/\theta)^n$，进而 $E[X_{(n)}]=n\theta/(n+1)$。所以最大值相合但向下有偏；乘以 $(n+1)/n$ 得到无偏估计量 $(n+1)X_{(n)}/n$。}{For iid $X_i\sim U(0,\theta)$, the method-of-moments estimate is $2\bar X$ and the MLE is $X_{(n)}=\max_iX_i$. Independence gives $P(X_{(n)}\le x)=(x/\theta)^n$ for $0\le x\le\theta$, so $E[X_{(n)}]=n\theta/(n+1)$. The maximum is consistent but downward biased; multiplying it by $(n+1)/n$ gives an unbiased estimator.}
+
+\noindent\textbf{贝叶斯估计。} 贝叶斯方法给参数先验分布 $\pi(\theta)$，观察样本后用 Bayes 公式更新为
+\[
+\pi(\theta\mid x)=\frac{L(\theta;x)\pi(\theta)}
+{\int_\Theta L(u;x)\pi(u)\,du}.
+\]
+后验分布结合了先验信息和样本似然。点估计还要指定损失函数：平方损失下取后验均值，绝对损失下通常取后验中位数。先验参数化要说明清楚；例如 Gamma$(a,b)$ 在本讲义中用形状 $a$、率 $b$ 表示。
+\EN{Bayesian inference assigns a prior distribution $\pi(\theta)$ and updates it with the data using Bayes' formula. A point estimate depends on the loss function: the posterior mean minimizes squared-error loss, while a posterior median is commonly used under absolute-error loss. State the parameterization of a conjugate prior; here Gamma$(a,b)$ uses shape $a$ and rate $b$.}
+
+\EX{若 $X\mid p\sim\mathrm{Binomial}(n,p)$ 且 $p\sim\mathrm{Beta}(a,b)$，观察到 $x$ 次成功后 $p\mid x\sim\mathrm{Beta}(a+x,b+n-x)$。平方损失下的 Bayes 估计为后验均值 $(a+x)/(a+b+n)$。}{If $X\mid p\sim\mathrm{Binomial}(n,p)$ and $p\sim\mathrm{Beta}(a,b)$, then after observing $x$ successes, $p\mid x\sim\mathrm{Beta}(a+x,b+n-x)$. Under squared-error loss, the Bayes estimate is the posterior mean $(a+x)/(a+b+n)$.}
+
+\noindent\textbf{两参数正态模型的极大似然。} 设 $X_i\overset{\mathrm{iid}}\sim N(\mu,\sigma^2)$，则
+\[
+L(\mu,\sigma^2)=(2\pi\sigma^2)^{-n/2}\exp\!\left[-\frac{1}{2\sigma^2}\sum_{i=1}^n(X_i-\mu)^2\right].
+\]
+对 $\mu$ 的偏导为零给出 $\widehat\mu=\bar X$；对 $\sigma^2$ 的偏导为零给出
+\[
+\widehat\sigma^2_{\mathrm{MLE}}=\frac1n\sum_{i=1}^n(X_i-\bar X)^2
+=\frac{n-1}{n}S^2.
+\]
+这里分母是 $n$ 而不是 $n-1$：MLE 用样本自身的均值代替 $\mu$，消耗了一个自由度，所以 $E(\widehat\sigma^2_{\mathrm{MLE}})=\frac{n-1}{n}\sigma^2$ 是\textbf{有偏}的，而 $S^2$ 无偏。$n$ 较大时两者几乎相同；小样本报告方差估计时应说明用的是哪一个。
+\EN{For iid normal observations, maximizing the likelihood gives $\widehat\mu=\bar X$ for the mean and the displayed estimator for $\sigma^2$, with divisor $n$ rather than $n-1$. Because the sample mean is used in place of $\mu$, one degree of freedom is spent, and $E(\widehat\sigma^2_{\mathrm{MLE}})=\frac{n-1}{n}\sigma^2$ is biased downward, whereas $S^2$ is unbiased. The two nearly agree for large $n$; for small samples state which one is reported.}
+
+\unit{quality}{怎样比较估计量 | Estimator quality}{先分清有限样本和大样本性质。无偏不代表波动小，相合也不要求每个样本量都无偏。}{Unbiasedness need not imply low variance; consistency need not imply unbiasedness at each sample size.}
+\noindent\textbf{偏差、无偏性和均方误差。}
+\[
+\operatorname{Bias}_\theta(\hat\theta)=E_\theta(\hat\theta)-\theta,\qquad
+\operatorname{MSE}_\theta(\hat\theta)=E_\theta[(\hat\theta-\theta)^2]
+=\operatorname{Var}_\theta(\hat\theta)+\operatorname{Bias}_\theta(\hat\theta)^2.
+\]
+若对所有参数值 $E_\theta(\hat\theta)=\theta$，则无偏。无偏只描述固定样本量下的平均误差；有偏估计也可能因方差较小而有更低的均方误差，不能只凭“无偏”判断优劣。
+\EN{The bias is the difference between an estimator's expectation and the target. The mean squared error decomposes into variance plus squared bias. Unbiasedness concerns average error at a fixed sample size; a biased estimator can still have smaller MSE if its variance is sufficiently low.}
+
+\noindent\textbf{相合性与渐近正态性。} 按陈希孺《概率论与数理统计》第 4 章第 188 页，若对每个允许的参数值 $\theta$、每个 $\varepsilon>0$，都有 $P_\theta(|T_n-g(\theta)|>\varepsilon)\to0$，则称 $T_n$ 是 $g(\theta)$ 的相合估计。估计 $\theta$ 本身时取 $g(\theta)=\theta$。相合性描述 $n\to\infty$ 时的行为，不能与有限样本无偏性混为一谈。若适当标准化后分布趋于正态，则称渐近正态；它支持大样本标准误和近似区间，但有限样本时仍需关注近似误差。
+\EN{An estimator is consistent if, for every $\varepsilon>0$, the probability that it differs from $\theta$ by more than $\varepsilon$ tends to zero as $n\to\infty$. Consistency is a large-sample property and differs from finite-sample unbiasedness. Asymptotic normality provides large-sample standard errors and approximate intervals, whose accuracy may be limited at small sample sizes.}
+
+
+\route{P2}{同一组正态数据，为什么方差有时除以 $n$，有时除以 $n-1$？}{Why do two variance estimators use different denominators?}
+\APS{总体均值未知时，令 $Q=\sum_i(X_i-\bar X)^2$。由 $E(Q)=(n-1)\sigma^2$，可知 $Q/n$ 的偏差是 $-\sigma^2/n$，而 $Q/(n-1)$ 无偏。前者来自极大似然，后者来自无偏性要求。两者相差的倍数趋于一，因此二者都相合。}{For an unknown normal mean, write $Q=\sum_i(X_i-\bar X)^2$. Since $E(Q)=(n-1)\sigma^2$, the maximum likelihood estimator $Q/n$ has bias $-\sigma^2/n$, whereas $Q/(n-1)$ is unbiased. Both are consistent: the sample variance is consistent and the ratio of the scaling factors tends to one.}
+\route{P3}{下界要和适用条件一起记。}{State the assumptions along with the bound.}
+\noindent\textbf{有效性、Fisher 信息与 Cramér--Rao 下界。} 对同一参数、同一模型中的无偏估计量，方差较小者通常称更有效。若模型满足可微性、支持集不依赖参数等正则条件，单个观测的 Fisher 信息为
+\[
+I_1(\theta)=E_\theta\left[\left(\frac{\partial}{\partial\theta}\log f_\theta(X)\right)^2\right],
+\]
+则无偏估计 $T$ 的方差满足
+\[
+\operatorname{Var}_\theta(T)\ge\frac{[g'(\theta)]^2}{nI_1(\theta)}
+\quad\text{若 }E_\theta(T)=g(\theta).
+\]
+估计 $\theta$ 本身时 $g'(\theta)=1$。达到下界表示在该正则无偏估计类中方差最小；不满足正则条件时不能直接套用此界。
+\EN{Efficiency compares variances of unbiased estimators for the same target and model. Under regularity conditions such as differentiability and parameter-independent support, the Cramér--Rao inequality gives the stated lower bound, where $I_1(\theta)$ is the Fisher information in one observation. An estimator attaining the bound has minimum variance in the relevant unbiased class. The regularity conditions matter.}
+
+\EX{若 $X_i\sim N(\mu,\sigma^2)$ 且 $\sigma^2$ 已知，则关于 $\mu$ 的总 Fisher 信息为 $n/\sigma^2$，无偏估计方差下界为 $\sigma^2/n$。$\bar X$ 无偏且方差为 $\sigma^2/n$，因此达到 Cramér--Rao 下界。}{For a normal sample with known $\sigma^2$, the total Fisher information for $\mu$ is $n/\sigma^2$, so the variance lower bound is $\sigma^2/n$. The sample mean is unbiased and has exactly this variance, so it attains the Cramér--Rao bound.}
+
+
+\unit{interval}{区间估计 | Confidence intervals}{先构造分布不依赖未知参数的量，写概率，再把不等式解回参数。}{Find a pivot, write a probability statement and solve for the parameter.}
+\noindent\textbf{定义与枢轴量法。} $1-\alpha$ 置信区间 $[L(X),U(X)]$ 满足对固定真参数 $\theta$，
+\[
+P_\theta\{L(X)\le\theta\le U(X)\}=1-\alpha
+\]
+(精确区间情形)。参数固定，区间端点随样本随机。构造时先找含参数且分布已知的枢轴量，给出其概率界，再对不等式反解参数。
+\EN{A $1-\alpha$ confidence interval has repeated-sampling coverage probability $1-\alpha$ for the fixed true parameter. The parameter is fixed, while the interval endpoints are random before sampling. The pivot method finds a statistic involving the parameter with a known distribution, sets probability bounds, and solves the inequalities for the parameter.}
+
+\noindent\textbf{构造置信区间的四步法。}
+\begin{enumerate}[label=(\arabic*)]
+\item 明确目标参数与模型条件：估计的是均值、方差、比例还是事件率；样本是否独立、是否配对、总体是否正态、方差已知还是未知。条件决定用哪个枢轴量。
+\item 找枢轴量 $G(\theta,X)$：它含目标参数，但分布不依赖任何未知参数。常用的是 $Z$、$T$、$\chi^2$、$F$，以及二项与 Poisson 的精确分布。
+\item 取分位数定概率：双侧取 $a=q_{\alpha/2}$、$b=q_{1-\alpha/2}$，使 $P(a\le G\le b)=1-\alpha$；单侧只留一个尾。
+\item 反解不等式：把 $a\le G(\theta,X)\le b$ 化成 $L(X)\le\theta\le U(X)$，并确认端点都是可计算的样本函数。
 \end{enumerate}
+用精确分布得到的是精确区间；用中心极限定理或正态近似得到的是近似区间，报告中必须写明近似条件。四步法也适用于后面所有区间，考试时可先背这四步，再把具体公式代入。
+\EN{Four steps build every interval below: (1) fix the parameter and the model assumptions, including independence, pairing, normality and whether the variance is known; (2) find a pivot involving the parameter whose distribution is free of unknown parameters, typically $Z$, $T$, $\chi^2$, $F$ or an exact binomial/Poisson law; (3) choose quantiles that leave probability $1-\alpha$ in the middle, or one tail for a one-sided bound; (4) invert the inequalities to obtain computable sample endpoints. Exact pivots give exact intervals; normal or central-limit approximations must be reported together with their conditions.}
+
+\noindent\textbf{单个正态总体均值（方差已知）。} 对正态总体，若 $\sigma$ 已知，
+\[
+\bar X\pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n}.
+\]
+若 $\sigma$ 未知，用 $S$ 并取自由度 $n-1$ 的 $t$ 分位数：
+\[
+\bar X\pm t_{1-\alpha/2,n-1}\frac{S}{\sqrt n}.
+\]
+第二个是正态总体下的精确区间。非正态总体大样本时，中心极限定理允许用 $z$ 近似，但样本量、偏态和异常值都会影响近似质量。
+\EN{For a normal population mean, use a normal quantile when $\sigma$ is known. When it is unknown, use the sample standard deviation and a $t$ quantile with $n-1$ degrees of freedom. The latter is exact under normality. A central-limit approximation may be used for some large nonnormal samples, but skewness, outliers, and sample size affect its accuracy.}
+
+\EX{对 $n=16$ 的正态样本，$\bar x=10.4$、$s=2.4$，方差未知。标准误为 $2.4/4=0.6$，$t_{0.975,15}=2.131$，误差界为 $2.131(0.6)=1.279$，故 95\% 区间为 $[9.121,11.679]$。若总体服从正态、样本独立，这个区间是精确的；用 $2.131$ 而不是 $1.96$，是因为分母中的 $S$ 本身有抽样波动。}{For a normal sample of size 16 with $\bar x=10.4$ and $s=2.4$, the unknown-variance interval uses the standard error $0.6$ and $t_{0.975,15}=2.131$, giving margin $1.279$ and interval $[9.121,11.679]$. Under normality and independence the interval is exact. The value 2.131 rather than 1.96 reflects the sampling variability of $S$ in the denominator.}
+
+\noindent\textbf{正态总体方差。} 记 $\chi^2_{q,\nu}$ 为自由度 $\nu$ 卡方分布的下侧 $q$ 分位数，则
+\[
+\left[
+\frac{(n-1)S^2}{\chi^2_{1-\alpha/2,n-1}},
+\frac{(n-1)S^2}{\chi^2_{\alpha/2,n-1}}
+\right]
+\]
+是 $\sigma^2$ 的 $1-\alpha$ 精确置信区间。注意卡方分布不对称，因此区间一般不以 $S^2$ 为中心。
+\EN{The chi-square pivot gives the exact variance interval shown above for a normal population. Here $\chi^2_{q,\nu}$ is the lower-tail $q$ quantile. Since the chi-square distribution is asymmetric, the interval is generally not centered at $S^2$.}
+
+\EX{某零件尺寸波动的 $n=16$ 个独立测量给出 $s^2=4$。取 $\chi^2_{0.975,15}\approx27.488$、$\chi^2_{0.025,15}\approx6.262$，得 $\sigma^2$ 的 95\% 区间 $[15\cdot4/27.488,\,15\cdot4/6.262]=[2.18,9.58]$。区间中心约 $5.9$ 而不是 $4$，明显向右拉长，这是因为卡方分布右偏；“方差大概在 2 到 10 之间”通常比“方差等于 4”更诚实，尤其样本量小时。}{Sixteen independent measurements of a dimension give $s^2=4$. With $\chi^2_{0.975,15}\approx27.488$ and $\chi^2_{0.025,15}\approx6.262$, the 95\% interval for $\sigma^2$ is $[2.18,9.58]$. Its center is about 5.9 rather than 4 and it stretches to the right, reflecting the skewness of the chi-square law. Reporting a range is more honest than reporting a single variance, especially in small samples.}
+
+\noindent\textbf{置信区间与假设检验的对偶。} 双侧水平 $\alpha$ 的检验 $H_0:\theta=\theta_0$ 恰好在 $\theta_0$ 落入 $1-\alpha$ 置信区间时不被拒绝；单侧检验对应单侧置信界。因此区间比 $p$ 值多提供“效应有多大范围”的信息，实际报告应优先给区间。前面的包装机例子中，区间 $[0.5014,0.5210]$ 不含 $0.5$，所以检验拒绝“平均净重为 $0.5$ kg”；若区间包含 $0.5$，则同一检验不能拒绝。这个对应关系也提醒：区间的置信水平与检验的显著性水平必须一致，不能拿 95\% 区间去解释 1\% 检验。
+\EN{A two-sided test of $H_0:\theta=\theta_0$ at level $\alpha$ fails to reject exactly when $\theta_0$ lies in the $1-\alpha$ confidence interval, and one-sided tests correspond to one-sided bounds. An interval therefore reports the range of effects, not merely a p-value, and should be preferred in applied reporting. In the filling example the interval $[0.5014,0.5210]$ excludes 0.5, so the test rejects a mean of 0.5 kg; an interval containing 0.5 would correspond to failing to reject. The confidence level and the test level must match.}
+
+\ASK{如何口头推导未知方差下的均值区间？}{How would you explain the mean interval when the variance is unknown?}{正态样本满足 $(\bar X-\mu)/(S/\sqrt n)\sim t_{n-1}$。取两侧 $t$ 分位数使中间概率为 $1-\alpha$，再对不等式关于 $\mu$ 反解，就得到区间。}{For a normal sample, $(\bar X-\mu)/(S/\sqrt n)$ follows $t_{n-1}$. Choose two $t$ quantiles that leave probability $1-\alpha$ between them, then solve the inequalities for $\mu$.}
+
+\ASK{配对样本和独立两样本有什么区别？}{How do paired samples differ from independent samples?}{重复测量或一一匹配的数据相关，应先计算每对差值并分析差值；两组独立观测才使用独立两样本方法。把配对数据当独立数据会丢失配对信息并改变标准误。}{Repeated measurements or matched observations are dependent; compute one difference per pair and analyze those differences. Use an independent two-sample method only when the groups are independent. Ignoring pairing loses information and changes the standard error.}
+
+
+\unit{test}{假设检验 | Hypothesis testing}{先定备择方向和显著性水平，再看数据。配对观测先做差，独立样本再考虑合并方差或 Welch。}{Specify the alternative and level before examining the result. Use differences for pairs; consider pooled or Welch tests for independent groups.}
+\subsection*{问题提法和基本概念 | Formulation and basic concepts}
+\noindent\textbf{检验问题。} 统计假设是关于总体分布或参数的陈述。原假设 $H_0$ 与备择假设 $H_1$ 划分参数空间；备择可为左侧、右侧或双侧。先由科学问题确定 $H_1$，不能看到样本后再挑方向。检验统计量 $T(X)$ 在 $H_0$ 下的分布用于判定观察结果是否与 $H_0$ 相容。
+\EN{A statistical hypothesis is a claim about a population distribution or parameter. The null $H_0$ and alternative $H_1$ divide the parameter space; the alternative may be left-sided, right-sided, or two-sided. Choose the direction from the scientific question before examining the data. A test statistic is evaluated under $H_0$ to assess how compatible the observation is with the null.}
+
+\noindent\textbf{拒绝域、显著性水平与两类错误。} 拒绝域 $W$ 是导致拒绝 $H_0$ 的样本结果集合。第一类错误是在 $H_0$ 为真时拒绝它，概率为 $\alpha$ 或不超过预设显著性水平；第二类错误是在 $H_1$ 为真时未拒绝 $H_0$，概率记为 $\beta(\theta)$。功效函数为
+\[
+\pi(\theta)=P_\theta\{X\in W\}=1-\beta(\theta),\qquad \theta\in\Theta_1.
+\]
+扩大拒绝域通常提高备择下的功效，也会提高第一类错误风险；样本量、效应大小和数据变异也影响功效。
+\EN{The rejection region $W$ contains sample outcomes that lead to rejecting $H_0$. A Type I error rejects a true null and is controlled by the significance level. A Type II error fails to reject a false null and has probability $\beta(\theta)$. The power is $1-\beta(\theta)$. Enlarging the rejection region tends to increase power under alternatives but also raises Type I error risk.}
+
+\noindent\textbf{$p$ 值与结论措辞。} $p$ 值是在 $H_0$ 成立时，得到至少与当前数据同样不利于 $H_0$ 的检验统计量结果的概率。若 $p\le\alpha$，按该规则拒绝 $H_0$；若 $p>\alpha$，表述为“未能拒绝 $H_0$”，不能说已证明或接受 $H_0$。$p$ 值不是 $H_0$ 为真的概率，也不是效应大小。
+\EN{The $p$-value is the probability, assuming $H_0$ is true, of a test-statistic result at least as extreme against $H_0$ as the observed result. Reject when $p\le\alpha$; otherwise say that we fail to reject $H_0$. A $p$-value is not the probability that $H_0$ is true and is not a measure of effect size.}
+
+\EX{若检验得到 $p=0.03$，则在 $\alpha=0.05$ 下拒绝 $H_0$，在 $\alpha=0.01$ 下未能拒绝。结论随预先规定的显著性水平而定；不能把“未拒绝”说成“接受”。}{If a test gives $p=0.03$, reject $H_0$ at $\alpha=0.05$ but fail to reject it at $\alpha=0.01$. The decision depends on the prespecified significance level; failure to reject is not acceptance.}
+
+\subsection*{重要参数检验 | Important parameter tests}
+\noindent\textbf{单个正态总体均值。} 检验 $H_0:\mu=\mu_0$ 时：
+\begin{itemize}
+\item $\sigma$ 已知：$Z=(\bar X-\mu_0)/(\sigma/\sqrt n)\sim N(0,1)$。
+\item $\sigma$ 未知、总体正态：$T=(\bar X-\mu_0)/(S/\sqrt n)\sim t_{n-1}$。
+\end{itemize}
+右侧备择 $H_1:\mu>\mu_0$ 在统计量足够大时拒绝；左侧反之；双侧备择按两端尾概率分配显著性水平。方向必须与备择一致。
+\EN{For a normal population mean, use a $Z$ statistic if $\sigma$ is known and a $t$ statistic with $n-1$ degrees of freedom if it is unknown. A right-sided alternative rejects for large values, a left-sided alternative for small values, and a two-sided alternative uses both tails.}
+
+\noindent\textbf{两个独立正态总体均值。} 先确认样本独立，之后根据方差条件选统计量。共同未知方差时使用合并方差 $S_p^2$ 和自由度 $n_1+n_2-2$ 的 $t$ 检验。若方差不假定相等，常用 Welch 统计量
+\[
+T_W=\frac{\bar X-\bar Y-(\mu_1-\mu_2)_0}
+{\sqrt{S_1^2/n_1+S_2^2/n_2}},
+\]
+自由度采用 Welch--Satterthwaite 近似。配对样本先定义 $D_i=X_i-Y_i$，对 $\mu_D$ 使用单样本 $t$ 检验。方差结构、独立/配对设计不可由计算结果临时决定。
+\EN{For two independent normal populations, first verify independence and choose the statistic according to the variance assumption. A common unknown variance leads to a pooled $t$ test with $n_1+n_2-2$ degrees of freedom. Without equal variances, Welch's statistic uses the standard error shown above and approximate Welch--Satterthwaite degrees of freedom. For paired data, form $D_i=X_i-Y_i$ and use a one-sample $t$ test on $\mu_D$.}
+
+\noindent\textbf{单个正态总体方差与两个方差比。} 检验 $H_0:\sigma^2=\sigma_0^2$ 时，
+\[
+\chi^2=\frac{(n-1)S^2}{\sigma_0^2}\sim\chi^2_{n-1}.
+\]
+检验两个独立正态总体方差相等时，在 $H_0:\sigma_1^2=\sigma_2^2$ 下，
+\[
+F=\frac{S_1^2}{S_2^2}\sim F_{n_1-1,n_2-1}.
+\]
+单侧或双侧拒绝域按备择决定；双侧时需处理 $F$ 分布不对称。方差的卡方和 $F$ 检验对正态性尤其敏感。
+\EN{A single normal-population variance test uses the chi-square statistic above. Under equal variances, the ratio of sample variances from two independent normal samples follows an $F$ distribution. Choose the tail or tails from the alternative; two-sided $F$ tests must account for the asymmetry of the distribution. Both procedures are sensitive to departures from normality.}
+
+\noindent\textbf{总体比例的大样本检验。} 对二项样本 $X\sim\mathrm{Binomial}(n,p)$，$\hat p=X/n$。检验 $H_0:p=p_0$ 时，若正态近似条件满足，
+\[
+Z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}\approx N(0,1).
+\]
+分母使用原假设下的标准误。近似前检查 $np_0$ 和 $n(1-p_0)$ 是否足够大；小样本或稀有事件优先考虑精确二项检验。
+\EN{For a binomial sample, $\hat p=X/n$. Under $H_0:p=p_0$, a large-sample test uses the null standard error shown above and is approximately standard normal. Check that the expected success and failure counts are sufficiently large; for small samples or rare events, consider an exact binomial test.}
+
+\noindent\textbf{似然比检验。} 设原假设把参数限制在子集 $\Theta_0\subset\Theta$，定义似然比
+\[
+\Lambda=\frac{\sup_{\theta\in\Theta_0}L(\theta)}{\sup_{\theta\in\Theta}L(\theta)}
+\in[0,1],
+\]
+$\Lambda$ 越小说明“限制模型”对数据的解释越差，因此小 $\Lambda$ 拒绝 $H_0$。在正则条件下，$-2\log\Lambda$ 在原假设下渐近服从 $\chi^2_k$，$k$ 为两个参数空间维数之差（Wilks 定理）。似然比检验把 $z$、$t$、$\chi^2$ 与拟合优度检验统一在同一原理下。
+\EN{When the null restricts the parameter to a subset, the likelihood ratio is the maximized likelihood under the null divided by the maximized likelihood over the full parameter space. Small values favor rejection. Under regularity, $-2\log\Lambda$ is asymptotically chi-square with degrees of freedom equal to the difference in parameter dimensions (Wilks' theorem). The likelihood-ratio principle unifies $z$, $t$, chi-square and goodness-of-fit tests.}
+
+\EX{正态样本、$\sigma$ 已知时，检验 $H_0:\mu=\mu_0$ 的似然比给出 $-2\log\Lambda=n(\bar X-\mu_0)^2/\sigma^2=Z^2$，恰是 $z$ 统计量的平方，故与双侧 $z$ 检验等价。对多项分布，$-2\log\Lambda=2\sum_iO_i\log(O_i/E_i)$；孟德尔豌豆数据（观测 $315,108,101,32$，理论比例 $9:3:3:1$）给出 $2\sum O\log(O/E)\approx0.478$，与 Pearson 统计量 $0.470$ 几乎相同，都远小于 $\chi^2_{0.95,3}=7.815$。}{With known $\sigma$, the likelihood-ratio test of $\mu=\mu_0$ gives $-2\log\Lambda=n(\bar X-\mu_0)^2/\sigma^2=Z^2$, exactly the squared $z$ statistic, so it is equivalent to the two-sided $z$ test. For multinomial data, $-2\log\Lambda=2\sum_iO_i\log(O_i/E_i)$. Mendel's pea counts 315, 108, 101, 32 against the ratio 9:3:3:1 give about 0.478, nearly equal to Pearson's 0.470; both are far below $\chi^2_{0.95,3}=7.815$.}
+
+
+\clearpage\unit{cases}{从数据到结论 | Worked examples}{先练第一题。每题按“假设、条件、统计量、数值、结论”复述；不要只报最后一个数字。}{Start with the paired example. State hypotheses, assumptions, statistic, calculation and conclusion.}
+\subsection{配对资料：先做差，再做推断 | Paired data: take differences first}
+\APS{同五台仪器分别做校准前和校准后的读数，约定差值为「后减前」。假设五个差值独立并来自同一个正态总体，观测为 $(-1,0,1,2,3)$。分析单位是五个\emph{配对差值}，不是把十个原读数当作独立样本。若反过来定义为「前减后」，估计值和检验统计量都换号，双侧结论不变。}{Read the same five instruments before and after calibration, and define each difference as after minus before. Assume the five differences are independent draws from one normal population; the observed differences are $(-1,0,1,2,3)$. The units of analysis are the five paired differences, not ten independent readings. Reversing the subtraction reverses the estimate and test statistic, but does not change a two-sided decision.}
+\[
+ \bar d=1,\qquad s_d^2=\frac{4+1+0+1+4}{5-1}=\frac52,\qquad
+ \operatorname{SE}(\bar d)=\frac{s_d}{\sqrt5}=\frac1{\sqrt2}.
+\]
+\APS{检验 $H_0:\mu_d=0$ 时，用 $t=\bar d/\operatorname{SE}=\sqrt2$，自由度为 $4$。双侧 $5\%$ 临界值约为 $\pm2.776$，所以不拒绝 $H_0$。相同模型下的 $95\%$ 置信区间为 $1\pm2.776/\sqrt2$，约为 $[-0.96,2.96]$，也包含零。两种方法给出同一个判断，但不拒绝并不等于证明平均变化为零。}{To test $H_0:\mu_d=0$, use $t=\bar d/\operatorname{SE}=\sqrt2$ with four degrees of freedom. The two-sided $5\%$ critical values are about $\pm2.776$, so do not reject. The matching $95\%$ confidence interval is $1\pm2.776/\sqrt2$, about $[-0.96,2.96]$, and includes zero. These decisions agree, but failure to reject does not prove that the mean change is zero.}
+
+
+\route{P2}{同一题换个问法：要是改成“前减后”呢？}{What changes if we reverse the subtraction?}
+\APS{均值和 $t$ 值变号，标准误不变，区间变成约 $[-2.96,0.96]$。双侧 $p$ 值不变。若是单侧问题，还要同步反转备择方向。}{The mean and $t$ statistic change sign, the standard error stays the same, and the interval becomes approximately $[-2.96,0.96]$. The two-sided p-value is unchanged. For a one-sided question reverse the alternative as well.}
+\subsection{两种均值检验 | Two mean tests}
+\noindent\textbf{例一：包装机是否正常（已知方差的双侧 $z$ 检验）。}
+\textbf{(1) 假设：} $H_0:\mu=0.5$ 对 $H_1:\mu\ne0.5$（公斤）。
+\textbf{(2) 条件：} 每袋净重独立同分布 $N(\mu,0.015^2)$，$\sigma$ 已知，$n=9$。
+\textbf{(3) 统计量：} $Z=(\bar X-0.5)/(0.015/\sqrt9)\sim N(0,1)$ 在 $H_0$ 下成立。
+\textbf{(4) 计算：} 九袋均值为 $0.51122$，标准误 $0.005$，$z=(0.51122-0.5)/0.005=2.244$；双侧 $p=2[1-\Phi(2.244)]\approx0.0248$，或临界值 $|z|>1.96$。
+\textbf{(5) 结论：} $p<\alpha=0.05$，拒绝 $H_0$，认为机器平均灌装量偏离 $0.5$ kg，需要校准。注意这与前面的 95\% 区间 $[0.5014,0.5210]$ 不含 $0.5$ 完全一致；$p=0.025$ 也不表示“$H_0$ 为真的概率是 0.025”。
+\EN{Example 1, a filling machine, known variance. Hypotheses $H_0:\mu=0.5$ versus $H_1:\mu\ne0.5$ kg; nine iid normal observations with known $\sigma=0.015$; statistic $Z=(\bar X-0.5)/(0.005)$ standard normal under the null; observed mean $0.51122$ gives $z=2.244$ and two-sided $p\approx0.0248$; reject at 5\%, concluding that the mean fill differs from 0.5 kg. This agrees with the interval [0.5014,0.5210] excluding 0.5, and $p$ is not the probability that the null is true.}
+
+\noindent\textbf{例二：材料强度是否偏低（未知方差的单侧 $t$ 检验）。}
+某材料要求平均强度不低于 $50$ MPa。抽 $n=9$ 件，测得 $\bar x=48.5$、$s=2.0$ MPa，假定强度服从正态。检验 $H_0:\mu\ge50$ 对 $H_1:\mu<50$，取 $\alpha=0.05$。统计量 $T=(\bar X-50)/(S/\sqrt9)\sim t_8$，观察值 $t=(48.5-50)/(2/3)=-2.25$。单侧临界值为 $-t_{0.95,8}=-1.860$，$t<-1.860$，故拒绝 $H_0$，认为平均强度显著低于 $50$ MPa（$p\approx0.027$）。实际含义是材料不满足强度要求，需要改进配方或工艺；结论依赖“正态、独立、随机抽样”三个条件，且样本只有九件，区间估计同样应一并报告。
+\EN{Example 2, a material-strength test with unknown variance. The requirement is a mean of at least 50 MPa. Nine observations give $\bar x=48.5$ and $s=2.0$; test $H_0:\mu\ge50$ against $H_1:\mu<50$. The statistic is $T=(\bar X-50)/(S/3)\sim t_8$, and the observed value is $-2.25$, below the critical value $-t_{0.95,8}=-1.860$, so the mean is significantly below 50 MPa ($p\approx0.027$). Practically the material fails the requirement; the conclusion relies on normality, independence and random sampling, and the corresponding interval should be reported as well.}
+
+\subsection{一个完整的 Poisson 率推断 | A complete Poisson rate example}
+\noindent 假设工厂检查连续 $n=10$ 个长度相同且互不重叠的小时，每小时故障次数 $X_i$ 独立且服从 $\operatorname{Poisson}(\lambda)$，其中 $\lambda$ 表示每小时平均故障次数。观测值总和为 $\sum_i x_i=20$，所以样本均值 $\bar x=2$。独立 Poisson 变量相加仍服从 Poisson 分布，因而总数 $Y=\sum_iX_i\sim\operatorname{Poisson}(10\lambda)$。
+\EN{Suppose a factory observes ten nonoverlapping one-hour periods and models their independent failure counts as $X_i\sim\operatorname{Poisson}(\lambda)$, where $\lambda$ is the mean failures per hour. If the total observed count is 20, the sample mean is two. The sum is $Y=\sum_iX_i\sim\operatorname{Poisson}(10\lambda)$.}
+
+\noindent 联合似然中与参数有关的部分为 $L(\lambda)\propto e^{-n\lambda}\lambda^{\sum x_i}$，对数似然导数为 $-n+\sum_i x_i/\lambda$，因此极大似然估计是 $\hat\lambda=\bar x=2$ 次/小时。此估计是点估计，不表示真实率一定等于 $2$。其标准误可用 $\sqrt{\hat\lambda/n}=\sqrt{0.2}\approx0.447$ 估计；样本量或总计数足够大时，约 95\% 的正态近似区间是 $2\pm1.96(0.447)$，即约 $[1.12,2.88]$ 次/小时。
+\EN{The parameter-dependent likelihood is proportional to $e^{-n\lambda}\lambda^{\sum x_i}$. Its log derivative is $-n+\sum x_i/\lambda$, yielding the MLE $\hat\lambda=\bar x=2$ failures per hour. Its estimated standard error is $\sqrt{\hat\lambda/n}\approx0.447$. A rough large-sample 95\% normal interval is $2\pm1.96(0.447)$, approximately $[1.12,2.88]$ failures per hour.}
+
+\noindent 该区间是近似结果；计数很少时应考虑 Poisson 精确区间。若各时段工作负荷不同，应改用实际暴露时间或强度；若一个故障引发后续故障，独立性和恒定率可能失效。把计算结果与模型条件一起报告，比只给出一个数字更有意义。
+\EN{The interval is approximate; for sparse counts, consider an exact Poisson interval. Different exposure lengths or workloads require an appropriate exposure adjustment. If one failure triggers others, independence and constant rate may fail. Report the model assumptions together with the numerical estimate.}
+
+\ASK{为什么这个 Poisson 模型的估计量是平均每小时故障数？}{Why is the estimated Poisson rate the average count per hour?}{每小时计数的理论均值为 $\lambda$，矩估计直接令 $\lambda=\bar X$；对独立样本求对数似然导数，最大似然估计也得到同一结果。}{Each hourly count has expected value $\lambda$, so matching the theoretical and sample means gives $\hat\lambda=\bar X$. Differentiating the independent-sample log-likelihood gives the same maximum-likelihood estimator.}
+
+
+
+\unit{more}{频数与秩 | Counts and ranks}{这章按需查阅。类别频数先问理论比例还是两个变量的关联；秩方法先分清独立还是配对。}{For counts, distinguish a specified distribution from association. For ranks, distinguish independent samples from pairs.}
+\subsection*{拟合优度检验 | Goodness-of-fit tests}
+\noindent\textbf{Pearson 拟合优度检验。} 将观测分入 $k$ 个互斥类别，记观测频数为 $O_i$，原假设给出的概率为 $p_i(\theta)$，期望频数 $E_i=np_i(\theta)$。统计量为
+\[
+X^2=\sum_{i=1}^k\frac{(O_i-E_i)^2}{E_i}.
+\]
+若原假设完全指定且样本量足够大，近似自由度为 $k-1$；若由同一数据估计了 $m$ 个参数，通常为 $k-1-m$。这是一种大样本近似，期望频数过小时精度会变差。常见经验规则是期望频数都不小于 $5$，但具体判断还应结合课件约定和表格大小；小样本可考虑精确或 Monte Carlo 方法，只有在类别合并有实际意义时才合并。
+\EN{For $k$ mutually exclusive categories, Pearson's statistic sums $(O_i-E_i)^2/E_i$. With a fully specified null, its large-sample degrees of freedom are $k-1$; estimating $m$ parameters from the data usually reduces the degrees of freedom to $k-1-m$. This is an asymptotic approximation and can be poor when expected counts are small. A common rule of thumb is to have every expected count at least five, though guidance also depends on table size and the course convention. For sparse data, consider an exact or Monte Carlo method; combine categories only when the grouping is substantively justified.}
+
+\EX{遗传理论预测四类比例相同，观测数为 $40,22,18,20$，总数 $100$，故每类期望数为 $25$。$X^2=(15^2+(-3)^2+(-7)^2+(-5)^2)/25=12.32$，自由度 $3$。因 $12.32>\chi^2_{0.95,3}\approx7.815$，在 5\% 水平拒绝“四类等比例”的原假设。}{A genetic model predicts four equally likely categories. The observed counts are $40,22,18,20$ out of $100$, so each expected count is $25$. The statistic is $12.32$ with $3$ degrees of freedom. Since $12.32>\chi^2_{0.95,3}\approx7.815$, reject equal proportions at the 5\% level.}
+
+\noindent\textbf{列联表独立性检验。} 对 $r\times c$ 列联表，在行变量与列变量独立的原假设下，
+\[
+E_{ij}=\frac{O_{i+}O_{+j}}{n},\qquad
+X^2=\sum_{i=1}^r\sum_{j=1}^c\frac{(O_{ij}-E_{ij})^2}{E_{ij}},
+\quad df=(r-1)(c-1).
+\]
+卡方分布近似需要样本量和格子期望频数足以支持渐近近似；常见课堂经验是每格期望频数至少为 $5$，但这不是不考虑表格结构的普适定理。若有稀疏格子，$2\times2$ 表可考虑 Fisher 精确检验，更大的表可使用精确或 Monte Carlo 方法；只有在业务含义允许时才合并类别。还要确认观测单位独立。这里检验的是两个分类变量是否有关联，不是因果关系。拟合优度检验与独立性检验使用同一 Pearson 形式，但期望频数的来源和自由度不同。
+\EN{For an $r$ by $c$ table under independence, the expected count in cell $(i,j)$ is the row total times the column total divided by the grand total. The Pearson statistic has $(r-1)(c-1)$ degrees of freedom, and its chi-square approximation requires adequate expected counts and independent observational units. A common classroom rule of thumb is at least five expected observations per cell, but the appropriate guidance depends on the table and course convention. For sparse $2\times2$ tables, consider Fisher's exact test; for larger tables, consider an exact or Monte Carlo method. Combine categories only when substantively justified. This test detects association, not causation. Goodness-of-fit and independence tests share the Pearson statistic's form but differ in their expected counts and degrees of freedom.}
+
+\EX{某工艺改进前后各抽 $200$ 件：改进前合格 $180$、不合格 $20$；改进后合格 $160$、不合格 $40$。检验“工艺与合格与否独立”。行和为 $200,200$，列和为 $340,60$，四格期望数为 $170,30,170,30$，故 $X^2=(10^2/170+10^2/30+10^2/170+10^2/30)\approx7.84$，自由度 $(2-1)(2-1)=1$。$7.84>\chi^2_{0.95,1}=3.84$，$p\approx0.005$，拒绝独立，认为两工艺合格率显著不同；实际影响是合格率从 $90\%$ 降到 $80\%$，需要评估返工与损失成本。列联表检验能同时比较多个类别，但检验的是关联而非因果。}{Two production processes are each sampled 200 times: the old process gives 180 conforming and 20 nonconforming items, the new one 160 and 40. Test independence between process and conformance. Row totals are 200 and 200, column totals 340 and 60, and the expected counts are 170, 30, 170, 30. The statistic is about 7.84 on one degree of freedom, above $\chi^2_{0.95,1}=3.84$ with $p\approx0.005$, so the conforming rates differ significantly: 90\% versus 80\%. The test detects association, not causation, and the practical decision should weigh rework and loss costs.}
+
+\noindent\textbf{秩和检验（两独立样本）。} 比较两个独立样本的位置时，把两组合并后统一排秩，取样本量较小一组的秩和 $W$。若两组来自同一分布，
+\[
+E(W)=\frac{n_1(n_1+n_2+1)}{2},\qquad
+\operatorname{Var}(W)=\frac{n_1n_2(n_1+n_2+1)}{12},
+\]
+样本量不太小时用正态近似并做连续性修正；精确分布适用于小样本且无并列的情形，有并列时用平均秩并说明近似。秩和检验对偏态和离群点比两样本 $t$ 检验稳健，但检验的是“位置是否相同”而非“均值是否相同”，结论表述要注意。
+\EN{To compare two independent samples without assuming normality, pool the observations, rank them, and take the rank sum $W$ of the smaller group. Under the null of identical distributions, the mean and variance of $W$ are as displayed, and a normal approximation with continuity correction is used for moderate samples; exact distributions apply to small untied samples, while ties call for average ranks and a stated approximation. The rank-sum test is more robust than the two-sample $t$ test to skewness and outliers, but it compares locations rather than means, so the conclusion should be phrased accordingly.}
+
+\noindent\textbf{符号检验与 Wilcoxon 符号秩检验。} 配对数据先取 $D_i=X_i-Y_i$，假设各对之间独立且差值同分布；一对内部允许相关。符号检验只记录正负，在连续分布且中位数为零的原假设下，正号数服从 $\mathrm{Binomial}(n,1/2)$。Wilcoxon 符号秩检验对 $|D_i|$ 排名，统计正秩和 $W^+$；其经典精确零分布要求差值在原假设下连续且关于零对称，这不仅是结果解释的条件。连续模型下零差值及绝对值并列的概率为零；实际数据出现零差值或并列时，需说明删零、平均秩等处理规则，并使用相应的精确或近似分布，不能直接套无并列的精确表。独立两样本秩和检验不能与配对符号秩检验混淆。
+\EN{Form paired differences $D_i=X_i-Y_i$, assumed iid across pairs; observations within a pair may be dependent. Under a continuous zero-median null, the number of positive signs is binomial with success probability one half. The signed-rank statistic $W^+$ sums ranks of absolute differences with positive signs. Its classical exact null distribution requires a continuous difference distribution symmetric about zero, not merely symmetry for interpreting the result. Zeros and ties in absolute values have probability zero under that model. If they occur in recorded data, specify rules such as removing zeros and using average ranks, then use an appropriate exact or approximate distribution rather than the untied exact table. The independent-sample rank-sum test is a different procedure.}
+
+\EX{取一组可完整复算的示例差值 $-8,-7,-6,-5,-4,-3,1,2$，无零值或绝对值并列。正号有 $2$ 个，符号检验双侧 $p$ 值为 $2(1+8+28)/2^8\approx0.2891$。正差值的秩为 $1,2$，故 $W^+=3$。在独立、连续、关于零对称的原假设下，$2^8$ 种秩符号配置等可能；秩和不超过 $3$ 的正秩集合为 $\varnothing,\{1\},\{2\},\{3\},\{1,2\}$，共 $5$ 种。双侧等尾 $p$ 值为 $2\cdot5/2^8\approx0.0391$。两种检验在 5\% 水平的结论不同，因为符号秩检验还利用了绝对值的秩，并依赖更强的对称假设；不能只凭绝对值就断定该假设成立。}{For differences $-8,-7,-6,-5,-4,-3,1,2$, there are no zeros or tied absolute values. Two signs are positive, giving a two-sided sign-test $p$-value $2(1+8+28)/2^8\approx0.2891$. Their positive ranks are one and two, so $W^+=3$. Under an iid continuous null symmetric about zero, all $2^8$ rank-sign assignments are equally likely. Exactly five subsets of ranks have sum at most three: the empty set, the singletons one, two, and three, and the pair one and two. The two-sided equal-tail signed-rank $p$-value is $2(5)/2^8\approx0.0391$. The tests differ at 5\% because signed ranks use magnitude ranks and require symmetry; absolute values alone cannot establish that assumption.}
+
+\ASK{符号检验和符号秩检验的差异是什么？}{How do the sign test and signed-rank test differ?}{符号检验只使用正负号，适用条件较弱但通常功效较低；符号秩检验还利用非零差值绝对值的秩，通常需要差值分布对称。配对样本必须先形成差值。}{The sign test uses only positive and negative signs, has weaker assumptions, and often has lower power. The signed-rank test also uses ranks of absolute nonzero differences and usually requires a symmetric difference distribution. For paired data, form differences first.}
+
+\section*{口试作答框架 | Oral-answer framework}
+介绍一道估计题时，可按“模型和参数—样本条件—估计量构造—性质或区间—结论”作答。介绍检验题时，可按“$H_0/H_1$—显著性水平—样本设计与分布条件—统计量及其原假设分布—拒绝域或 $p$ 值—结合背景的结论”作答；不要遗漏自由度、尾部方向和近似条件。
+\EN{For an estimation problem, state the model and parameter, sample assumptions, estimator construction, relevant properties or interval, and conclusion. For a test, state $H_0$ and $H_1$, the significance level, design and distribution assumptions, statistic and its null distribution, rejection region or $p$-value, and a contextual conclusion. Include degrees of freedom, tail direction, and approximation conditions.}
+
+
 \medskip
-\textbf{上场顺序：} 数据结构 $\to$ 统计量和条件 $\to$ 一句话结论。被问到哪一步，就展开哪一步。
+\noindent\textbf{来源 / Scope.} 据陈希孺《概率论与数理统计》第四、五章及课程材料整理。完整的分布推导、补充检验和术语表见首页详版链接。/ See the full reference linked on page one for additional derivations, tests and the glossary.
 \end{document}

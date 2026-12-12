@@ -1,0 +1,101 @@
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,geometry,enumitem,hyperref,xcolor}
+\geometry{margin=2.2cm}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.25em}
+\setlist{nosep,leftmargin=*}
+\newcommand{\pair}[2]{\par #1\par\textit{EN.} #2\par\smallskip}
+\newcommand{\topic}[2]{\subsection*{#1\enspace\textcolor{blue!65!black}{#2}}}
+\begin{document}
+{\LARGE\bfseries 数理统计 APS｜口试速读版}\par
+{\large Mathematical Statistics --- Oral Review}\par
+\medskip
+\textbf{P1 先答，P2 追问再展开，P3 查详版。} 这是复习顺序，不是出题预测。
+\href{https://seu-prime.github.io/aps-math-library/materials/mathematical-statistics/statistics-aps-full.pdf}{打开完整详版 / Full reference}
+\section*{1\quad 先认题，再估计 | Choose the target first}
+\pair{\textbf{一条主线：} 数据怎么来 $\to$ 要推断哪个参数 $\to$ 选什么统计量 $\to$ 怎样解释结果。问「大约多少」用点估计；问「有多不确定」用区间；问「和某个说法是否相容」用检验。}
+{Start with the sampling model, name the parameter, choose a statistic, then interpret the result. Use a point estimate for size, an interval for uncertainty, and a test for evidence against a claim.}
+\topic{P1}{区分参数、估计量、估计值}
+\pair{参数 $\mu$ 是固定但未知的量；估计量 $\bar X$ 是随机样本的函数；估计值 $\bar x$ 是代入观测后得到的数。}
+{The parameter $\mu$ is fixed but unknown. The estimator $\bar X$ is a function of the random sample. Its observed value $\bar x$ is the estimate.}
+\topic{P1}{矩估计 vs.\ 极大似然}
+\pair{矩估计把样本矩与理论矩相等后解参数。极大似然把观测数据固定，选使联合概率质量或密度最大的参数。独立时似然是各项的乘积；取对数变成求和。}
+{The method of moments matches sample and model moments. Maximum likelihood fixes the data and maximizes their joint mass or density over the parameter. Independence gives a product, and logs turn it into a sum.}
+\topic{P2}{用 Bernoulli 说清两种估计}
+\pair{设独立同分布的 Bernoulli 样本中有 $s$ 次成功。因 $EX=p$，矩估计为 $\bar x=s/n$。似然为 $p^s(1-p)^{n-s}$；当 $0<s<n$，令对数导数 $s/p-(n-s)/(1-p)=0$，也得 $s/n$。全失败或全成功时在边界取得最大值。}
+{With $s$ successes in $n$ iid Bernoulli trials, moments gives $s/n$ because $EX=p$. The likelihood is $p^s(1-p)^{n-s}$. The log derivative gives the same estimate for $0<s<n$; zero or all successes gives a boundary maximum.}
+\pair{\textbf{追问：} 无偏说的是期望等于真值；相合说的是样本量增大时依概率趋近真值。似然只通过 $s$ 依赖数据，因此 $s$ 是充分统计量。}
+{\textbf{Follow-up:} Unbiasedness concerns expectation; consistency concerns convergence in probability as the sample grows. The likelihood depends on the data only through $s$, making the count sufficient.}
+
+\newpage
+\section*{2\quad 抽样分布与区间 | Sampling distributions and intervals}
+\topic{P1}{看目标，再看标准差知不知道}
+\pair{以下假设独立同分布的正态样本，$S^2$ 的分母为 $n-1$。用 $t$ 是因为以 $S$ 代替未知的 $\sigma$，不是单凭「样本小」。}
+{Assume an iid normal sample and use divisor $n-1$ in $S^2$. The exact $t$ pivot uses $S$ instead of unknown $\sigma$; small sample size alone does not justify it.}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{.43\linewidth}p{.53\linewidth}@{}}
+\hline
+目标 / Target & 枢轴量 / Pivot\\
+均值，$\sigma$ 已知 / Mean, known SD & $(\bar X-\mu)/(\sigma/\sqrt n)\sim N(0,1)$\\
+均值，$\sigma$ 未知 / Mean, unknown SD & $(\bar X-\mu)/(S/\sqrt n)\sim t_{n-1}$\\
+一个总体的方差 / One variance & $(n-1)S^2/\sigma^2\sim\chi^2_{n-1}$\\
+方差比，两个独立正态样本 / Ratio of two independent normal variances & $(S_1^2/S_2^2)/(\sigma_1^2/\sigma_2^2)\sim F_{n_1-1,n_2-1}$\\
+\hline
+\end{tabular}
+\topic{P1}{95\% 置信区间怎么解释？}
+\pair{未知方差的正态均值区间为 $\bar x\pm t_{n-1,0.975}s/\sqrt n$。95\% 是这种构造方法在重复抽样中的覆盖率，不是观测之后给固定参数赋一个 95\% 的概率。}
+{With unknown variance, use $\bar x\pm t_{n-1,0.975}s/\sqrt n$. The 95\% is the repeated-sampling coverage of the procedure, not a probability assigned to the fixed parameter after observing the interval.}
+\topic{P2}{为什么有 $n-1$？}
+\pair{减去样本均值后，残差之和为零，只有 $n-1$ 个自由方向。正态模型还保证 $\bar X$ 与 $S^2$ 独立，这是精确 $t$ 分布推导中的另一个关键条件。}
+{The residuals sum to zero, leaving $n-1$ free directions. Normal sampling also makes $\bar X$ and $S^2$ independent, another key step in deriving the exact $t$ law.}
+\topic{P2}{快速套一次}
+\pair{若 $n=16$、$\bar x=10$、$s=2$，标准误为 $0.5$，用 $t_{15}$ 的分位数，区间约为 $10\pm1.066$。先算标准误，再乘临界值。}
+{For $n=16$, $\bar x=10$, and $s=2$, the standard error is $0.5$. The $t_{15}$ quantile gives about $10\pm1.066$. Compute the standard error before multiplying by the critical value.}
+
+\newpage
+\section*{3\quad 假设检验 | Hypothesis testing}
+\topic{P1}{四步，不跳步}
+\begin{enumerate}
+\item 写 $H_0,H_1$，定单侧还是双侧。 / State the hypotheses and direction.
+\item 选统计量，说明它在 $H_0$ 下的分布。 / Give the statistic and its null distribution.
+\item 按检验的方向算 $p$ 值，与事先选定的 $\alpha$ 比较。 / Compare the tail probability with the preselected level.
+\item 用原问题的语言报告拒绝或不拒绝。 / Interpret the decision in context.
+\end{enumerate}
+\topic{P1}{一句话解释 $p$ 值}
+\pair{在原假设下，得到至少与当前结果一样极端的统计量值的概率；「极端」由检验规则确定。它不是 $H_0$ 为真的概率，也不衡量效果大小。}
+{Under the null, the p-value is the probability of a statistic at least as extreme as observed, according to the test rule. It is not the probability that the null is true and does not measure effect size.}
+\topic{P2}{两类错误与功效}
+\pair{第一类错误：原假设为真却拒绝，显著性水平 $\alpha$ 控制其概率。第二类错误：在指定备择为真时未拒绝，其概率为 $\beta$，功效为 $1-\beta$。}
+{Type I error is rejecting a true null; the level $\alpha$ controls its probability. Type II error is failing to reject under a specified alternative; its probability is $\beta$, and power is $1-\beta$.}
+\topic{P2}{怎样和置信区间对照？}
+\pair{同一模型、同一枢轴量下，反演水平 $\alpha$ 的双侧检验，未被拒绝的参数值组成对应的 $1-\alpha$ 区间。不能把单侧检验直接和双侧区间对照。}
+{Inverting the two-sided level-$\alpha$ test with the same model and pivot gives the corresponding $1-\alpha$ interval. Do not mechanically compare a one-sided test with a two-sided interval.}
+\topic{P3}{不在开场展开}
+详版查阅：贝叶斯估计、样本量和功效、似然比、拟合优度、列联表与非参数检验。/ Use the full notes for advanced methods and longer derivations.
+
+\newpage
+\section*{4\quad 从头练一道配对题 | One end-to-end paired example}
+\topic{P1}{先做差，再选方法}
+\pair{五台仪器各测两次，「后减前」得到 $(-1,0,1,2,3)$。假设差值独立同分布于同一正态总体。用五个差值做单样本推断，不把十个读数当独立样本。}
+{Measure five instruments before and after calibration. The after-minus-before differences are $(-1,0,1,2,3)$. Assume the five differences are iid normal. Work with the five differences, not ten independent readings.}
+\[
+\bar d=1,\qquad
+s_d^2=\frac{4+1+0+1+4}{4}=\frac52,\qquad
+\mathrm{SE}=\frac{s_d}{\sqrt5}=\frac1{\sqrt2}.
+\]
+\pair{检验 $H_0:\mu_d=0$ 对 $H_1:\mu_d\ne0$。统计量 $t=\sqrt2$，自由度为 $4$。双侧 5\% 的临界值为 $\pm2.776$，所以不拒绝。对应 95\% 区间约为 $[-0.96,2.96]$，包含零。证据不足，不是证明没有变化。}
+{For $H_0:\mu_d=0$ versus $H_1:\mu_d\ne0$, the statistic is $t=\sqrt2$ with four degrees of freedom. The two-sided 5\% critical values are $\pm2.776$, so do not reject. The matching 95\% interval is about $[-0.96,2.96]$ and includes zero. The evidence is insufficient; this is not proof of no change.}
+\topic{P1}{把答案压成三句英文}
+The data are paired, so I take one difference per instrument.
+Under the normal-difference model I use a one-sample $t$ statistic with four degrees of freedom.
+The interval includes zero, so I do not reject a zero mean difference at the five percent level.
+\topic{P2}{盖住答案，自测三句}
+\begin{enumerate}
+\item 为什么使用五个差值？ / Why use five differences?
+\item 为什么用 $t_4$ 而不是标准正态？ / Why $t_4$ rather than a standard normal?
+\item 不拒绝零差值，能不能说前后等效？ / Does failure to reject prove equivalence?
+\end{enumerate}
+\medskip
+\textbf{上场顺序：} 数据结构 $\to$ 统计量和条件 $\to$ 一句话结论。被问到哪一步，就展开哪一步。
+\end{document}
