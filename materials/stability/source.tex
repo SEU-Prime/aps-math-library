@@ -143,6 +143,25 @@ p(s)=(s+2)(s^2+1).
 \item \APS{若 $a,b,c>0$ 且 $ab=c$，第三行全零。此时直接因式分解为 $(s+a)(s^2+b)$，可见有一对纯虚根，因此也不是严格 Hurwitz。}{If $a,b,c>0$ and $ab=c$, the third row is all zero. The factorization $(s+a)(s^2+b)$ shows a purely imaginary pair, so the polynomial is not strictly Hurwitz.}
 \end{itemize}
 
+\Needspace{15\baselineskip}
+\Topic{劳斯判据：最终结果 / Routh results}
+\noindent 下表针对 $\dot x=Ax$。根数按左半平面、虚轴、右半平面的顺序列出，计重数。\\
+Root counts are given in the order left, on the imaginary axis, right, with multiplicities.
+\begin{center}\small
+\begin{tabular}{@{}lcc l@{}}
+\toprule
+特征多项式 / Polynomial & 变号 / Changes & 根数 / Counts & 结论 / Verdict\\
+\midrule
+$s^3+4s^2+5s+2$ & 0 & $(3,0,0)$ & 指数稳定 / Exponentially stable\\
+$s^4+3s+2$ & 2 & $(2,0,2)$ & 不稳定 / Unstable\\
+$s^3+2s^2+s+2$ & 0 & $(1,2,0)$ & 稳定但不渐近 / Stable, not asymptotic\\
+$s^3+2s^2+3s+4$ & 0 & $(3,0,0)$ & 指数稳定 / Exponentially stable\\
+$s^3+2s^2+s+4$ & 2 & $(1,0,2)$ & 不稳定 / Unstable\\
+\bottomrule
+\end{tabular}
+\end{center}
+\APS{四次式代入 $s=i\omega$ 得 $\omega^4+2+3i\omega$，实部恒正，无虚轴根。全零行例的根为 $-2,i,-i$。两个纯虚根都是单根，振荡不会放大，也不会衰减到零，所以原点是李亚普诺夫稳定的，但不是渐近稳定的。}{The quartic has no imaginary-axis roots because the real part at $i\omega$ is always positive. In the zero-row example, the roots are $-2,i,-i$. The imaginary roots are simple, so oscillations remain bounded but do not decay. The origin is Lyapunov stable, not asymptotically stable.}
+\APS{三次式 $s^3+as^2+bs+c$ 在 $a,b,c>0$ 时：$ab>c$ 则指数稳定；$ab=c$ 时根为 $-a,\pm i\sqrt b$，稳定但不渐近稳定；$ab<c$ 则首列符号为 $+,+,-,+$，有两个右半平面根，不稳定。}{For positive $a,b,c$, the cubic gives exponential stability if $ab>c$, persistent bounded oscillations if $ab=c$, and instability with two right-half-plane roots if $ab<c$.}
 \section{李亚普诺夫方程 | The Lyapunov equation}
 \Loc{教材定位：§3.5，矩阵二次型与例 1，印刷页 pp.~74--77。教材记号为 $C=A^{\mathsf T}B+BA$；本文用 $B=P,C=-Q$，这样需要验证的是 $P>0,Q>0$。}
 

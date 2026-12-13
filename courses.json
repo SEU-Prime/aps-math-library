@@ -300,7 +300,7 @@
     "group": "applied",
     "groupLabel": "计算与应用",
     "scope": "三项核心精简版：稳定性定义、劳斯判据、李亚普诺夫方程",
-    "pages": 7,
+    "pages": 8,
     "summary": "中英双语。用简单例子区分稳定、渐近稳定与指数稳定；逐行演示劳斯表，区分缺项补零、零主元和全零行；用二维线性系统逐项解李亚普诺夫方程并检验正定性。",
     "pdf": "materials/stability/stability-aps.pdf",
     "tex": "materials/stability/source.tex",
