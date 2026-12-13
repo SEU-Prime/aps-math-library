@@ -312,6 +312,21 @@ f\text{ measurable}
 \EN{Measurable functions are closed under the usual operations: sums, scalar multiples, products, absolute values, and pointwise maxima and minima remain measurable where defined. Suprema, infima, limit superiors, and limit inferiors of measurable sequences are measurable, so almost-everywhere limits are measurable when the measure is complete. The key is to translate value conditions into countable unions and intersections, for instance the set where the supremum exceeds a is the union of the sets where some term exceeds a.}
 \noindent\textbf{三种常用收敛方式。} 点态收敛要求对每个固定 $x$，$f_n(x)\to f(x)$；几乎处处收敛允许该结论在一个零测集上失败；一致收敛则要求定义域上最大的误差一起趋于零。依测度收敛从集合大小衡量误差：
 \FORMULA{点态、几乎处处与一致收敛}{pointwise, almost-everywhere, and uniform convergence}
+\phantomsection\label{aeoral}
+\noindent\textbf{P1 口试：什么是几乎处处收敛？ / What is almost everywhere convergence?}
+\APS{把 $x$ 固定，就得到一列数 $f_1(x),f_2(x),\ldots$。问它是否趋于指定的 $f(x)$。把所有没通过这个检查的点收集起来。如果这个集合的测度为零，就说 $f_n$ 几乎处处收敛到 $f$。}{I fix a point $x$ and look at the sequence of numbers $f_n(x)$. I ask whether it approaches $f(x)$. If the set of all points where this fails has measure zero, then $f_n$ converges to $f$ almost everywhere.}
+\noindent\textbf{严格定义 / Definition.} 对测度空间 $(X,\mathcal A,\mu)$ 上的实值可测函数 $f_n,f$，
+\[
+ f_n\to f\quad \mu\text{-a.e.}\quad\Longleftrightarrow\quad
+ \exists E\in\mathcal A,\ \mu(E)=0,\quad
+ \forall x\in X\setminus E,\quad \lim_{n\to\infty} f_n(x)=f(x).
+\]
+\APS{先排除一个固定的零测集 $E$，再逐点看极限。对任意误差 $\varepsilon>0$，从第几项起误差始终小于 $\varepsilon$，可以因点而异。}{For measurable real-valued functions, we remove one fixed null set. At every remaining point the sequence converges to the specified value. How far we have to go for a given accuracy may depend on the point.}
+\noindent\textbf{为什么不能直接说处处趋于零？ / Why not everywhere?}
+\APS{在带 Lebesgue 测度的 $[0,1]$ 上取 $f_n(x)=x^n$。当 $0\le x<1$ 时，反复乘以 $x$，结果趋于零；但在 $x=1$ 处，每一项都是 $1$。所以对目标函数 $f\equiv0$，例外集恰是 $\{1\}$，长度为零。注意：在 $1$ 处也有极限，只是极限不是零。}{On $[0,1]$ with Lebesgue measure, $x^n$ tends to zero for every $x<1$. At $1$ it stays at one. That single point has measure zero. So the sequence converges to zero almost everywhere, but not everywhere. At the exceptional point the limit exists; it is simply the wrong value.}
+\Needspace{9\baselineskip}\noindent\textbf{P2 追问：例外点只能有几个吗？ / Must there be only a few exceptions?}
+\APS{不是。若每个 $f_n$ 都在有理点取 $1$，在无理点取 $0$，则它们在 $[0,1]$ 上仍几乎处处趋于零。有理点无限且稠密，但可数，每个单点长度为零，因此并集仍是零测集。}{No. Suppose every function is one at rational points and zero elsewhere. The sequence still converges to zero almost everywhere. The rationals are dense but countable, so they form a countable union of sets of measure zero.}
+
 \[
 \begin{aligned}
 &f_n\to f\text{ pointwise}: &&\forall x,\ f_n(x)\to f(x),\\
