@@ -112,14 +112,79 @@ f(x_1,\ldots,x_n)=0\ \Longleftrightarrow\
 \EX{单摆周期 $t$ 可能依赖 $l,m,g$。四个变量、量纲矩阵秩 $3$，故只有 $1$ 个无量纲组合。令 $\Pi=t\,l^am^bg^c$，比较量纲得 $c=1/2$、$a=-1/2$、$b=0$，故 $t\sqrt{g/l}$ 为常数，即 $t=C\sqrt{l/g}$；小角度时 $C=2\pi$，$l=1$ 米、$g=9.8$ 米/秒$^2$ 给出 $t\approx2.01$ 秒。质量指数为零，说明周期与摆球质量无关；常数 $C=2\pi$ 仍需力学方程确定。}{The pendulum period $t$ may depend on $l,m,g$. There are four variables and the dimension matrix has rank $3$, so only one dimensionless group exists. Setting $\Pi=t\,l^am^bg^c$ and matching dimensions gives $c=1/2$, $a=-1/2$, $b=0$, so $t\sqrt{g/l}$ is constant and $t=C\sqrt{l/g}$; for small angles $C=2\pi$, and $l=1$ m with $g=9.8$ m/s$^2$ gives $t\approx2.01$ s. The zero exponent of $m$ shows independence from the bob mass, while $C=2\pi$ still requires mechanics.}
 
 \subsection{层次分析法（AHP）| Analytic hierarchy process}
-按课程课件《3.4 层次分析法》，先建立目标层、准则层与方案层。层次单排序用成对比较构造正互反判断矩阵 $A=(a_{ij})$（$a_{ii}=1$、$a_{ij}>0$、$a_{ji}=1/a_{ij}$）；求最大特征值对应的正特征向量并归一化为权重；层次总排序把各准则下的局部权重按上层权重合成。单排序和总排序分别检查一致性：
-\FORMULA{AHP 一致性指标与一致性比率}{AHP consistency index and consistency ratio}
+\noindent\textbf{P1 定义：为什么不用一个指标直接选？ / Why use AHP?}
+\APS{层次分析法是一种多准则决策方法。它把一个复杂的选择拆成层次，每次只比较同一上级目标下的两个因素，把相对偏好转成权重，再合成方案的总分。它适合多个标准相互冲突、又不容易用同一单位衡量的问题。}{The analytic hierarchy process is a method for making decisions with several criteria. I break a decision into levels, compare two items at a time under the same parent, and convert these judgments into weights. Then I combine the weights to rank the alternatives. It helps when the criteria conflict and have different units.}
+\noindent\textbf{1. 建层次：究竟在比较什么？ / Build the hierarchy}
+\APS{假设我要在两套住处中选一套。甲离学校近，乙租金低、环境安静。我不能把分钟、元和安静程度直接相加。先排除超过预算的住处，再对可行方案做三层比较。}{I need to choose between two apartments. A is closer to campus. B is cheaper and quieter. I cannot simply add minutes, money and quietness. I first rule out any apartment over my budget, then compare the feasible options at three levels.}
+\begin{center}\small
+\begin{tabular}{lll}
+\hline
+层次 / Level & 内容 / Items & 回答的问题 / Question\\ \hline
+目标 / Goal & 选住处 / Choose a home & 我要决定什么？ / What is the decision?\\
+准则 / Criteria & 通勤、租金、安静程度 & 哪项更重要？ / What matters more?\\
+ & Commute, rent, quietness & \\
+方案 / Alternatives & 甲、乙 / A and B & 按这一项谁更好？ / Which is better here?\\ \hline
+\end{tabular}
+\end{center}
+\APS{注意两类问题不同：“通勤和租金哪个更重要？”问的是我的偏好；“只看租金，哪套更好？”问的是方案表现。前者决定租金占多少权重，后者决定这部分权重怎样分给甲和乙。}{There are two different questions. How much do I care about rent compared with commuting? Which apartment is better on rent alone? The first sets the weight of rent. The second divides that weight between A and B.}
+\noindent\textbf{2. 两两比较：矩阵中的数字从哪里来？ / Pairwise judgments}
+\APS{固定行列顺序为通勤、租金、安静程度。$a_{ij}$ 表示第 $i$ 项相对第 $j$ 项的重要性。尺度 $1,3,5,7,9$ 依次表示同等、中等、强烈、很强、极端偏好；$2,4,6,8$ 为中间值。反向比较取倒数，自己与自己比较为 $1$。}{Use the same order for rows and columns: commute, rent and quietness. Entry $a_{ij}$ compares the row with the column. The values 1, 3, 5, 7 and 9 mean equal, moderate, strong, very strong and extreme preference. Even numbers are intermediate. Reverse comparisons use reciprocals, and diagonal entries are one.}
 \[
-CI=\frac{\lambda_{\max}-n}{n-1},\qquad CR=\frac{CI}{RI},
+ A=\begin{pmatrix}1&2&4\\1/2&1&2\\1/4&1/2&1\end{pmatrix}.
 \]
-$n=3,4,5,6,7,8,9$ 时 $RI=0.58$、$0.90$、$1.12$、$1.24$、$1.32$、$1.41$、$1.45$，$RI>0$ 时，用 $CR<0.1$ 判断是否通过一致性检验。一阶和二阶正互反判断矩阵自动一致，此时 $RI=0$，无需用 $CI/RI$。总排序的组合一致性为 $CI_{\rm tot}=\sum_kw_kCI_k$、$RI_{\rm tot}=\sum_kw_kRI_k$，要求 $CR_{\rm tot}<0.1$。$1$--$9$ 尺度把“同等重要”到“极端重要”量化为奇数，偶数取折中。AHP 兼顾定量与定性，但判断主观、方案增减可能逆序，必须报告 $CR$。一致矩阵满足 $a_{ij}a_{jk}=a_{ik}$，此时 $\lambda_{\max}=n$、$CI=0$；一般矩阵的 Perron 根 $\lambda_{\max}\ge n$，$CI$ 衡量偏离程度。
-\EN{Build the goal, criteria and alternative layers; form a positive reciprocal pairwise comparison matrix; take the normalized positive eigenvector of the largest eigenvalue as weights; aggregate layer by layer and check consistency with the formulas above. For $n=3,\ldots,9$, $RI=0.58$, $0.90$, $1.12$, $1.24$, $1.32$, $1.41$ and $1.45$, and $CR<0.1$ is acceptable. The overall consistency ratio weights the local $CI$ and $RI$ and again requires $CR_{\rm tot}<0.1$. The $1$--$9$ scale encodes judgments from equal to extreme importance; a consistent matrix has $\lambda_{\max}=n$ and any normalized column as weights, while generally $\lambda_{\max}\ge n$. AHP handles quantitative and qualitative criteria, but judgments are subjective and rank reversal is possible, so $CR$ must be reported.}
-\READ{“The consistency index is lambda max minus n, divided by n minus one. The consistency ratio is the consistency index divided by the random index.”}
+\APS{这里我给通勤相对租金打 $2$，租金相对安静打 $2$，通勤相对安静打 $4$。这些数表示判断中的重要性之比，不是说通勤时间是租金的两倍。三个准则只需独立回答三次；一般 $n$ 项需要 $n(n-1)/2$ 次。}{I rate commuting twice as important as rent, and rent twice as important as quietness. I rate commuting four times as important as quietness. These are preference ratios, not ratios of physical units. Three criteria need only three judgments; in general we need $n(n-1)/2$.}
+
+\noindent\textbf{3. 层次单排序：为什么要算特征向量？ / Why an eigenvector?}
+\APS{单排序是在同一上级目标下求各项的相对权重。假设判断完全一致，背后就有一组正权重，使 $a_{ij}=w_i/w_j$。例如，已知租金权重是安静的两倍，通勤又是租金的两倍，三者之比就是 $4:2:1$。除以总和 $7$ 即可归一化。}{Local priorities describe the relative weights under one parent. If the comparisons are perfectly consistent, each entry is the ratio of two underlying weights. Here the ratios imply $4:2:1$. Dividing by seven makes the weights sum to one.}
+\[
+ (Aw)_i=\sum_{j=1}^{n}\frac{w_i}{w_j}w_j=nw_i,\qquad
+ w=\frac17(4,2,1)^{\mathsf T},\qquad Aw=3w .
+\]
+\APS{这说明特征向量不是额外猜出来的：每一列都给出了同一组比例。判断不完全一致时，各列归一化后可能不同。经典 AHP 取最大特征值对应的正特征向量，再除以分量总和，得到一组综合权重。}{The eigenvector arises because every column encodes the same proportions in the consistent case. With imperfect judgments the normalized columns can disagree. Classical AHP uses the positive eigenvector associated with the largest eigenvalue and normalizes it to sum to one.}
+
+\noindent\textbf{4. 一致性检验：判断有没有互相矛盾？ / Are the judgments coherent?}
+\APS{互反只保证反过来问时答案相符。完全一致还要求经过第三项比较也不矛盾，即 $a_{ij}a_{jk}=a_{ik}$。如果把上例的 $4$ 改成 $1$，同时把 $1/4$ 改成 $1$，矩阵仍互反，却同时声称通勤与安静同等重要、又间接给出了 $2\times2=4$。}{Reciprocity checks the same pair in reverse. Perfect consistency also requires indirect and direct comparisons to agree. If I replace both 4 and its reciprocal by 1, the matrix remains reciprocal, but I now say commute and quietness are equally important while the indirect comparison implies a ratio of four.}
+\[
+ CI=\frac{\lambda_{\max}-n}{n-1},\qquad CR=\frac{CI}{RI}.
+\]
+\APS{$n$ 是本次比较的项目数。正互反矩阵满足 $\lambda_{\max}\ge n$，等号对应完全一致。$CI$ 是一致性指标，衡量偏离程度；$RI$ 是同阶随机互反矩阵的平均一致性指标；$CR$ 是二者的比值。它不是判断出错的概率。}{Here $n$ counts the items being compared. For a positive reciprocal matrix the largest eigenvalue is at least $n$, with equality for perfect consistency. The consistency index measures the departure. The random index is the average index for random reciprocal matrices of the same size. Their ratio is not an error probability.}
+\begin{center}\small
+\begin{tabular}{c|rrrrrrr}
+$n$ &3&4&5&6&7&8&9\\ \hline
+$RI$ &0.58&0.90&1.12&1.24&1.32&1.41&1.45
+\end{tabular}
+\end{center}
+\APS{原矩阵的 $\lambda_{\max}=3$，所以 $CI=CR=0$。改动后 $\lambda_{\max}\approx3.2174$，$CI\approx0.1087$，$CR\approx0.1874$，超过课件常用的 $0.10$ 阈值。应回头核对这三次比较的理由，而不是为了通过检验随意改数。}{The original matrix has zero inconsistency. After the change the largest eigenvalue is about 3.2174, giving a consistency index of 0.1087 and a ratio of about 0.1874. This fails the usual $CR<0.10$ rule. I would revisit the reasons for the comparisons rather than adjust numbers just to pass.}
+\READ{The consistency index is lambda max minus n, divided by n minus one. The consistency ratio is the consistency index divided by the random index.}
+
+\noindent\textbf{5. 层次总排序：两套住处到底选哪套？ / Which apartment wins?}
+\APS{现在一次只看一项准则。只考虑通勤，我对甲和乙的偏好比是 $3:1$；只考虑租金和只考虑安静时，分别都是 $1:3$。以通勤为例，比较矩阵及归一化权重为}{Now I compare A with B on one criterion at a time. For commuting I prefer A by three to one. For both affordability and quietness I prefer B by three to one. For commuting the matrix and normalized weights are}
+\[
+ B_C=\begin{pmatrix}1&3\\1/3&1\end{pmatrix},\qquad
+ v_C=\begin{pmatrix}3/4\\1/4\end{pmatrix}.
+\]
+\APS{把三组局部权重按列排好，每列和为 $1$。每一行对应一套住处。第 $i$ 套的综合得分为 $S_i=\sum_k v_{ik}w_k$，其中 $v_{ik}$ 表示它在第 $k$ 项准则下的局部权重。}{Each column contains local priorities for one criterion and sums to one. Each row represents one apartment. To get its overall score, I multiply each local priority by its criterion weight and add the contributions.}
+\[
+ \begin{pmatrix}S_A\\S_B\end{pmatrix}
+ =\underbrace{\begin{pmatrix}3/4&1/4&1/4\\1/4&3/4&3/4\end{pmatrix}}_{\text{commute, rent, quietness}}
+ \begin{pmatrix}4/7\\2/7\\1/7\end{pmatrix}
+ =\begin{pmatrix}15/28\\13/28\end{pmatrix}.
+\]
+\APS{甲的得分是 $(3\times4+1\times2+1\times1)/28=15/28$，约 $0.536$；乙约 $0.464$。乙赢了两项，甲却排第一，因为通勤一个指标的权重超过其他两项之和。这里的分数是相对优先度，不是选对的概率。}{A scores about 0.536 and B about 0.464. B wins on two criteria, but A wins overall because commuting outweighs the other two criteria combined. These scores measure relative preference, not the probability of making the right choice.}
+
+\newpage
+\noindent\textbf{P2 如果偏好变了，结论还成立吗？ / Sensitivity to preferences}
+\APS{保持方案局部权重不变，让通勤权重为 $t$，其余两项合计 $1-t$。甲的得分是 $0.75t+0.25(1-t)$，乙是 $0.25t+0.75(1-t)$。两者之差为 $t-0.5$。所以通勤权重大于一半才选甲，等于一半打平，小于一半选乙。}{Keep the local preferences fixed and let commuting have weight $t$. The score difference is $t-0.5$. A wins only when commuting has more than half the weight. At half the options tie; below half B wins. This tells me exactly when the recommendation changes.}
+\noindent\textbf{P2 总排序如何检查？ / Overall consistency}
+\APS{把各准则下方案矩阵的指标加权后再相除，不是直接平均各个 $CR$。一阶和二阶正互反矩阵自动一致。本例每项只有两套住处，$RI_k=0$，不计算 $0/0$；上层三阶准则矩阵仍须单独检查。}{Weight the local indices before dividing; do not simply average the ratios. Positive reciprocal matrices of order one or two are automatically consistent. Our two-option matrices have zero random indices, so no overall ratio is needed for that level. The three-criterion matrix still needs its own check.}
+\[
+ CI_{\rm tot}=\sum_k w_k CI_k,\quad RI_{\rm tot}=\sum_k w_k RI_k,\quad
+ CR_{\rm tot}=\frac{CI_{\rm tot}}{RI_{\rm tot}}<0.10\quad(RI_{\rm tot}>0).
+\]
+\noindent\textbf{P1 面试收尾 / Interview answer}
+\APS{我用 AHP 把“哪套住处最好”拆成几个更容易回答的问题。先判断我重视什么，再分别比较两套住处。我检查判断是否自洽，最后做加权求和。结果推荐甲，但只有在通勤占一半以上权重时才成立。一致不代表客观，增减方案也可能改变排名。}{I used AHP to split a difficult choice into simpler comparisons. I decided what mattered to me, compared the apartments on each criterion, checked consistency and combined the scores. I would choose A, but only if commuting carries more than half the weight. Consistency does not remove subjectivity, and changing the set of alternatives can change the ranking.}
+
+\noindent\textbf{P3 课件模拟题 / Mock exam}
 \EX{模拟试卷算例：$5$ 个准则的判断矩阵 $\lambda_{\max}=5.0976$，权重依次为 $0.2863$、$0.4809$、$0.0485$、$0.0685$、$0.1157$，故 $CI=0.0244$、$CR=0.0244/1.12=0.0218<0.1$，通过。$3$ 个方案对 $5$ 个准则的 $\lambda_{\max}$ 为 $3.0092$、$3.0092$、$3.1078$、$3.0092$、$3.0092$，局部权重按列组成 $W^{(3)}$；总权重 $W^{(3)}W^{(2)}\approx(0.4362,0.2892,0.2745)^{\mathsf T}$，$P_1$ 最优。组合一致性 $CI_{\rm tot}\approx0.00699$、$CR_{\rm tot}=0.00699/0.58=0.0121<0.1$，总排序通过。}{A mock-exam example: the $5\times5$ criteria matrix has $\lambda_{\max}=5.0976$ and weights $0.2863$, $0.4809$, $0.0485$, $0.0685$, $0.1157$, so $CI=0.0244$ and $CR=0.0218<0.1$. The five $3\times3$ alternative matrices have $\lambda_{\max}=3.0092$, $3.0092$, $3.1078$, $3.0092$, $3.0092$, with local weights as columns of $W^{(3)}$; the overall weights are $W^{(3)}W^{(2)}\approx(0.4362,0.2892,0.2745)^{\mathsf T}$, so $P_1$ ranks first. Overall consistency gives $CI_{\rm tot}\approx0.00699$ and $CR_{\rm tot}=0.0121<0.1$, which passes.}
 \ASK{AHP 为什么要做一致性检验？}{Why does AHP require a consistency check?}{成对比较来自人的判断，可能互相矛盾；一致性比率衡量判断矩阵偏离传递一致性的程度，过大时应复查比较值。}{Pairwise comparisons are human judgments and may contradict one another; the consistency ratio measures departure from transitive consistency, and a large value calls for reviewing the comparisons.}
 

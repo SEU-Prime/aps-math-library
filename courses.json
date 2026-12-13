@@ -188,7 +188,7 @@
     "group": "applied",
     "groupLabel": "计算与应用",
     "scope": "数学建模与数学实验课件",
-    "pages": 24,
+    "pages": 27,
     "summary": "建模流程与初等模型、量纲分析与 AHP、拟合/插值/求根、人口与药动学、传染病 SIR/SEIR、生态与 Leslie 矩阵、差分与 Markov 链、优化/变分/图论、随机与更换策略；配完整算例与术语表。",
     "pdf": "materials/mathematical-modeling/mathematical-modeling-aps.pdf",
     "tex": "materials/mathematical-modeling/source.tex",
