@@ -84,6 +84,41 @@ $\dot x=x$ & $x(t)=x_0e^\tau$ & 不稳定；任意小的非零初值最终越过
 \Loc{教材衔接：§3.5，定理 3.11 给出常系数线性系统的特征值判据。以下劳斯表是计算这个判据的方法，按控制课程资料补充；缺项例取自你粘贴的笔记并重新验算。}
 \APS{对 $\dot x=Ax$，若 $p(s)=\det(sI-A)$ 的根全满足 $\operatorname{Re}s<0$，则 $A$ 称 Hurwitz，原点全局指数稳定。只要有一个根实部 $>0$，原点就不稳定。若没有右半平面根，但出现零根或纯虚根，原点\textbf{不渐近稳定}；若还要分“稳定”与“不稳定”，需检查这些虚轴特征值的 Jordan 块是否都为一阶。劳斯表的首列变号数用来计数\textbf{开右半平面}根（含重数），不是直接在数虚轴根。}{Strictly negative real parts make $A$ Hurwitz; the origin is globally exponentially stable. Any positive real part implies instability. If there are no right-half-plane roots but roots on the imaginary axis, asymptotic stability fails and ordinary stability requires checking that the corresponding Jordan blocks have size one. Routh sign changes count roots strictly in the right half-plane, with multiplicity.}
 
+\clearpage
+\subsection{劳斯判据的理论依据 | Why the Routh criterion works}
+\Topic{P1 为什么看根的实部？ / Why does the real part matter?}
+\APS{考虑有限维连续时间实线性系统 $\dot x=Ax$，$A$ 为常矩阵。若 $Av=\lambda v$，沿特征向量的解为 $e^{\lambda t}v$。写 $\lambda=\sigma+i\omega$，则}{Consider a finite-dimensional continuous-time system with a constant real matrix. An eigenvector $v$ gives a solution $e^{\lambda t}v$. Writing the eigenvalue as $\sigma+i\omega$ separates growth from oscillation:}
+\[
+e^{(\sigma+i\omega)t}=e^{\sigma t}(\cos\omega t+i\sin\omega t).
+\]
+\APS{虚部决定振荡频率，实部决定振幅的包络。实部为负，振幅衰减；为正，振幅增长。即使矩阵不可对角化，负指数也能压过 Jordan 块带来的多项式因子。因此，所有特征值实部严格为负，是原点指数稳定的充要条件。}{The imaginary part sets the oscillation frequency. The real part controls the amplitude: negative means decay and positive means growth. Even for a non-diagonalizable matrix, exponential decay dominates the polynomial factors from Jordan blocks. The origin is exponentially stable if and only if every eigenvalue has negative real part.}
+\Topic{P1 定理到底说了什么？ / What does the theorem say?}
+\APS{设 $p(s)=a_ns^n+\cdots+a_0$ 为实系数特征多项式，$a_n>0$。在常规情形下（无虚轴根，递推主元均非零），从 $s^n$ 到 $s^0$ 依次记首列为 $r_n,\ldots,r_0$。劳斯定理给出的是根的精确计数，而不只是一个稳定性测试：}{Let $p$ be a real characteristic polynomial with positive leading coefficient. In the regular case, with no imaginary-axis roots or zero pivots, read the first column from top to bottom. The theorem gives an exact root count, not just a yes-or-no stability test:}
+\[
+\underbrace{N_+}_{\operatorname{Re}s>0}
+=\#\{k\in\{1,\ldots,n\}:r_k r_{k-1}<0\}.
+\]
+\APS{相邻两项异号就记一次，正变负、负变正都算。右半平面根按重数计。因为第一项为正，在上述条件下，首列全正等价于全部根都在开左半平面。注意数的是劳斯表首列，不是原多项式的系数。}{Count every reversal of sign between adjacent entries, in either direction. This counts open right-half-plane roots with multiplicity. Since the column starts positive, all its entries are positive if and only if every root lies in the open left half-plane under these assumptions. We count signs in the table, not in the original coefficient list.}
+
+\Topic{P2 为什么首列能反映根的位置？ / Why does the first column encode root locations?}
+\APS{先看几何原理。假定没有虚轴根，让 $s=i\omega$ 从虚轴下端走到上端。把 $p(i\omega)$ 分解为常数与各个因子 $i\omega-\lambda_j$ 的乘积。每个因子是从根 $\lambda_j$ 指向虚轴上移动点的向量。根在左边时，向量连续逆时针转过 $\pi$；根在右边时，顺时针转过 $\pi$。乘积的连续辐角变化等于各因子变化之和。}{Assume no root lies on the imaginary axis. Move $i\omega$ up the axis. Each factor $i\omega-\lambda_j$ is an arrow from a root to the moving point. A left-half-plane root contributes a counterclockwise half-turn, a right-half-plane root a clockwise half-turn. The continuous changes in angle add when we multiply the factors.}
+\[
+\Delta_{\omega=-\infty}^{+\infty}\arg p(i\omega)
+=\pi(N_--N_+)=\pi(n-2N_+).
+\]
+\APS{例如三次式若三个根都在左边，总转角为 $3\pi$；若有两个根在右边，就变成 $-\pi$。这里要跟踪连续转角，不能只比较两个端点的主辐角。}{For a cubic, three left-half-plane roots give a total turn of $3\pi$. Two right-half-plane roots reduce it to $-\pi$. We must track the continuous angle, not just the principal angles at the endpoints.}
+\APS{再看代数联系。将 $p(i\omega)$ 写成实部加 $i$ 倍虚部，偶次幂进入实部，奇次幂进入虚部。这就是前两行隔项取系数的原因。劳斯递推把这两组多项式逐次消去最高次项。严格证明用柯西指数把实部与虚部之比的有向跳跃和辐角变化联系起来，再用带符号的余式序列计算指数，得到首列变号公式。这是证明思路，不是把每次变号对应到某个具体的根。}{Even powers contribute to the real part of $p(i\omega)$ and odd powers to the imaginary part. This explains the alternating coefficients in the first two rows. Routh elimination cancels successive leading terms. A full proof uses the Cauchy index to relate directed jumps of a ratio of the two parts to the change in angle, then evaluates the index using signed remainders. This explains the count, not the location of each individual root.}
+
+\Topic{P2 为什么零次变号还要检查虚轴？ / Why check the imaginary axis separately?}
+\APS{虚轴上有根时，$p(i\omega)$ 会经过原点，辐角在该点没有定义。即使排除了右半平面根，也只排除了指数增长。单纯的纯虚模态可持续振荡；若虚轴特征值有非平凡 Jordan 块，还会出现 $t e^{i\omega t}$ 这样的无界项。}{At an imaginary-axis root, the curve passes through zero and its angle is undefined. Ruling out right-half-plane roots rules out exponential growth, not persistent oscillation. A nontrivial Jordan block on the axis can even produce an unbounded term such as $t e^{i\omega t}$.}
+\[
+ A_1=\begin{pmatrix}0&0\\0&0\end{pmatrix},\qquad
+ A_2=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+ p_1(s)=p_2(s)=s^2 .
+\]
+\APS{第一个系统的解保持初值，稳定但不渐近稳定。第二个系统满足 $x_1(t)=x_1(0)+t x_2(0)$，再小的非零 $x_2(0)$ 也能使轨线跑远，因此不稳定。两者特征多项式完全相同。这说明只凭系数不能判定重虚轴根对应的 Jordan 块结构。}{The first system stays at its initial state. It is stable but not asymptotically stable. In the second, $x_1$ grows linearly for any nonzero initial $x_2$, however small. It is unstable. The same characteristic polynomial cannot distinguish these Jordan structures.}
+\Topic{P1 面试时怎么概括？ / How would you explain it in an interview?}
+\APS{我用劳斯判据，是因为判断稳定性只需要知道根在哪一边，不一定需要把根求出来。我从特征多项式的系数构造劳斯表，处理特殊行后数第一列的变号次数。这告诉我有多少根在右半平面。只要有一个，系统就不稳定。若没有，我还要排除虚轴根，才能断定指数稳定。}{I use the Routh criterion because I need to know which side the roots lie on, not their exact values. I build the table from the coefficients, handle special rows and count sign changes in the first column. That tells me how many roots are in the right half-plane. Even one makes the system unstable. If there are none, I still check for roots on the imaginary axis before concluding exponential stability.}
 \subsection{一般计算步骤：先按幂次填两行，再递推 | Routh table: fill the first two rows and apply the recurrence}
 \APS{写 $p(s)=a_ns^n+a_{n-1}s^{n-1}+\cdots+a_1s+a_0$，先保证 $a_n>0$（必要时整体乘 $-1$）。\textbf{任何缺项都在原位置填 $0$，不能把后续系数向左挪。}若 $a_0=0$，先提取 $s$ 的最高公共幂，记下零根；此时已经不是严格 Hurwitz，再按需要检查剩余因子。}{Normalize the leading coefficient to be positive. Insert a zero for each missing power without shifting the coefficients. If the constant coefficient vanishes, factor out the zero roots first; strict Hurwitz stability is already ruled out.}
 \FORMULA{劳斯表前两行及下一行}{First two Routh rows and the recurrence}
