@@ -174,7 +174,7 @@
     "group": "applied",
     "groupLabel": "计算与应用",
     "scope": "课程讲义与 APS 口试重点",
-    "pages": 26,
+    "pages": 29,
     "summary": "误差与浮点、非线性方程迭代（二分/Newton/割线/收敛阶）、线性方程组（LU/迭代/条件数）、插值与样条、数值积分与 Romberg、ODE 数值解与稳定性、幂法；配数值表、误差分析与术语表。",
     "pdf": "materials/numerical-analysis/numerical-analysis-aps.pdf",
     "tex": "materials/numerical-analysis/source.tex",

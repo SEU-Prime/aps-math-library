@@ -188,7 +188,37 @@ U=\begin{pmatrix}2&1&-1\\0&0.5&0.5\\0&0&-1\end{pmatrix};
 \APS{追赶法（三对角）：对 $a_ix_{i-1}+b_ix_i+c_ix_{i+1}=d_i$，令 $c_1'=c_1/b_1$、$d_1'=d_1/b_1$，
 $c_i'=c_i/(b_i-a_ic_{i-1}')$、$d_i'=(d_i-a_id_{i-1}')/(b_i-a_ic_{i-1}')$（$i\ge2$），再由 $x_n=d_n'$、$x_i=d_i'-c_i'x_{i+1}$ 回代，计算量与存储均为 $O(n)$；严格对角占优时无需选主元。例：三对角矩阵 $\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}$、$d=(1,0,0)^{\mathsf T}$ 得 $c'=(-1/2,-2/3,0)$、$d'=(1/2,1/3,1/4)$、$x=(3/4,1/2,1/4)^{\mathsf T}$。}{Thomas algorithm for tridiagonal systems: eliminate and back-substitute with the recurrences shown; cost and storage are $O(n)$, and no pivoting is needed under strict diagonal dominance. For the tridiagonal matrix and $d=(1,0,0)^{\mathsf T}$, $c'=(-1/2,-2/3,0)$, $d'=(1/2,1/3,1/4)$, $x=(3/4,1/2,1/4)^{\mathsf T}$.}
 
-\noindent\textbf{迭代法。} 采用 $A=D-L-U$ 的符号约定，其中 $D$ 为对角部分，$L$、$U$ 分别为严格下、上三角部分的\emph{负值}。于是
+\noindent\textbf{迭代法。P1 为什么拆矩阵？ / Why split the matrix?}
+\APS{直解 $Ax=b$ 时，消元可能把原先为零的位置变成非零，称为填充。对大型稀疏系统，这可能很占内存。迭代法从猜测出发，看它代回方程差多少，再用一个容易求解的系统修正它。每轮只需处理非零项，但轮数可能很多，甚至不收敛。}{Elimination can turn zeros into nonzero entries. This fill-in can be costly for a large sparse system. Instead, I start with a guess, check how far it is from satisfying the equations and solve a simpler system for a correction. Each sweep can work with just the nonzero entries, but convergence is not automatic.}
+\APS{写 $A=M-N$，其中 $M$ 可逆且易解。把难处理的部分移到右边，用旧值估计它。两边减去 $Mx^{(k)}$，就能看清这一轮在修正什么。}{Write $A=M-N$ with $M$ nonsingular and easy to solve with. Use the old estimate on the right. Subtracting $Mx^{(k)}$ reveals the correction.}
+\[
+ Mx^{(k+1)}=Nx^{(k)}+b\quad\Longleftrightarrow\quad
+ M(x^{(k+1)}-x^{(k)})=\underbrace{b-Ax^{(k)}}_{\text{residual }r^{(k)}} .
+\]
+\APS{当新旧值完全相同，残差为零，所以不动点正是原方程的解。取 $M=A$ 虽然一步就能解出，却回到了原来的难题。选对角或三角矩阵，是在每轮成本和收敛速度之间取舍。}{If the estimate stays exactly the same, the residual is zero. Thus fixed points are precisely solutions of the original system. Taking $M=A$ would solve it in one step, but that step is the original problem. Diagonal and triangular choices balance cost per sweep against convergence speed.}
+\noindent\textbf{为什么用减号？ / Why the minus signs?}
+\APS{假设对角元非零。$D$ 保留对角元，$L,U$ 分别取严格下、上三角部分的相反数。负号只是记号约定，移项后得到 $Dx=(L+U)x+b$。}{Assume nonzero diagonal entries. Keep the diagonal in $D$ and negate the strictly lower and upper parts to form $L$ and $U$. This is a sign convention, not a convergence condition. It gives $Dx=(L+U)x+b$.}
+\[
+ \underbrace{\begin{pmatrix}4&1\\2&3\end{pmatrix}}_A=
+ \underbrace{\begin{pmatrix}4&0\\0&3\end{pmatrix}}_D-
+ \underbrace{\begin{pmatrix}0&0\\-2&0\end{pmatrix}}_L-
+ \underbrace{\begin{pmatrix}0&-1\\0&0\end{pmatrix}}_U .
+\]
+\newpage
+\noindent\textbf{P1 同一组方程，为什么第一轮结果不同？ / One system, three updates}
+\APS{取 $b=(5,5)^{\mathsf T}$，从 $(0,0)$ 出发。真解 $(1,1)$ 只用来核对。把两行各自解出一个未知数：}{Take $b=(5,5)^{\mathsf T}$ and start at zero. Use the exact solution $(1,1)$ only as a check. Isolate one unknown in each equation:}
+\[
+ 4x_1+x_2=5,\quad 2x_1+3x_2=5
+ \quad\Longrightarrow\quad x_1=\frac{5-x_2}{4},\qquad x_2=\frac{5-2x_1}{3}.
+\]
+\APS{\textbf{Jacobi：} 取 $M=D$。两行都读旧值，第一轮得到 $(5/4,5/3)$。第二行不用等第一行，适合并行，但下一轮才能用上新的 $x_1$。$D^{-1}$ 仅表示逐行除以对角元。}{Jacobi uses the old vector in both rows, giving $(5/4,5/3)$. The rows can run in parallel, but the second row cannot use the new first component until the next sweep. Applying $D^{-1}$ simply means dividing by the diagonal entries.}
+\APS{\textbf{Gauss--Seidel：} 第一行得到 $5/4$，第二行马上代入，得 $(5-2\cdot5/4)/3=5/6$。第 $i$ 行计算时，$j<i$ 的分量已更新，留在左边；$j>i$ 的还没更新，放在右边。所以 $M=D-L$ 是下三角矩阵，每轮只需前代。}{Gauss--Seidel uses $5/4$ immediately, giving $5/6$ in the second row. Earlier components already have new values, while later ones still have old values. This gives a lower triangular system with $M=D-L$, solved by forward substitution.}
+\APS{\textbf{SOR：} 用本轮前面已松弛过的分量算出候选值 $\hat x_i$。乘以 $\omega$ 的是修正量，不是整个候选值。}{Successive over-relaxation uses the already relaxed earlier components to form a candidate. Scale the proposed correction, not the whole candidate.}
+\[
+ x_i^{(k+1)}=x_i^{(k)}+\omega(\hat x_i-x_i^{(k)}),\quad
+ \hat x_i=\frac{b_i-\sum_{j<i}a_{ij}x_j^{(k+1)}-\sum_{j>i}a_{ij}x_j^{(k)}}{a_{ii}}.
+\]
+\APS{取 $\omega=1.2$，第一项为 $1.2(5/4)=1.5$，第二项为 $1.2(5-2\cdot1.5)/3=0.8$。$\omega=1$ 就是 Gauss--Seidel；$0<\omega<1$ 只走一部分，$\omega>1$ 越过候选值，可能加速也可能走过头。将上式乘以 $a_{ii}$，把新值移到左侧，逐行合并即得 SOR 格式。}{With $\omega=1.2$ the first update gives 1.5, and using 1.5 in the second row gives 0.8 after relaxation. A factor of one recovers Gauss--Seidel. A smaller positive factor damps the step. A larger one extrapolates and may accelerate convergence or overshoot. Multiply by $a_{ii}$ and collect new values on the left to obtain the SOR formula.}
 \FORMULA{Jacobi、Gauss--Seidel 与 SOR 迭代格式}{Jacobi, Gauss--Seidel, and SOR iteration schemes}
 \[
 \begin{aligned}
@@ -198,9 +228,32 @@ $c_i'=c_i/(b_i-a_ic_{i-1}')$、$d_i'=(d_i-a_id_{i-1}')/(b_i-a_ic_{i-1}')$（$i\g
 =\big[(1-\omega)D+\omega U\big]x^{(k)}+\omega b.
 \end{aligned}
 \]
-Jacobi 的整步都使用旧向量；Gauss--Seidel 一旦算出新分量就立刻使用；SOR 再以 $\omega$ 调整更新幅度。一般线性迭代 $x^{(k+1)}=Bx^{(k)}+c$ 对任意初值收敛到唯一不动点的充要条件为 $\rho(B)<1$；$A$ 严格行对角占优是 Jacobi 和 Gauss--Seidel 收敛的常见充分条件，不能直接对任意 $\omega$ 的 SOR 套用。若 $A$ 对称正定，则 SOR 在 $0<\omega<2$ 时收敛。迭代法对大型稀疏系统常较省存储。
-\READ{“X k plus one equals B x k plus c. The iteration converges if the spectral radius of B is less than one.”}
-\EN{After splitting $A=D-L-U$, Jacobi uses the previous iterate and Gauss--Seidel immediately uses new components. SOR adds a relaxation parameter $\omega$. A general linear iteration converges from every starting point to a unique fixed point if and only if the iteration matrix has spectral radius less than one. Strict row diagonal dominance of $A$ is sufficient for Jacobi and Gauss--Seidel, but not for SOR with arbitrary $\omega$. For symmetric positive-definite $A$, SOR converges for $0<\omega<2$.}
+
+\newpage
+\noindent\textbf{P1 为什么看谱半径？ / Why the spectral radius?}
+\APS{令 $B=M^{-1}N$，$c=M^{-1}b$。真解 $x^*$ 满足同一个不动点方程。两式相减，常数项消失，剩下的是误差传播规律：}{Set $B=M^{-1}N$ and $c=M^{-1}b$. Subtract the fixed-point equation for the exact solution. The constant term cancels, leaving the error propagation rule:}
+\[
+ e^{(k)}=x^{(k)}-x^*,\quad e^{(k+1)}=Be^{(k)},\quad e^{(k)}=B^k e^{(0)}.
+\]
+\APS{\textbf{充要条件：} $x^{(k+1)}=Bx^{(k)}+c$ 从任意初值收敛到同一个唯一不动点，当且仅当 $\rho(B)=\max_j|\lambda_j(B)|<1$。检查的是迭代矩阵 $B$，不是原矩阵 $A$。}{A stationary linear iteration converges to the same unique fixed point from every starting vector if and only if the spectral radius of the iteration matrix $B$, not the original matrix $A$, is less than one.}
+\APS{沿特征向量的误差每轮乘以 $\lambda$。例如 $0.5$ 使它减半，$-1$ 让它反号却不缩小。要消除所有初始误差，必须有 $B^k\to0$。若所有特征值模小于一，即使有 Jordan 块，指数衰减也压过多项式因子，因此条件也充分。这不表示每步误差范数都下降。}{An eigenmode is multiplied by its eigenvalue each step. A factor of 0.5 halves it; $-1$ reverses its sign without reducing it. All initial errors vanish exactly when $B^k$ tends to zero. With all eigenvalues inside the unit circle, exponential decay dominates even the polynomial factors from Jordan blocks. The error norm need not decrease at every step.}
+\READ{The spectral radius of B is the largest absolute value of its eigenvalues.}
+\noindent\textbf{P2 为什么严格行对角占优有用？ / Why does diagonal dominance help?}
+\[
+ q=\max_i\frac{\sum_{j\ne i}|a_{ij}|}{|a_{ii}|}<1 .
+\]
+\APS{Jacobi 每一行的新误差都是其他旧误差的加权和，系数绝对值之和至多为 $q$。若旧的最大绝对误差为 $E$，新误差每项至多为 $qE$。Gauss--Seidel 第一行同理；后面的行虽用了新误差，但它们也不超过 $E$，所以逐行归纳仍得同一界。这是充分条件，不是必要条件。}{For Jacobi the absolute coefficients in each error update sum to at most $q$. If the largest old error is $E$, each new error is bounded by $qE$. For Gauss--Seidel the same bound holds in the first row. Each later row uses some new errors already bounded by $E$, so induction gives the same bound. This is sufficient, not necessary.}
+\newpage
+\noindent\textbf{P2 为什么 SOR 要讨论 $0<\omega<2$？ / Why this range for SOR?}
+\APS{这里另假设 $A$ 对称正定，不能套用前面的非对称例子。解 $Ax=b$ 等价于最小化严格凸二次函数 $F(x)=\tfrac12x^{\mathsf T}Ax-b^{\mathsf T}x$，因为梯度为 $Ax-b$。固定其余分量时，Gauss--Seidel 候选值正是这条抛物线的最低点。}{Now assume $A$ is symmetric positive definite, unlike our earlier example. Solving the system minimizes a strictly convex quadratic whose gradient is $Ax-b$. With the other coordinates fixed, the Gauss--Seidel candidate is the bottom of a parabola.}
+\APS{记 $d=\hat x_i-x_i$。松弛后到最低点的距离变为原来的 $|1-\omega|$ 倍。沿这一坐标更新时，函数值的变化为}{Let $d$ be the correction to the coordinate minimum. Relaxation multiplies the distance to that minimum by $|1-\omega|$. The energy change is}
+\[
+ F_{\rm new}-F_{\rm old}=-\tfrac12 a_{ii}\omega(2-\omega)d^2 .
+\]
+\APS{当 $0<\omega<2$ 时，每次非零修正都降低能量。完整扫一轮，除非已到解，否则必有严格下降。这解释了对称正定时 SOR 为什么在该范围收敛。即使 $A=I$ 严格对角占优，若 $\omega=2$，误差也只会反号而不减小。}{For $0<\omega<2$ every nonzero update lowers the energy. A full sweep strictly lowers it unless we are at the solution. This explains convergence for symmetric positive definite systems in this range. Even for the strictly diagonally dominant identity matrix, $\omega=2$ just reverses the error without reducing it.}
+\noindent\textbf{P1 面试收尾：不知道真解时怎么停？ / When do I stop?}
+\APS{我用多次便宜的修正代替一次困难的求解。实际计算时，若 $b\ne0$，我会检查相对残差 $\|b-Ax^{(k)}\|/\|b\|$ 是否达到容差，并设置迭代次数上限。残差小表示方程满足得好；若 $A$ 病态，解本身仍可能不准。}{I replace one expensive solve with a sequence of cheap corrections. I monitor the relative residual for a nonzero right-hand side and set an iteration limit. A small residual tells me the equations are nearly satisfied, but the solution can still be inaccurate if the matrix is ill-conditioned.}
+
 
 \APS{收敛性例子与范数：对 $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$，Jacobi 迭代矩阵特征值为 $\pm\sqrt{1/6}\approx\pm0.408$，Gauss--Seidel 为 $0$ 与 $1/6$，故都收敛且 $\rho(B_{GS})=1/6<0.408$；对 $A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$，$\rho(B_J)=2>1$，Jacobi 发散（对角占优只是充分条件）。常用范数为 $\|\cdot\|_1,\|\cdot\|_\infty,\|\cdot\|_2$；$\kappa_p(A)=\|A\|_p\|A^{-1}\|_p\ge1$，右端扰动满足 $\|\delta x\|/\|x\|\le\kappa(A)\|\delta b\|/\|b\|$。Hilbert 矩阵 $H_n=(1/(i+j-1))$ 典型病态：$\kappa_2(H_3)\approx524$、$\kappa_2(H_4)\approx1.55\times10^{4}$、$\kappa_2(H_6)\approx1.50\times10^{7}$；$H_3$ 中 $b_1$ 增 $1\%$（相对扰动 $8.08\times10^{-3}$）使解相对变化 $0.505$。}{Convergence example and norms: for $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$ the Jacobi matrix has eigenvalues $\pm\sqrt{1/6}\approx\pm0.408$ and the Gauss--Seidel matrix has $0$ and $1/6$, so both converge and $\rho(B_{GS})=1/6<0.408$; for $A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$, $\rho(B_J)=2>1$ and Jacobi diverges (diagonal dominance is only sufficient). The usual norms are the one-, infinity- and two-norms; $\kappa_p(A)=\|A\|_p\|A^{-1}\|_p\ge1$, and a perturbed right-hand side obeys $\|\delta x\|/\|x\|\le\kappa(A)\|\delta b\|/\|b\|$. Hilbert matrices $H_n=(1/(i+j-1))$ are a standard ill-conditioned family: $\kappa_2(H_3)\approx524$, $\kappa_2(H_4)\approx1.55\times10^{4}$, $\kappa_2(H_6)\approx1.50\times10^{7}$; increasing $b_1$ of $H_3$ by $1\%$ (relative perturbation $8.08\times10^{-3}$) changes the solution by $0.505$ in relative norm.}
 
